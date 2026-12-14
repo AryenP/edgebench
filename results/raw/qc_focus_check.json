@@ -1,0 +1,835 @@
+{
+ "device": "Samsung Galaxy S25 (Family)",
+ "qai_hub": "0.56.0",
+ "runs": [
+  {
+   "variant": "stock",
+   "runtime": "tflite",
+   "repeat": 0,
+   "job_id": "jp3y16rmg",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jp3y16rmg/",
+   "min_ms": 7.477,
+   "p50_ms": 7.532,
+   "layers": {
+    "NPU": 302
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.math.multiply/Mul",
+     "type": "MUL",
+     "share": 0.188
+    },
+    {
+     "name": "model/tf.strided_slice/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.083
+    },
+    {
+     "name": "model/tf.strided_slice_2/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.083
+    },
+    {
+     "name": "model/tf.strided_slice_3/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.082
+    },
+    {
+     "name": "model/tf.strided_slice_1/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.08
+    },
+    {
+     "name": "model/tf.compat.v1.transpose/transpose",
+     "type": "TRANSPOSE",
+     "share": 0.051
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "tflite",
+   "repeat": 1,
+   "job_id": "jgojn8915",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jgojn8915/",
+   "min_ms": 7.447,
+   "p50_ms": 7.528499999999999,
+   "layers": {
+    "NPU": 302
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.math.multiply/Mul",
+     "type": "MUL",
+     "share": 0.189
+    },
+    {
+     "name": "model/tf.strided_slice_2/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.083
+    },
+    {
+     "name": "model/tf.strided_slice/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.083
+    },
+    {
+     "name": "model/tf.strided_slice_3/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.082
+    },
+    {
+     "name": "model/tf.strided_slice_1/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.08
+    },
+    {
+     "name": "model/tf.compat.v1.transpose/transpose",
+     "type": "TRANSPOSE",
+     "share": 0.051
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "tflite",
+   "repeat": 2,
+   "job_id": "jpvjr7nzp",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jpvjr7nzp/",
+   "min_ms": 7.417,
+   "p50_ms": 7.485,
+   "layers": {
+    "NPU": 302
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.math.multiply/Mul",
+     "type": "MUL",
+     "share": 0.191
+    },
+    {
+     "name": "model/tf.strided_slice_2/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.084
+    },
+    {
+     "name": "model/tf.strided_slice/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.083
+    },
+    {
+     "name": "model/tf.strided_slice_3/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.082
+    },
+    {
+     "name": "model/tf.strided_slice_1/StridedSlice",
+     "type": "STRIDED_SLICE",
+     "share": 0.08
+    },
+    {
+     "name": "model/tf.compat.v1.transpose/transpose",
+     "type": "TRANSPOSE",
+     "share": 0.051
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "tflite_nhwc",
+   "repeat": 0,
+   "job_id": "jp4zdyjvg",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jp4zdyjvg/",
+   "min_ms": 3.805,
+   "p50_ms": 3.835,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.concat/.backbone/backbone/stem/Concat",
+     "type": "CONCATENATION",
+     "share": 0.18
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.093
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.073
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.039
+    },
+    {
+     "name": "model/tf.math.reduce_max/Max",
+     "type": "REDUCE_MAX",
+     "share": 0.034
+    },
+    {
+     "name": "model/tf.math.argmax/ArgMax",
+     "type": "ARG_MAX",
+     "share": 0.034
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "tflite_nhwc",
+   "repeat": 1,
+   "job_id": "jpxw6le15",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jpxw6le15/",
+   "min_ms": 3.789,
+   "p50_ms": 3.8215000000000003,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.concat/.backbone/backbone/stem/Concat",
+     "type": "CONCATENATION",
+     "share": 0.181
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.093
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.073
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.039
+    },
+    {
+     "name": "model/tf.math.reduce_max/Max",
+     "type": "REDUCE_MAX",
+     "share": 0.034
+    },
+    {
+     "name": "model/tf.math.argmax/ArgMax",
+     "type": "ARG_MAX",
+     "share": 0.033
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "tflite_nhwc",
+   "repeat": 2,
+   "job_id": "jgnjmzrrp",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jgnjmzrrp/",
+   "min_ms": 3.797,
+   "p50_ms": 3.832,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.concat/.backbone/backbone/stem/Concat",
+     "type": "CONCATENATION",
+     "share": 0.181
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.093
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.073
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.039
+    },
+    {
+     "name": "model/tf.math.reduce_max/Max",
+     "type": "REDUCE_MAX",
+     "share": 0.034
+    },
+    {
+     "name": "model/tf.math.argmax/ArgMax",
+     "type": "ARG_MAX",
+     "share": 0.034
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "qnn_dlc",
+   "repeat": 0,
+   "job_id": "jgjj2q81g",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jgjj2q81g/",
+   "min_ms": 3.527,
+   "p50_ms": 3.5629999999999997,
+   "layers": {
+    "NPU": 304
+   },
+   "top_layers": [
+    {
+     "name": "Input",
+     "type": "Input",
+     "share": 0.0
+    },
+    {
+     "name": "/Mul",
+     "type": "/Mul",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_pre",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_s2d0",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_s2d1",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_post",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "qnn_dlc",
+   "repeat": 1,
+   "job_id": "jpejwyn85",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jpejwyn85/",
+   "min_ms": 3.477,
+   "p50_ms": 3.5229999999999997,
+   "layers": {
+    "NPU": 304
+   },
+   "top_layers": [
+    {
+     "name": "Input",
+     "type": "Input",
+     "share": 0.0
+    },
+    {
+     "name": "/Mul",
+     "type": "/Mul",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_pre",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_s2d0",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_s2d1",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_post",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    }
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "qnn_dlc",
+   "repeat": 2,
+   "job_id": "jgz1jn04p",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jgz1jn04p/",
+   "min_ms": 3.513,
+   "p50_ms": 3.5575,
+   "layers": {
+    "NPU": 304
+   },
+   "top_layers": [
+    {
+     "name": "Input",
+     "type": "Input",
+     "share": 0.0
+    },
+    {
+     "name": "/Mul",
+     "type": "/Mul",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_pre",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_s2d0",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_s2d1",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/Concat_tiled_s2d_2_post",
+     "type": "/backbone/backbone/stem/Concat",
+     "share": 0.0
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "tflite",
+   "repeat": 0,
+   "job_id": "j5wj34r4g",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/j5wj34r4g/",
+   "min_ms": 3.804,
+   "p50_ms": 3.901,
+   "layers": {
+    "NPU": 298
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.math.multiply/Mul",
+     "type": "MUL",
+     "share": 0.097
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.089
+    },
+    {
+     "name": "model/tf.compat.v1.transpose/transpose",
+     "type": "TRANSPOSE",
+     "share": 0.074
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.064
+    },
+    {
+     "name": "model/dynamic_conv2d/DynamicConv2D",
+     "type": "CONV_2D",
+     "share": 0.041
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.037
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "tflite",
+   "repeat": 1,
+   "job_id": "jg96ydqmg",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jg96ydqmg/",
+   "min_ms": 3.793,
+   "p50_ms": 3.832,
+   "layers": {
+    "NPU": 298
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.math.multiply/Mul",
+     "type": "MUL",
+     "share": 0.098
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.089
+    },
+    {
+     "name": "model/tf.compat.v1.transpose/transpose",
+     "type": "TRANSPOSE",
+     "share": 0.075
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.065
+    },
+    {
+     "name": "model/dynamic_conv2d/DynamicConv2D",
+     "type": "CONV_2D",
+     "share": 0.041
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.037
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "tflite",
+   "repeat": 2,
+   "job_id": "jgdjq2m6g",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jgdjq2m6g/",
+   "min_ms": 3.807,
+   "p50_ms": 3.84,
+   "layers": {
+    "NPU": 298
+   },
+   "top_layers": [
+    {
+     "name": "model/tf.math.multiply/Mul",
+     "type": "MUL",
+     "share": 0.097
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.089
+    },
+    {
+     "name": "model/tf.compat.v1.transpose/transpose",
+     "type": "TRANSPOSE",
+     "share": 0.074
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.064
+    },
+    {
+     "name": "model/dynamic_conv2d/DynamicConv2D",
+     "type": "CONV_2D",
+     "share": 0.041
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.037
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "tflite_nhwc",
+   "repeat": 0,
+   "job_id": "jp229r34p",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jp229r34p/",
+   "min_ms": 3.457,
+   "p50_ms": 3.496,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    {
+     "name": "model/dynamic_conv2d/DynamicConv2D1",
+     "type": "CONV_2D",
+     "share": 0.144
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.095
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.07
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.041
+    },
+    {
+     "name": "model/tf.math.reduce_max/Max",
+     "type": "REDUCE_MAX",
+     "share": 0.036
+    },
+    {
+     "name": "model/tf.math.argmax/ArgMax",
+     "type": "ARG_MAX",
+     "share": 0.034
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "tflite_nhwc",
+   "repeat": 1,
+   "job_id": "jp0n2me65",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jp0n2me65/",
+   "min_ms": 3.454,
+   "p50_ms": 3.492,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    {
+     "name": "model/dynamic_conv2d/DynamicConv2D1",
+     "type": "CONV_2D",
+     "share": 0.145
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.095
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.069
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.041
+    },
+    {
+     "name": "model/tf.math.reduce_max/Max",
+     "type": "REDUCE_MAX",
+     "share": 0.036
+    },
+    {
+     "name": "model/tf.math.argmax/ArgMax",
+     "type": "ARG_MAX",
+     "share": 0.034
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "tflite_nhwc",
+   "repeat": 2,
+   "job_id": "jp8lmewxg",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jp8lmewxg/",
+   "min_ms": 3.445,
+   "p50_ms": 3.4805,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    {
+     "name": "model/dynamic_conv2d/DynamicConv2D1",
+     "type": "CONV_2D",
+     "share": 0.145
+    },
+    {
+     "name": "model/tf.math.multiply_75/Mul",
+     "type": "MUL",
+     "share": 0.095
+    },
+    {
+     "name": "model/tf.math.multiply_76/Mul",
+     "type": "MUL",
+     "share": 0.07
+    },
+    {
+     "name": "model/tf.math.multiply_2/Mul",
+     "type": "MUL",
+     "share": 0.041
+    },
+    {
+     "name": "model/tf.math.reduce_max/Max",
+     "type": "REDUCE_MAX",
+     "share": 0.036
+    },
+    {
+     "name": "model/tf.math.argmax/ArgMax",
+     "type": "ARG_MAX",
+     "share": 0.035
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "qnn_dlc",
+   "repeat": 0,
+   "job_id": "j57ql98np",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/j57ql98np/",
+   "min_ms": 3.532,
+   "p50_ms": 3.5635,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    {
+     "name": "Input",
+     "type": "Input",
+     "share": 0.0
+    },
+    {
+     "name": "/Mul",
+     "type": "/Mul",
+     "share": 0.0
+    },
+    {
+     "name": "Transpose_token_0",
+     "type": "Transpose",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/s2d/Conv_token_2",
+     "type": "/backbone/backbone/stem/s2d/Conv",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/conv/conv/Conv_token_5",
+     "type": "/backbone/backbone/stem/conv/conv/Conv",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/conv/act/Sigmoid",
+     "type": "/backbone/backbone/stem/conv/act/Sigmoid",
+     "share": 0.0
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "qnn_dlc",
+   "repeat": 1,
+   "job_id": "jp4zd322g",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jp4zd322g/",
+   "min_ms": 3.523,
+   "p50_ms": 3.5484999999999998,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    {
+     "name": "Input",
+     "type": "Input",
+     "share": 0.0
+    },
+    {
+     "name": "/Mul",
+     "type": "/Mul",
+     "share": 0.0
+    },
+    {
+     "name": "Transpose_token_0",
+     "type": "Transpose",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/s2d/Conv_token_2",
+     "type": "/backbone/backbone/stem/s2d/Conv",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/conv/conv/Conv_token_5",
+     "type": "/backbone/backbone/stem/conv/conv/Conv",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/conv/act/Sigmoid",
+     "type": "/backbone/backbone/stem/conv/act/Sigmoid",
+     "share": 0.0
+    }
+   ]
+  },
+  {
+   "variant": "focusconv",
+   "runtime": "qnn_dlc",
+   "repeat": 2,
+   "job_id": "jpxw6xz85",
+   "url": "https://workbench.aihub.qualcomm.com/jobs/jpxw6xz85/",
+   "min_ms": 3.542,
+   "p50_ms": 3.5940000000000003,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    {
+     "name": "Input",
+     "type": "Input",
+     "share": 0.0
+    },
+    {
+     "name": "/Mul",
+     "type": "/Mul",
+     "share": 0.0
+    },
+    {
+     "name": "Transpose_token_0",
+     "type": "Transpose",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/s2d/Conv_token_2",
+     "type": "/backbone/backbone/stem/s2d/Conv",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/conv/conv/Conv_token_5",
+     "type": "/backbone/backbone/stem/conv/conv/Conv",
+     "share": 0.0
+    },
+    {
+     "name": "/backbone/backbone/stem/conv/act/Sigmoid",
+     "type": "/backbone/backbone/stem/conv/act/Sigmoid",
+     "share": 0.0
+    }
+   ]
+  }
+ ],
+ "summary_min_ms": {
+  "stock.tflite": {
+   "median_of_runs": 7.447,
+   "min": 7.417,
+   "max": 7.477
+  },
+  "stock.tflite_nhwc": {
+   "median_of_runs": 3.797,
+   "min": 3.789,
+   "max": 3.805
+  },
+  "stock.qnn_dlc": {
+   "median_of_runs": 3.513,
+   "min": 3.477,
+   "max": 3.527
+  },
+  "focusconv.tflite": {
+   "median_of_runs": 3.804,
+   "min": 3.793,
+   "max": 3.807
+  },
+  "focusconv.tflite_nhwc": {
+   "median_of_runs": 3.454,
+   "min": 3.445,
+   "max": 3.457
+  },
+  "focusconv.qnn_dlc": {
+   "median_of_runs": 3.532,
+   "min": 3.523,
+   "max": 3.542
+  }
+ },
+ "max_abs_diff_vs_stock": [
+  0.0,
+  0.0,
+  0.0
+ ]
+}

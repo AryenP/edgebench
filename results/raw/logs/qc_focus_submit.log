@@ -1,0 +1,314 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/aryenp/edgebench/edgebench/hub/qc_focus_check.py", line 137, in <module>
+    submit() if a.stage == "submit" else collect()
+    ^^^^^^^^
+  File "/home/aryenp/edgebench/edgebench/hub/qc_focus_check.py", line 47, in submit
+    ref = build("stock")
+          ^^^^^^^^^^^^^^
+  File "/home/aryenp/edgebench/edgebench/hub/qc_focus_check.py", line 38, in build
+    from qai_hub_models.models.yolox import Model
+  File "/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/qai_hub_models/models/yolox/__init__.py", line 6, in <module>
+    from qai_hub_models.models.yolox.app import YoloXDetectionApp as App
+  File "/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/qai_hub_models/models/yolox/app.py", line 11, in <module>
+    from qai_hub_models.models.yolox.model import YoloX
+  File "/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/qai_hub_models/models/yolox/model.py", line 21, in <module>
+    from qai_hub_models.models.templates.yolo.model import Yolo
+  File "/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/qai_hub_models/models/templates/yolo/model.py", line 23, in <module>
+    from qai_hub_models.models.templates.detection.detection_evaluator import (
+  File "/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/qai_hub_models/models/templates/detection/detection_evaluator.py", line 14, in <module>
+    from podm.metrics import BoundingBox, MetricPerClass, get_pascal_voc_metrics
+ModuleNotFoundError: No module named 'podm'
+/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/torch/jit/_serialization.py:89: FutureWarning: `torch.jit.save` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Uploading qc_yolox_stock.pt:   0%|[34m          [0m| 0.00/34.9M [00:00<?, ?B/s]Uploading qc_yolox_stock.pt:   1%|[34m          [0m| 256k/34.9M [00:00<00:29, 1.22MB/s]Uploading qc_yolox_stock.pt:  12%|[34m█▏        [0m| 4.25M/34.9M [00:00<00:02, 14.6MB/s]Uploading qc_yolox_stock.pt:  20%|[34m██        [0m| 7.00M/34.9M [00:00<00:01, 18.7MB/s]Uploading qc_yolox_stock.pt:  26%|[34m██▋       [0m| 9.25M/34.9M [00:00<00:01, 18.7MB/s]Uploading qc_yolox_stock.pt:  32%|[34m███▏      [0m| 11.2M/34.9M [00:00<00:01, 18.7MB/s]Uploading qc_yolox_stock.pt:  38%|[34m███▊      [0m| 13.2M/34.9M [00:00<00:01, 17.6MB/s]Uploading qc_yolox_stock.pt:  43%|[34m████▎     [0m| 15.0M/34.9M [00:00<00:01, 17.6MB/s]Uploading qc_yolox_stock.pt:  50%|[34m█████     [0m| 17.5M/34.9M [00:01<00:00, 18.9MB/s]Uploading qc_yolox_stock.pt:  57%|[34m█████▋    [0m| 19.8M/34.9M [00:01<00:00, 19.3MB/s]Uploading qc_yolox_stock.pt:  63%|[34m██████▎   [0m| 22.0M/34.9M [00:01<00:00, 20.3MB/s]Uploading qc_yolox_stock.pt:  69%|[34m██████▊   [0m| 24.0M/34.9M [00:01<00:00, 19.7MB/s]Uploading qc_yolox_stock.pt:  74%|[34m███████▍  [0m| 26.0M/34.9M [00:01<00:00, 20.0MB/s]Uploading qc_yolox_stock.pt:  80%|[34m████████  [0m| 28.0M/34.9M [00:01<00:00, 19.8MB/s]Uploading qc_yolox_stock.pt:  86%|[34m████████▌ [0m| 30.0M/34.9M [00:01<00:00, 18.8MB/s]Uploading qc_yolox_stock.pt:  92%|[34m█████████▏[0m| 32.0M/34.9M [00:01<00:00, 17.1MB/s]Uploading qc_yolox_stock.pt:  97%|[34m█████████▋[0m| 34.0M/34.9M [00:02<00:00, 17.3MB/s]Uploading qc_yolox_stock.pt: 100%|[34m██████████[0m| 34.9M/34.9M [00:02<00:00, 15.9MB/s]
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jp1rw61n5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp1rw61n5/
+
+compile stock tflite jp1rw61n5
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jgdjq246g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjq246g/
+
+compile stock qnn_dlc jgdjq246g
+focusconv max abs diff vs stock per output: [0.0, 0.0, 0.0]
+Uploading qc_yolox_focusconv.pt:   0%|[34m          [0m| 0.00/34.9M [00:00<?, ?B/s]Uploading qc_yolox_focusconv.pt:   1%|[34m          [0m| 256k/34.9M [00:00<00:27, 1.32MB/s]Uploading qc_yolox_focusconv.pt:  12%|[34m█▏        [0m| 4.25M/34.9M [00:00<00:01, 16.8MB/s]Uploading qc_yolox_focusconv.pt:  18%|[34m█▊        [0m| 6.25M/34.9M [00:00<00:01, 15.7MB/s]Uploading qc_yolox_focusconv.pt:  25%|[34m██▌       [0m| 8.75M/34.9M [00:00<00:01, 18.4MB/s]Uploading qc_yolox_focusconv.pt:  31%|[34m███       [0m| 10.8M/34.9M [00:00<00:01, 17.6MB/s]Uploading qc_yolox_focusconv.pt:  36%|[34m███▋      [0m| 12.8M/34.9M [00:00<00:01, 16.1MB/s]Uploading qc_yolox_focusconv.pt:  42%|[34m████▏     [0m| 14.5M/34.9M [00:00<00:01, 16.1MB/s]Uploading qc_yolox_focusconv.pt:  47%|[34m████▋     [0m| 16.2M/34.9M [00:01<00:01, 15.6MB/s]Uploading qc_yolox_focusconv.pt:  55%|[34m█████▌    [0m| 19.2M/34.9M [00:01<00:00, 18.9MB/s]Uploading qc_yolox_focusconv.pt:  62%|[34m██████▏   [0m| 21.5M/34.9M [00:01<00:00, 19.9MB/s]Uploading qc_yolox_focusconv.pt:  69%|[34m██████▊   [0m| 24.0M/34.9M [00:01<00:00, 19.4MB/s]Uploading qc_yolox_focusconv.pt:  76%|[34m███████▌  [0m| 26.5M/34.9M [00:01<00:00, 20.3MB/s]Uploading qc_yolox_focusconv.pt:  82%|[34m████████▏ [0m| 28.5M/34.9M [00:01<00:00, 19.3MB/s]Uploading qc_yolox_focusconv.pt:  89%|[34m████████▊ [0m| 31.0M/34.9M [00:01<00:00, 20.6MB/s]Uploading qc_yolox_focusconv.pt:  94%|[34m█████████▍[0m| 33.0M/34.9M [00:01<00:00, 19.6MB/s]Uploading qc_yolox_focusconv.pt: 100%|[34m██████████[0m| 34.9M/34.9M [00:02<00:00, 14.2MB/s]Uploading qc_yolox_focusconv.pt: 100%|[34m██████████[0m| 34.9M/34.9M [00:02<00:00, 16.8MB/s]
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jglj2lq25) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jglj2lq25/
+
+compile focusconv tflite jglj2lq25
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (j56kzw0ng) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j56kzw0ng/
+
+compile focusconv qnn_dlc j56kzw0ng
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp3y16rmg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp3y16rmg/
+
+profile stock tflite jp3y16rmg
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgojn8915) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgojn8915/
+
+profile stock tflite jgojn8915
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpvjr7nzp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpvjr7nzp/
+
+profile stock tflite jpvjr7nzp
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgjj2q81g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgjj2q81g/
+
+profile stock qnn_dlc jgjj2q81g
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpejwyn85) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpejwyn85/
+
+profile stock qnn_dlc jpejwyn85
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgz1jn04p) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgz1jn04p/
+
+profile stock qnn_dlc jgz1jn04p
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5wj34r4g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5wj34r4g/
+
+profile focusconv tflite j5wj34r4g
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jg96ydqmg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jg96ydqmg/
+
+profile focusconv tflite jg96ydqmg
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgdjq2m6g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjq2m6g/
+
+profile focusconv tflite jgdjq2m6g
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j57ql98np) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j57ql98np/
+
+profile focusconv qnn_dlc j57ql98np
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp4zd322g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp4zd322g/
+
+profile focusconv qnn_dlc jp4zd322g
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpxw6xz85) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpxw6xz85/
+
+profile focusconv qnn_dlc jpxw6xz85
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jgdjqd7eg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjqd7eg/
+
+compile stock tflite_nhwc jgdjqd7eg
+focusconv max abs diff vs stock per output: [0.0, 0.0, 0.0]
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (j57qlevlp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j57qlevlp/
+
+compile focusconv tflite_nhwc j57qlevlp
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp4zdyjvg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp4zdyjvg/
+
+profile stock tflite_nhwc jp4zdyjvg
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpxw6le15) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpxw6le15/
+
+profile stock tflite_nhwc jpxw6le15
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgnjmzrrp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgnjmzrrp/
+
+profile stock tflite_nhwc jgnjmzrrp
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp229r34p) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp229r34p/
+
+profile focusconv tflite_nhwc jp229r34p
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp0n2me65) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp0n2me65/
+
+profile focusconv tflite_nhwc jp0n2me65
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp8lmewxg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp8lmewxg/
+
+profile focusconv tflite_nhwc jp8lmewxg

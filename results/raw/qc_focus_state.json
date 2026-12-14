@@ -1,0 +1,49 @@
+{
+ "stock": {
+  "model_id": "mnzv2r0pp",
+  "compile.tflite": "jp1rw61n5",
+  "compile.qnn_dlc": "jgdjq246g",
+  "profile.tflite": [
+   "jp3y16rmg",
+   "jgojn8915",
+   "jpvjr7nzp"
+  ],
+  "profile.qnn_dlc": [
+   "jgjj2q81g",
+   "jpejwyn85",
+   "jgz1jn04p"
+  ],
+  "compile.tflite_nhwc": "jgdjqd7eg",
+  "profile.tflite_nhwc": [
+   "jp4zdyjvg",
+   "jpxw6le15",
+   "jgnjmzrrp"
+  ]
+ },
+ "focusconv": {
+  "max_abs_diff_vs_stock": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model_id": "mq8k2e0gp",
+  "compile.tflite": "jglj2lq25",
+  "compile.qnn_dlc": "j56kzw0ng",
+  "profile.tflite": [
+   "j5wj34r4g",
+   "jg96ydqmg",
+   "jgdjq2m6g"
+  ],
+  "profile.qnn_dlc": [
+   "j57ql98np",
+   "jp4zd322g",
+   "jpxw6xz85"
+  ],
+  "compile.tflite_nhwc": "j57qlevlp",
+  "profile.tflite_nhwc": [
+   "jp229r34p",
+   "jp0n2me65",
+   "jp8lmewxg"
+  ]
+ }
+}

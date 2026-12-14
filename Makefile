@@ -31,6 +31,7 @@ bench-gpu:        ## latency: trtexec + python harness on TRT / ORT TRT / ORT CU
 	$(DK) -- bash scripts/bench_gpu.sh
 	$(DK) -- bash scripts/bench_graph.sh
 	$(DK) -- bash scripts/bench_e2e.sh
+	$(DK) -- bash scripts/bench_e2e_gpu.sh
 	$(DK) -- bash scripts/torch_baseline.sh
 
 eval:             ## COCO mAP per backend x precision + gate G2
