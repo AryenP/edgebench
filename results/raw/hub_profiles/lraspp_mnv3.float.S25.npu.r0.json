@@ -1,0 +1,1072 @@
+{
+ "execution_summary": {
+  "estimated_inference_time": 4754,
+  "estimated_inference_peak_memory": 209694720,
+  "first_load_time": 1353059,
+  "first_load_peak_memory": 333996032,
+  "warm_load_time": 111647,
+  "warm_load_peak_memory": 174260224,
+  "compile_time": 0,
+  "compile_peak_memory": 0,
+  "compile_memory_increase_range": [
+   0,
+   0
+  ],
+  "compile_memory_peak_range": [
+   0,
+   0
+  ],
+  "first_load_memory_increase_range": [
+   96437968,
+   105511312
+  ],
+  "first_load_memory_peak_range": [
+   236302336,
+   245375680
+  ],
+  "warm_load_memory_increase_range": [
+   0,
+   0
+  ],
+  "warm_load_memory_peak_range": [
+   26796032,
+   196438032
+  ],
+  "inference_memory_increase_range": [
+   0,
+   22273104
+  ],
+  "inference_memory_peak_range": [
+   22220800,
+   189977456
+  ],
+  "all_compile_times": [],
+  "all_first_load_times": [
+   1353059
+  ],
+  "all_warm_load_times": [
+   111647
+  ],
+  "all_inference_times": [
+   8160,
+   5027,
+   5090,
+   4978,
+   4959,
+   4921,
+   4898,
+   4889,
+   4903,
+   5030,
+   5594,
+   5300,
+   5012,
+   4891,
+   4865,
+   4839,
+   4855,
+   4885,
+   4839,
+   4894,
+   4890,
+   4843,
+   4826,
+   4832,
+   4803,
+   4799,
+   4781,
+   4791,
+   4855,
+   4920,
+   4814,
+   4895,
+   4841,
+   4786,
+   4795,
+   4773,
+   4769,
+   4819,
+   4943,
+   4824,
+   4890,
+   4785,
+   4798,
+   4779,
+   4779,
+   4777,
+   4795,
+   4880,
+   4796,
+   4817,
+   4799,
+   4767,
+   4779,
+   4768,
+   4764,
+   4766,
+   4813,
+   4909,
+   4783,
+   4888,
+   4806,
+   4769,
+   4781,
+   4847,
+   4758,
+   4754,
+   4772,
+   4891,
+   4839,
+   4856,
+   4782,
+   4790,
+   4780,
+   4765,
+   4763,
+   4784,
+   4856,
+   4841,
+   4790,
+   4761,
+   4761,
+   4766,
+   4846,
+   4756,
+   4770,
+   4798,
+   4926,
+   4810,
+   4826,
+   4782,
+   4765,
+   4763,
+   4756,
+   4766,
+   4800,
+   4781,
+   4815,
+   4815,
+   4812,
+   4849
+  ]
+ },
+ "execution_detail": [
+  {
+   "name": "model/tf.compat.v1.transpose/transpose",
+   "type": "TRANSPOSE",
+   "compute_unit": "NPU",
+   "execution_time": 729,
+   "execution_cycles": 1343788
+  },
+  {
+   "name": "model/tf.compat.v1.pad/Pad",
+   "type": "PAD",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/dynamic_conv2d/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 936,
+   "execution_cycles": 1724357
+  },
+  {
+   "name": "model/.m/backbone/backbone.1/block/block.0/block.0.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 51,
+   "execution_cycles": 94580
+  },
+  {
+   "name": "model/dynamic_conv2d_1/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 17,
+   "execution_cycles": 31205
+  },
+  {
+   "name": "model/tf.math.add_3/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 20,
+   "execution_cycles": 36514
+  },
+  {
+   "name": "model/dynamic_conv2d_2/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 27,
+   "execution_cycles": 49177
+  },
+  {
+   "name": "model/tf.compat.v1.pad_1/Pad",
+   "type": "PAD",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/.m/backbone/backbone.2/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 419,
+   "execution_cycles": 772051
+  },
+  {
+   "name": "model/dynamic_conv2d_3/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 6,
+   "execution_cycles": 11737
+  },
+  {
+   "name": "model/dynamic_conv2d_4/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 12,
+   "execution_cycles": 21973
+  },
+  {
+   "name": "model/.m/backbone/backbone.3/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 40,
+   "execution_cycles": 73845
+  },
+  {
+   "name": "model/dynamic_conv2d_5/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 8,
+   "execution_cycles": 14486
+  },
+  {
+   "name": "model/tf.math.add_10/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 13,
+   "execution_cycles": 24359
+  },
+  {
+   "name": "model/dynamic_conv2d_6/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 12,
+   "execution_cycles": 22535
+  },
+  {
+   "name": "model/tf.compat.v1.pad_2/Pad",
+   "type": "PAD",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/.m/backbone/backbone.4/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 211,
+   "execution_cycles": 388656
+  },
+  {
+   "name": "model/tf.math.reduce_mean/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 32,
+   "execution_cycles": 58735
+  },
+  {
+   "name": "model/dynamic_conv2d_7/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 573
+  },
+  {
+   "name": "model/dynamic_conv2d_8/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 508
+  },
+  {
+   "name": "model/tf.math.minimum/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7316
+  },
+  {
+   "name": "model/tf.math.multiply_3/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 175,
+   "execution_cycles": 322689
+  },
+  {
+   "name": "model/dynamic_conv2d_9/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 8155
+  },
+  {
+   "name": "model/dynamic_conv2d_10/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 6,
+   "execution_cycles": 11087
+  },
+  {
+   "name": "model/.m/backbone/backbone.5/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 35,
+   "execution_cycles": 64187
+  },
+  {
+   "name": "model/dynamic_conv2d_49/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 3917
+  },
+  {
+   "name": "model/tf.math.reduce_mean_1/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 31,
+   "execution_cycles": 56778
+  },
+  {
+   "name": "model/dynamic_conv2d_11/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 492
+  },
+  {
+   "name": "model/dynamic_conv2d_12/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 453
+  },
+  {
+   "name": "model/tf.math.minimum_1/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 976
+  },
+  {
+   "name": "model/tf.math.multiply_5/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 207,
+   "execution_cycles": 381185
+  },
+  {
+   "name": "model/dynamic_conv2d_13/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 5,
+   "execution_cycles": 9994
+  },
+  {
+   "name": "model/tf.math.add_21/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 6725
+  },
+  {
+   "name": "model/dynamic_conv2d_14/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 6,
+   "execution_cycles": 11064
+  },
+  {
+   "name": "model/.m/backbone/backbone.6/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 34,
+   "execution_cycles": 61797
+  },
+  {
+   "name": "model/tf.math.reduce_mean_2/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 31,
+   "execution_cycles": 56455
+  },
+  {
+   "name": "model/dynamic_conv2d_15/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 468
+  },
+  {
+   "name": "model/dynamic_conv2d_16/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 625
+  },
+  {
+   "name": "model/tf.math.minimum_2/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 946
+  },
+  {
+   "name": "model/tf.math.multiply_7/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 218,
+   "execution_cycles": 401226
+  },
+  {
+   "name": "model/dynamic_conv2d_17/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 6,
+   "execution_cycles": 10987
+  },
+  {
+   "name": "model/tf.math.add_27/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7217
+  },
+  {
+   "name": "model/dynamic_conv2d_18/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_8/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 18,
+   "execution_cycles": 33905
+  },
+  {
+   "name": "model/.m/backbone/backbone.7/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_10/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 155,
+   "execution_cycles": 285095
+  },
+  {
+   "name": "model/dynamic_conv2d_19/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 5,
+   "execution_cycles": 8672
+  },
+  {
+   "name": "model/dynamic_conv2d_20/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_12/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 5,
+   "execution_cycles": 8403
+  },
+  {
+   "name": "model/.m/backbone/backbone.8/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_14/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 12,
+   "execution_cycles": 21988
+  },
+  {
+   "name": "model/dynamic_conv2d_21/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7525
+  },
+  {
+   "name": "model/tf.math.add_34/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 3153
+  },
+  {
+   "name": "model/dynamic_conv2d_22/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_16/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7155
+  },
+  {
+   "name": "model/.m/backbone/backbone.9/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_18/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 10,
+   "execution_cycles": 18717
+  },
+  {
+   "name": "model/dynamic_conv2d_23/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 6717
+  },
+  {
+   "name": "model/tf.math.add_38/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 3093
+  },
+  {
+   "name": "model/dynamic_conv2d_24/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_20/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7297
+  },
+  {
+   "name": "model/.m/backbone/backbone.10/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_22/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 10,
+   "execution_cycles": 18777
+  },
+  {
+   "name": "model/dynamic_conv2d_25/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 6739
+  },
+  {
+   "name": "model/tf.math.add_42/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 3070
+  },
+  {
+   "name": "model/dynamic_conv2d_26/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_24/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 9,
+   "execution_cycles": 17224
+  },
+  {
+   "name": "model/.m/backbone/backbone.11/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_26/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 25,
+   "execution_cycles": 46395
+  },
+  {
+   "name": "model/tf.math.reduce_mean_3/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 32,
+   "execution_cycles": 59804
+  },
+  {
+   "name": "model/dynamic_conv2d_27/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 892
+  },
+  {
+   "name": "model/dynamic_conv2d_28/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 1383
+  },
+  {
+   "name": "model/tf.math.minimum_3/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 3322
+  },
+  {
+   "name": "model/tf.math.multiply_29/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 224,
+   "execution_cycles": 413479
+  },
+  {
+   "name": "model/dynamic_conv2d_29/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 12,
+   "execution_cycles": 21451
+  },
+  {
+   "name": "model/dynamic_conv2d_30/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_30/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 17,
+   "execution_cycles": 30817
+  },
+  {
+   "name": "model/.m/backbone/backbone.12/block/block.1/block.1.0/Conv/depthwise",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_32/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 36,
+   "execution_cycles": 65516
+  },
+  {
+   "name": "model/tf.math.reduce_mean_4/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 46,
+   "execution_cycles": 84169
+  },
+  {
+   "name": "model/dynamic_conv2d_31/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 1310
+  },
+  {
+   "name": "model/dynamic_conv2d_32/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 2136
+  },
+  {
+   "name": "model/tf.math.minimum_4/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7859
+  },
+  {
+   "name": "model/tf.math.multiply_35/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 354,
+   "execution_cycles": 653159
+  },
+  {
+   "name": "model/dynamic_conv2d_33/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 16,
+   "execution_cycles": 29968
+  },
+  {
+   "name": "model/tf.math.add_53/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 6525
+  },
+  {
+   "name": "model/dynamic_conv2d_34/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_36/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 21,
+   "execution_cycles": 38727
+  },
+  {
+   "name": "model/tf.compat.v1.pad_3/Pad",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 219,
+   "execution_cycles": 404265
+  },
+  {
+   "name": "model/tf.math.multiply_38/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 86,
+   "execution_cycles": 157656
+  },
+  {
+   "name": "model/tf.math.reduce_mean_5/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 45,
+   "execution_cycles": 83509
+  },
+  {
+   "name": "model/dynamic_conv2d_35/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 1527
+  },
+  {
+   "name": "model/dynamic_conv2d_36/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 2132
+  },
+  {
+   "name": "model/tf.math.minimum_5/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7851
+  },
+  {
+   "name": "model/tf.math.multiply_41/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 321,
+   "execution_cycles": 592551
+  },
+  {
+   "name": "model/dynamic_conv2d_37/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 21,
+   "execution_cycles": 38044
+  },
+  {
+   "name": "model/dynamic_conv2d_38/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_42/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 33,
+   "execution_cycles": 60028
+  },
+  {
+   "name": "model/tf.compat.v1.pad_4/Pad",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 302,
+   "execution_cycles": 555780
+  },
+  {
+   "name": "model/tf.math.multiply_44/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 119,
+   "execution_cycles": 218593
+  },
+  {
+   "name": "model/tf.math.reduce_mean_6/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 62,
+   "execution_cycles": 114533
+  },
+  {
+   "name": "model/dynamic_conv2d_39/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 2175
+  },
+  {
+   "name": "model/dynamic_conv2d_40/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 3105
+  },
+  {
+   "name": "model/tf.math.minimum_6/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 6,
+   "execution_cycles": 10348
+  },
+  {
+   "name": "model/tf.math.multiply_47/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 511,
+   "execution_cycles": 940999
+  },
+  {
+   "name": "model/dynamic_conv2d_41/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 29,
+   "execution_cycles": 54191
+  },
+  {
+   "name": "model/tf.math.add_64/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 8248
+  },
+  {
+   "name": "model/dynamic_conv2d_42/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_48/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 35,
+   "execution_cycles": 65377
+  },
+  {
+   "name": "model/tf.compat.v1.pad_5/Pad",
+   "type": "DEPTHWISE_CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 301,
+   "execution_cycles": 555032
+  },
+  {
+   "name": "model/tf.math.multiply_50/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 119,
+   "execution_cycles": 219161
+  },
+  {
+   "name": "model/tf.math.reduce_mean_7/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 62,
+   "execution_cycles": 114520
+  },
+  {
+   "name": "model/dynamic_conv2d_43/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 2233
+  },
+  {
+   "name": "model/dynamic_conv2d_44/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 3340
+  },
+  {
+   "name": "model/tf.math.minimum_7/Minimum",
+   "type": "MINIMUM",
+   "compute_unit": "NPU",
+   "execution_time": 6,
+   "execution_cycles": 10190
+  },
+  {
+   "name": "model/tf.math.multiply_53/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 509,
+   "execution_cycles": 938847
+  },
+  {
+   "name": "model/dynamic_conv2d_45/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 28,
+   "execution_cycles": 51909
+  },
+  {
+   "name": "model/tf.math.add_70/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 4,
+   "execution_cycles": 7871
+  },
+  {
+   "name": "model/dynamic_conv2d_46/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.multiply_54/Mul",
+   "type": "HARD_SWISH",
+   "compute_unit": "NPU",
+   "execution_time": 34,
+   "execution_cycles": 63549
+  },
+  {
+   "name": "model/dynamic_conv2d_47/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 24,
+   "execution_cycles": 43445
+  },
+  {
+   "name": "model/tf.math.reduce_mean_8/Mean",
+   "type": "MEAN",
+   "compute_unit": "NPU",
+   "execution_time": 70,
+   "execution_cycles": 129382
+  },
+  {
+   "name": "model/dynamic_conv2d_48/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 0,
+   "execution_cycles": 0
+  },
+  {
+   "name": "model/tf.math.sigmoid/Sigmoid",
+   "type": "LOGISTIC",
+   "compute_unit": "NPU",
+   "execution_time": 1,
+   "execution_cycles": 1942
+  },
+  {
+   "name": "model/tf.math.multiply_56/Mul",
+   "type": "MUL",
+   "compute_unit": "NPU",
+   "execution_time": 9,
+   "execution_cycles": 17270
+  },
+  {
+   "name": "model/tf_lite_resize2d/.m/classifier/Resize",
+   "type": "RESIZE_BILINEAR",
+   "compute_unit": "NPU",
+   "execution_time": 323,
+   "execution_cycles": 594549
+  },
+  {
+   "name": "model/dynamic_conv2d_50/DynamicConv2D",
+   "type": "CONV_2D",
+   "compute_unit": "NPU",
+   "execution_time": 3,
+   "execution_cycles": 6066
+  },
+  {
+   "name": "model/tf.math.add_75/Add",
+   "type": "ADD",
+   "compute_unit": "NPU",
+   "execution_time": 2,
+   "execution_cycles": 4014
+  },
+  {
+   "name": "model/tf_lite_resize2d_1/.m/Resize",
+   "type": "RESIZE_BILINEAR",
+   "compute_unit": "NPU",
+   "execution_time": 5003,
+   "execution_cycles": 9221716
+  },
+  {
+   "name": "output_0",
+   "type": "TRANSPOSE",
+   "compute_unit": "NPU",
+   "execution_time": 3571,
+   "execution_cycles": 6581854
+  }
+ ]
+}

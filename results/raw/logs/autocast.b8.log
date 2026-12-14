@@ -1,0 +1,7 @@
+2026-12-14 02:24:58,589 - [modelopt][onnx] - WARNING - Shared constants were detected and duplicated accordingly.
+2026-12-14 02:24:58,816 - [modelopt][onnx] - INFO - Successfully enabled 1 EPs for ORT: ['CPUExecutionProvider']
+2026-12-14 02:24:58,922 - [modelopt][onnx] - INFO - Running ONNX Runtime to obtain reference outputs (this may take a while)...
+2026-12-14 02:25:01,554 - [modelopt][onnx] - WARNING - Did not find  in value info map! Assuming not castable
+2026-12-14 02:25:01,577 - [modelopt][onnx] - WARNING - Some initializers contain values smaller than smallest fp16 value, values will be replaced with 6.0e-08.
+2026-12-14 02:25:02,148 - [modelopt][onnx] - INFO - Converted 276/276 nodes (100.00%) to fp16
+2026-12-14 02:25:02,168 - [modelopt][onnx] - INFO - Converted model saved to artifacts/yolox_s.fp16.b8.onnx

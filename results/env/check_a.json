@@ -1,0 +1,41 @@
+{
+ "onnxruntime": "1.32.0",
+ "tensorrt": "10.16.1.11",
+ "providers": [
+  "TensorrtExecutionProvider",
+  "CUDAExecutionProvider",
+  "CPUExecutionProvider"
+ ],
+ "trt": {
+  "ok": true,
+  "session_providers": [
+   "TensorrtExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "out_shape": [
+   1,
+   8400,
+   85
+  ]
+ },
+ "cuda": {
+  "ok": true,
+  "session_providers": [
+   "CUDAExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "out_shape": [
+   1,
+   8400,
+   85
+  ]
+ },
+ "quant_env": [
+  "cupy-cuda13x           14.2.0",
+  "nvidia-modelopt        0.48.1",
+  "onnx                   1.21.0",
+  "onnxruntime-gpu        1.30.0",
+  "torch                  2.15.0",
+  ""
+ ]
+}

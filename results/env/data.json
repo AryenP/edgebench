@@ -1,0 +1,17 @@
+{
+  "val2017.zip": {
+    "sha256": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05",
+    "bytes": 815585330,
+    "url": "http://images.cocodataset.org/zips/val2017.zip"
+  },
+  "annotations_trainval2017.zip": {
+    "sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+    "bytes": 252907541,
+    "url": "http://images.cocodataset.org/annotations/annotations_trainval2017.zip"
+  },
+  "yolox_s.pth": {
+    "sha256": "f55ded7181e1b0c13285c56e7790b8f0e8f8db590fe4edb37f0b7f345c913a30",
+    "bytes": 72089125,
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.pth"
+  }
+}

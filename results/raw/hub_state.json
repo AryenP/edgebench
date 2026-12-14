@@ -1,0 +1,145 @@
+{
+ "yolox_s": {
+  "quantize": "jprz24805",
+  "compile.float.S25.npu": "jp22970rp",
+  "compile.float.S22.npu": "jpy9j4r85",
+  "compile.w8a8.S25.npu": "jp0n21395",
+  "compile.w8a8.S22.npu": "jp8lm30kg",
+  "profile.float.S25.npu": [
+   "jgkjql7wp",
+   "j5qjr7eng",
+   "jglj206j5"
+  ],
+  "profile.float.S22.npu": [
+   "j56kz3e6g",
+   "jp3y14v3g",
+   "jgojn1kq5"
+  ],
+  "profile.w8a8.S25.npu": [
+   "jpvjr1rkp",
+   "jgjj202vg",
+   "jpejwrwo5"
+  ],
+  "profile.w8a8.S22.npu": [
+   "jgz1jxjop",
+   "j5wj3d33g",
+   "jg96y3ywg"
+  ],
+  "acc.float.S25": [
+   "j5wj3dmmg",
+   "jg96y398g",
+   "jp1rwdq75",
+   "jgdjqr7zg"
+  ],
+  "ioq.w8a8.S25": {
+   "in_scale": 1.0,
+   "in_zp": -128,
+   "in_dtype": "int8",
+   "in_shape": [
+    1,
+    3,
+    640,
+    640
+   ],
+   "out_scale": 0.023829462006688118,
+   "out_zp": -26,
+   "out_dtype": "int8",
+   "out_shape": [
+    1,
+    8400,
+    85
+   ]
+  },
+  "acc.w8a8.S25": [
+   "j57qljv9p",
+   "jp4zdxj1g",
+   "jpxw67el5",
+   "j5mj6wv95"
+  ],
+  "acc.float.S22": [
+   "jprz24175",
+   "jp22973qp",
+   "jp0n21en5",
+   "jgkjqlrnp"
+  ],
+  "ioq.w8a8.S22": {
+   "in_scale": 1.0,
+   "in_zp": -128,
+   "in_dtype": "int8",
+   "in_shape": [
+    1,
+    3,
+    640,
+    640
+   ],
+   "out_scale": 0.023829462006688118,
+   "out_zp": -26,
+   "out_dtype": "int8",
+   "out_shape": [
+    1,
+    8400,
+    85
+   ]
+  },
+  "acc.w8a8.S22": [
+   "j5qjr79og",
+   "jglj207m5",
+   "j56kz3vyg",
+   "jp3y148ng"
+  ]
+ },
+ "lraspp_mnv3": {
+  "quantize": "jprz24205",
+  "compile.float.S25.npu": "jp22979rp",
+  "compile.float.S22.npu": "jpy9j4j85",
+  "compile.w8a8.S25.npu": "jp8lm3mkg",
+  "compile.w8a8.S22.npu": "jgkjqlqwp",
+  "profile.float.S25.npu": [
+   "jglj202j5",
+   "j56kz3z6g",
+   "jp3y1413g"
+  ],
+  "profile.float.S22.npu": [
+   "jpvjr1vkp",
+   "jgjj20evg",
+   "jpejwrko5"
+  ],
+  "profile.w8a8.S25.npu": [
+   "jgz1jxrop",
+   "j5wj3dq3g",
+   "jg96y3wwg"
+  ],
+  "profile.w8a8.S22.npu": [
+   "jp1rwde85",
+   "jgdjqrorg",
+   "j57qljxvp"
+  ]
+ },
+ "yolox_s_focusconv": {
+  "quantize": "j5mj6ww95",
+  "compile.float.S25.npu": "jgnjm99qp",
+  "compile.float.S22.npu": "jprz24475",
+  "compile.w8a8.S25.npu": "jp22977qp",
+  "compile.w8a8.S22.npu": "jpy9j44l5",
+  "profile.float.S25.npu": [
+   "jp0n211n5",
+   "jp8lm33og",
+   "jgkjqllnp"
+  ],
+  "profile.float.S22.npu": [
+   "j5qjr77og",
+   "jglj20em5",
+   "j56kz3qyg"
+  ],
+  "profile.w8a8.S25.npu": [
+   "jp3y14qng",
+   "jgojn1ek5",
+   "jpvjr1zrp"
+  ],
+  "profile.w8a8.S22.npu": [
+   "jgjj20keg",
+   "jpejwr4v5",
+   "jgz1jxvxp"
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+2026-12-14 02:29:19,814 - [modelopt][onnx] - INFO - Starting quantization process for model: artifacts/yolox_s.fp32.onnx
+2026-12-14 02:29:19,814 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-14 02:29:19,814 - [modelopt][onnx] - INFO - Preprocessing the model artifacts/yolox_s.fp32.onnx
+2026-12-14 02:29:20,480 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-14 02:29:20,776 - [modelopt][onnx] - INFO - Model is cloned to artifacts/yolox_s.fp32_opset19.onnx with opset_version 19
+2026-12-14 02:29:20,783 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-14 02:29:20,883 - [modelopt][onnx] - INFO - Model is cloned to artifacts/yolox_s.fp32_named.onnx after naming the nodes
+2026-12-14 02:29:20,883 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-14 02:29:20,905 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-14 02:29:20,920 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-14 02:29:20,920 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: max
+2026-12-14 02:29:20,947 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-14 02:29:20,975 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-14 02:29:20,975 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-14 02:29:20,975 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-14 02:29:20,975 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-14 02:29:20,975 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-14 02:29:20,976 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-14 02:29:20,976 - [modelopt][onnx] - ERROR - Failed to import TensorRT >= 10.0
+2026-12-14 02:29:20,976 - [modelopt][onnx] - WARNING - Failed to enable ORT with TensorRT EP: 'Could not import the `tensorrt` python package. Please install `tensorrt>=10.0` to use ORT's TensorRT Execution Provider. For more information on version compatibility, please check https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html#requirements.'
+2026-12-14 02:29:20,976 - [modelopt][onnx] - INFO - Successfully enabled 2 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0})]
+2026-12-14 02:29:20,976 - [modelopt][onnx] - INFO - Quantizable op types: ['Conv', 'Add', 'Mul', 'MaxPool', 'Resize']
+2026-12-14 02:29:20,976 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-14 02:29:20,976 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-14 02:29:20,977 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-14 02:29:20,977 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-14 02:29:20,977 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-14 02:29:20,977 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-14 02:29:20,977 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Found 83 quantizable partition nodes and 10 quantizable KGEN heads
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 93
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Found 3 pooling/window ops
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 98
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 98
+2026-12-14 02:29:20,978 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-14 02:29:20,985 - [modelopt][onnx] - INFO - Starting static quantization
+[0;93m2026-12-14 02:29:21.559875606 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:855 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+2026-12-14 02:31:20,533 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-14 02:31:20,563 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-14 02:31:20,586 - [modelopt][onnx] - INFO - Converting float tensors to fp16
+2026-12-14 02:31:20,926 - [modelopt][onnx] - WARNING - Found QuantizeLinear/DequantizeLinear nodes. Updating minimum opset from 13 to 19.
+2026-12-14 02:31:20,934 - [modelopt][onnx] - WARNING - Shared constants were detected and duplicated accordingly.
+2026-12-14 02:31:21,227 - [modelopt][onnx] - WARNING - Did not find  in value info map! Assuming not castable
+2026-12-14 02:31:21,297 - [modelopt][onnx] - WARNING - Some initializers contain values smaller than smallest fp16 value, values will be replaced with 6.0e-08.
+2026-12-14 02:31:23,361 - [modelopt][onnx] - INFO - Quantization completed successfully in 122.44031834602356 seconds
+2026-12-14 02:31:23,382 - [modelopt][onnx] - INFO - Total number of nodes: 598
+2026-12-14 02:31:23,382 - [modelopt][onnx] - INFO - Total number of quantized nodes: 100
+2026-12-14 02:31:23,408 - [modelopt][onnx] - INFO - Quantized onnx model is saved as artifacts/yolox_s.int8_max.onnx
+2026-12-14 02:31:23,408 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-14 02:31:23,414 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-14 02:31:23,533 - [modelopt][onnx] - INFO - Quantization process completed

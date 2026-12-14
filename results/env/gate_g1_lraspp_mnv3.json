@@ -1,0 +1,11 @@
+{
+  "gate": "G1",
+  "model": "lraspp_mnv3",
+  "n_images": 50,
+  "max_abs_diff": 4.6253204345703125e-05,
+  "min_argmax_agreement": 0.999996301775148,
+  "passed": true,
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "weights": "LRASPP_MobileNet_V3_Large_Weights.COCO_WITH_VOC_LABELS_V1"
+}

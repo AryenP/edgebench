@@ -1,0 +1,12 @@
+FROM nvcr.io/nvidia/tensorrt:26.05-py3
+# Bench env: onnxruntime-gpu without the [cuda,cudnn] extras so ORT uses the container's
+# CUDA / cuDNN / TensorRT 10.
+RUN pip install --no-cache-dir "onnxruntime-gpu==1.32.*" \
+    onnx onnxconverter-common pycocotools faster-coco-eval opencv-python-headless \
+    numpy pandas matplotlib nvidia-ml-py pyyaml tqdm psutil
+# Quantization env: nvidia-modelopt[onnx] 0.48 pins a different onnxruntime-gpu than the
+# bench env (pip reports ResolutionImpossible against 1.32), so it lives in its own venv.
+# Only used to write Q/DQ and FP16 ONNX files; nothing is timed in it.
+RUN pip install --no-cache-dir virtualenv && python3 -m virtualenv /opt/quant && /opt/quant/bin/pip install --no-cache-dir "nvidia-modelopt[onnx]==0.48.*"
+ENV PYTHONPATH=/workspace/edgebench
+WORKDIR /workspace/edgebench

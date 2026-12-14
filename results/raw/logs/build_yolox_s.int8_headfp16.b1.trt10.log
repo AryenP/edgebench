@@ -1,0 +1,176 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v101601] [b11] # /opt/tensorrt/bin/trtexec --onnx=artifacts/yolox_s.int8_headfp16.onnx --stronglyTyped --saveEngine=artifacts/engines_trt10/yolox_s.int8_headfp16.b1.plan --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/raw/layers/layers_yolox_s.int8_headfp16.b1.trt10.json --timingCacheFile=artifacts/timing_trt10.cache
+[12/14/2026-02:35:37] [I] === Model Options ===
+[12/14/2026-02:35:37] [I] Format: ONNX
+[12/14/2026-02:35:37] [I] Model: artifacts/yolox_s.int8_headfp16.onnx
+[12/14/2026-02:35:37] [I] Output:
+[12/14/2026-02:35:37] [I] === Build Options ===
+[12/14/2026-02:35:37] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
+[12/14/2026-02:35:37] [I] avgTiming: 8
+[12/14/2026-02:35:37] [I] Precision: Strongly Typed
+[12/14/2026-02:35:37] [I] LayerPrecisions: 
+[12/14/2026-02:35:37] [I] Layer Device Types: 
+[12/14/2026-02:35:37] [I] Decomposable Attentions: 
+[12/14/2026-02:35:37] [I] Calibration: 
+[12/14/2026-02:35:37] [I] Refit: Disabled
+[12/14/2026-02:35:37] [I] Strip weights: Disabled
+[12/14/2026-02:35:37] [I] Version Compatible: Disabled
+[12/14/2026-02:35:37] [I] ONNX Plugin InstanceNorm: Disabled
+[12/14/2026-02:35:37] [I] ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
+[12/14/2026-02:35:37] [I] ONNX kREPORT_CAPABILITY_DLA flag: Disabled
+[12/14/2026-02:35:37] [I] ONNX kADJUST_FOR_DLA flag: Disabled
+[12/14/2026-02:35:37] [I] ONNX kENABLE_PLUGIN_OVERRIDE flag: Disabled
+[12/14/2026-02:35:37] [I] TensorRT runtime: full
+[12/14/2026-02:35:37] [I] Lean DLL Path: 
+[12/14/2026-02:35:37] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[12/14/2026-02:35:37] [I] Exclude Lean Runtime: Disabled
+[12/14/2026-02:35:37] [I] Sparsity: Disabled
+[12/14/2026-02:35:37] [I] Safe mode: Disabled
+[12/14/2026-02:35:37] [I] Build DLA standalone loadable: Disabled
+[12/14/2026-02:35:37] [I] Allow GPU fallback for DLA: Disabled
+[12/14/2026-02:35:37] [I] DirectIO mode: Disabled
+[12/14/2026-02:35:37] [I] Restricted mode: Disabled
+[12/14/2026-02:35:37] [I] Skip inference: Enabled
+[12/14/2026-02:35:37] [I] Save engine: artifacts/engines_trt10/yolox_s.int8_headfp16.b1.plan
+[12/14/2026-02:35:37] [I] Load engine: 
+[12/14/2026-02:35:37] [I] Profiling verbosity: 2
+[12/14/2026-02:35:37] [I] Tactic sources: Using default tactic sources
+[12/14/2026-02:35:37] [I] timingCacheMode: global
+[12/14/2026-02:35:37] [I] timingCacheFile: artifacts/timing_trt10.cache
+[12/14/2026-02:35:37] [I] Enable Compilation Cache: Enabled
+[12/14/2026-02:35:37] [I] Enable Monitor Memory: Disabled
+[12/14/2026-02:35:37] [I] CPU Only Mode: Disabled
+[12/14/2026-02:35:37] [I] errorOnTimingCacheMiss: Disabled
+[12/14/2026-02:35:37] [I] Preview Features: Use default preview flags.
+[12/14/2026-02:35:37] [I] MaxAuxStreams: -1
+[12/14/2026-02:35:37] [I] BuilderOptimizationLevel: -1
+[12/14/2026-02:35:37] [I] MaxTactics: -1
+[12/14/2026-02:35:37] [I] Calibration Profile Index: 0
+[12/14/2026-02:35:37] [I] Weight Streaming: Disabled
+[12/14/2026-02:35:37] [I] Runtime Platform: Same As Build
+[12/14/2026-02:35:37] [I] Debug Tensors: 
+[12/14/2026-02:35:37] [I] Distributive Independence: Disabled
+[12/14/2026-02:35:37] [I] Mark Unfused Tensors As Debug Tensors: Disabled
+[12/14/2026-02:35:37] [I] Input(s)s format: fp32:CHW
+[12/14/2026-02:35:37] [I] Output(s)s format: fp32:CHW
+[12/14/2026-02:35:37] [I] Input build shapes: model
+[12/14/2026-02:35:37] [I] Input calibration shapes: model
+[12/14/2026-02:35:37] [I] === System Options ===
+[12/14/2026-02:35:37] [I] Device: 0
+[12/14/2026-02:35:37] [I] DLACore: 
+[12/14/2026-02:35:37] [I] Loaded static plugins:
+[12/14/2026-02:35:37] [I] setPluginsToSerialize:
+[12/14/2026-02:35:37] [I] dynamicPlugins:
+[12/14/2026-02:35:37] [I] ignoreParsedPluginLibs: 0
+[12/14/2026-02:35:37] [I] 
+[12/14/2026-02:35:37] [I] === Inference Options ===
+[12/14/2026-02:35:37] [I] Batch: Explicit
+[12/14/2026-02:35:37] [I] Input inference shapes: model
+[12/14/2026-02:35:37] [I] Iterations: 10
+[12/14/2026-02:35:37] [I] Duration: 3s (+ 200ms warm up)
+[12/14/2026-02:35:37] [I] Sleep time: 0ms
+[12/14/2026-02:35:37] [I] Idle time: 0ms
+[12/14/2026-02:35:37] [I] Inference Streams: 1
+[12/14/2026-02:35:37] [I] ExposeDMA: Disabled
+[12/14/2026-02:35:37] [I] Data transfers: Enabled
+[12/14/2026-02:35:37] [I] Spin-wait: Disabled
+[12/14/2026-02:35:37] [I] Multithreading: Disabled
+[12/14/2026-02:35:37] [I] CUDA Graph: Disabled
+[12/14/2026-02:35:37] [I] Separate profiling: Disabled
+[12/14/2026-02:35:37] [I] Time Deserialize: Disabled
+[12/14/2026-02:35:37] [I] Time Refit: Disabled
+[12/14/2026-02:35:37] [I] NVTX verbosity: 2
+[12/14/2026-02:35:37] [I] Persistent Cache Ratio: 0
+[12/14/2026-02:35:37] [I] Optimization Profile Index: 0
+[12/14/2026-02:35:37] [I] Weight Streaming Budget: 100.000000%
+[12/14/2026-02:35:37] [I] Inputs:
+[12/14/2026-02:35:37] [I] Debug Tensor Save Destinations:
+[12/14/2026-02:35:37] [I] Dump All Debug Tensor in Formats: 
+[12/14/2026-02:35:37] [I] === Reporting Options ===
+[12/14/2026-02:35:37] [I] Verbose: Disabled
+[12/14/2026-02:35:37] [I] Averages: 10 inferences
+[12/14/2026-02:35:37] [I] Percentiles: 90,95,99
+[12/14/2026-02:35:37] [I] Dump refittable layers:Disabled
+[12/14/2026-02:35:37] [I] Dump output: Disabled
+[12/14/2026-02:35:37] [I] Profile: Disabled
+[12/14/2026-02:35:37] [I] Export timing to JSON file: 
+[12/14/2026-02:35:37] [I] Export output to JSON file: 
+[12/14/2026-02:35:37] [I] Export profile to JSON file: 
+[12/14/2026-02:35:37] [I] 
+[12/14/2026-02:35:37] [I] === Device Information ===
+[12/14/2026-02:35:37] [I] Available Devices: 
+[12/14/2026-02:35:37] [I]   Device 0: "NVIDIA GeForce RTX 4070" UUID: GPU-352204db-aff3-fe0e-0cae-fba76f1b1fe4
+[12/14/2026-02:35:37] [I] Selected Device: NVIDIA GeForce RTX 4070
+[12/14/2026-02:35:37] [I] Selected Device ID: 0
+[12/14/2026-02:35:37] [I] Selected Device UUID: GPU-352204db-aff3-fe0e-0cae-fba76f1b1fe4
+[12/14/2026-02:35:37] [I] Compute Capability: 8.9
+[12/14/2026-02:35:37] [I] SMs: 46
+[12/14/2026-02:35:37] [I] Device Global Memory: 12281 MiB
+[12/14/2026-02:35:37] [I] Shared Memory per SM: 100 KiB
+[12/14/2026-02:35:37] [I] Memory Bus Width: 192 bits (ECC disabled)
+[12/14/2026-02:35:37] [I] Application Compute Clock Rate: 2.475 GHz
+[12/14/2026-02:35:37] [I] Application Memory Clock Rate: 10.501 GHz
+[12/14/2026-02:35:37] [I] 
+[12/14/2026-02:35:37] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/14/2026-02:35:37] [I] 
+[12/14/2026-02:35:37] [I] TensorRT version: 10.16.1
+[12/14/2026-02:35:37] [I] Loading standard plugins
+[12/14/2026-02:35:37] [I] [TRT] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 37, GPU 1191 (MiB)
+[12/14/2026-02:35:37] [I] Start parsing network model.
+[12/14/2026-02:35:37] [I] [TRT] ----------------------------------------------------------------
+[12/14/2026-02:35:37] [I] [TRT] Input filename:   artifacts/yolox_s.int8_headfp16.onnx
+[12/14/2026-02:35:37] [I] [TRT] ONNX IR version:  0.0.10
+[12/14/2026-02:35:37] [I] [TRT] Opset version:    19
+[12/14/2026-02:35:37] [I] [TRT] Producer name:    onnx.quantize
+[12/14/2026-02:35:37] [I] [TRT] Producer version: 0.1.0
+[12/14/2026-02:35:37] [I] [TRT] Domain:           
+[12/14/2026-02:35:37] [I] [TRT] Model version:    0
+[12/14/2026-02:35:37] [I] [TRT] Doc string:       
+[12/14/2026-02:35:37] [I] [TRT] ----------------------------------------------------------------
+[12/14/2026-02:35:37] [I] Finished parsing network model. Parse time: 0.0326639
+[12/14/2026-02:35:37] [I] [TRT] Loaded 3350462 bytes of cache from file: artifacts/timing_trt10.cache
+[12/14/2026-02:35:38] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +185, GPU +4, now: CPU 536, GPU 1195 (MiB)
+[12/14/2026-02:35:38] [I] [TRT] Global timing cache in use. Profiling results in this builder pass will be stored.
+[12/14/2026-02:35:38] [I] [TRT] Compiler backend is used during engine build.
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   473: dequantize: Dequantized input0-(f32[1,32,160,160][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0657349H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   349: dequantize: Dequantized input0-(f32[1,32,160,160][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0657349H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   497: dequantize: Dequantized input0-(f32[1,32,160,160][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0657349H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   373: dequantize: Dequantized input0-(f32[1,32,160,160][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0657349H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   349: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0193329H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   373: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0193329H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   349: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0481567H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   373: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0481567H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   473: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0523376H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   349: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0523376H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   497: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0523376H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   373: dequantize: Dequantized input0-(f32[1,64,80,80][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0523376H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   349: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0287323H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   373: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0287323H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   349: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0413208H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   373: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.0413208H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   473: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.057251H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   349: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.057251H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   497: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.057251H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:38] [E] Error[9]: Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [type.cpp:186: infer_type] Could not infer output types for operation:   373: dequantize: Dequantized input0-(f32[1,128,40,40][]so[], mem_prop=0, align=4) | input0 reshape out_transpose_out reshape out slice_U28 out-(i8[][]so[], mem_prop=0, align=1), MyelinPW(21015) - Input Dequantization 0 scale weightsHalf-0.057251H:(f16[][]so[], mem_prop=0, align=2)<entry>, stream = 0 // MyelinPW(21015) - Input Dequantization 0, axis = 0, No matching rules found for input operand types In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1783
+[12/14/2026-02:35:49] [I] [TRT] [GraphReduction] The approximate region cut reduction algorithm is called.
+[12/14/2026-02:35:49] [I] [TRT] Detected 1 inputs and 1 output network tensors.
+[12/14/2026-02:35:51] [I] [TRT] Total Host Persistent Memory: 425888 bytes
+[12/14/2026-02:35:51] [I] [TRT] Total Device Persistent Memory: 0 bytes
+[12/14/2026-02:35:51] [I] [TRT] Max Scratch Memory: 0 bytes
+[12/14/2026-02:35:51] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 158 steps to complete.
+[12/14/2026-02:35:51] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 3.42465ms to assign 9 blocks to 158 nodes requiring 10599424 bytes.
+[12/14/2026-02:35:51] [I] [TRT] Total Activation Memory: 10598400 bytes
+[12/14/2026-02:35:51] [I] [TRT] Total Weights Memory: 11178114 bytes
+[12/14/2026-02:35:51] [I] [TRT] Compiler backend is used during engine execution.
+[12/14/2026-02:35:51] [I] [TRT] Engine generation completed in 13.2296 seconds.
+[12/14/2026-02:35:51] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 1 MiB, GPU 151 MiB
+[12/14/2026-02:35:51] [I] Created engine with size: 12.2321 MiB
+[12/14/2026-02:35:51] [I] Engine built in 13.6604 sec.
+[12/14/2026-02:35:51] [I] [TRT] Loaded 3350462 bytes of cache from file: artifacts/timing_trt10.cache
+[12/14/2026-02:35:51] [I] [TRT] Serialized 27 bytes of code generator cache.
+[12/14/2026-02:35:51] [I] [TRT] Serialized 2868338 bytes of compilation cache.
+[12/14/2026-02:35:51] [I] [TRT] Serialized 8026 timing cache entries
+[12/14/2026-02:35:51] [I] [TRT] Saved 3703237 bytes of timing cache to artifacts/timing_trt10.cache
+[12/14/2026-02:35:51] [I] [TRT] Loaded engine size: 12 MiB
+[12/14/2026-02:35:51] [I] Engine deserialized in 0.0176371 sec.
+[12/14/2026-02:35:51] [I] Skipped inference phase since --skipInference is added.
+&&&& PASSED TensorRT.trtexec [TensorRT v101601] [b11] # /opt/tensorrt/bin/trtexec --onnx=artifacts/yolox_s.int8_headfp16.onnx --stronglyTyped --saveEngine=artifacts/engines_trt10/yolox_s.int8_headfp16.b1.plan --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/raw/layers/layers_yolox_s.int8_headfp16.b1.trt10.json --timingCacheFile=artifacts/timing_trt10.cache

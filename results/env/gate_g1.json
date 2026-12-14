@@ -1,0 +1,9 @@
+{
+  "gate": "G1",
+  "n_images": 50,
+  "max_abs_diff": 0.00028890371322631836,
+  "detections_identical": true,
+  "passed": true,
+  "torch": "2.15.0+cpu",
+  "onnxruntime": "1.32.0"
+}

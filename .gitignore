@@ -1,0 +1,16 @@
+artifacts/
+weights/
+.venv-tools/
+__pycache__/
+*.pyc
+*.plan
+*.onnx
+*.npy
+!results/raw/times/*.npy
+results/raw/dets/
+results/raw/hub_outputs/
+.qai_hub/
+*.token
+.env
+results/raw/logs/hub_*.log
+results/raw/logs/chain.log

@@ -1,0 +1,7 @@
+{
+  "model": "yolox_s_focusconv",
+  "max_abs_diff_vs_original_torch": 0.0,
+  "n_images": 20,
+  "slice_ops_remaining": 0,
+  "n_nodes": 272
+}

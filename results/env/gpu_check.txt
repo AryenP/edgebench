@@ -1,0 +1,123 @@
+===== (1) Windows host: nvidia-smi =====
+Sun Dec 13 18:13:20 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 621.47                 KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070      WDDM  |   00000000:01:00.0  On |                  N/A |
+|  0%   39C    P0             32W /  200W |     892MiB /  12282MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1996    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    0   N/A  N/A            3432    C+G   ...ntrolPanel\SystemSettings.exe      N/A      |
+|    0   N/A  N/A            7760    C+G   ...xyewy\ShellExperienceHost.exe      N/A      |
+|    0   N/A  N/A            8164    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A            8236    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A            9656    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A            9680    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A            9868    C+G   ...cw5n1h2txyewy\WidgetBoard.exe      N/A      |
+|    0   N/A  N/A           12412    C+G   ....0.4370.61\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           12516    C+G   ...App_cw5n1h2txyewy\LockApp.exe      N/A      |
+|    0   N/A  N/A           14060    C+G   ...iles\Riot Vanguard\vgtray.exe      N/A      |
+|    0   N/A  N/A           14872    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A           15524    C+G   ...__8wekyb3d8bbwe\XboxPcApp.exe      N/A      |
+|    0   N/A  N/A           15544    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A           15616    C+G   ..._8wekyb3d8bbwe\XboxPcTray.exe      N/A      |
+|    0   N/A  N/A           16528    C+G   ...r\frontend\Docker Desktop.exe      N/A      |
+|    0   N/A  N/A           17136    C+G   ...t\Edge\Application\msedge.exe      N/A      |
+|    0   N/A  N/A           18360    C+G   ...t\Edge\Application\msedge.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+===== (2) WSL2 Ubuntu: /usr/lib/wsl/lib/nvidia-smi =====
+Sun Dec 13 18:13:16 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.85.01              KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   37C    P8             13W /  200W |     788MiB /  12282MiB |     11%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+===== (3) container: cuda-sample nbody =====
+> Windowed mode
+> Simulation data stored in video memory
+> Single precision floating point simulation
+> 1 Devices used for simulation
+MapSMtoCores for SM 8.9 is undefined.  Default to use 128 Cores/SM
+MapSMtoArchName for SM 8.9 is undefined.  Default to use Ampere
+GPU Device 0: "Ampere" with compute capability 8.9
+
+> Compute 8.9 CUDA device: [NVIDIA GeForce RTX 4070]
+47104 bodies, total time for 10 iterations: 27.715 ms
+= 800.583 billion interactions per second
+= 16011.668 single-precision GFLOP/s at 20 flops per interaction
+===== (4) bench base image nvcr.io/nvidia/tensorrt:26.05-py3 =====
+=====================
+== NVIDIA TensorRT ==
+=====================
+NVIDIA Release 26.05 (build 313520363)
+NVIDIA TensorRT Version 10.16.1
+Copyright (c) 2016-2024, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Container image Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+https://developer.nvidia.com/tensorrt
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+To install the open-source samples corresponding to this TensorRT release version
+run /opt/tensorrt/install_opensource.sh.  To build the open source parsers,
+plugins, and samples for current top-of-tree on master or a different branch,
+run /opt/tensorrt/install_opensource.sh -b <branch>
+See https://github.com/NVIDIA/TensorRT for more information.
+Mon Dec 14 02:13:20 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.85.01              KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   38C    P0             32W /  200W |     908MiB /  12282MiB |      2%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+/opt/tensorrt/bin/trtexec
+tensorrt 10.16.1.11
+cuda-bindings       13.2.0
+cuda-core           0.7.0
+cuda-pathfinder     1.5.4
+cuda-python         13.2.0
+cuda-toolkit        13.2.1
+numba-cuda          0.30.1
+numpy               1.26.4
+nvidia-cuda-cccl    13.2.75
+nvidia-cuda-nvrtc   13.2.78
+nvidia-cuda-runtime 13.2.75
+tensorrt            10.16.1.11
