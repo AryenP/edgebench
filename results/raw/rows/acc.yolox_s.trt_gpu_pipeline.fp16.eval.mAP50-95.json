@@ -1,0 +1,17 @@
+{
+ "model": "yolox_s",
+ "backend": "trt_gpu_pipeline",
+ "backend_version": "10.16.1.11",
+ "precision": "fp16",
+ "variant": "",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "RTX 4070",
+ "eval_n": 4500,
+ "split": "eval",
+ "nvjpeg_fallbacks": 0,
+ "timestamp": "2026-12-14T23:16:35+0000",
+ "notes": "mAP through the GPU pre/post pipeline (conf 0.001); torch 2.15.0+cu132 torchvision 0.29.2+cu132",
+ "metric": "mAP50-95",
+ "metric_value": 0.4045050865169986
+}
