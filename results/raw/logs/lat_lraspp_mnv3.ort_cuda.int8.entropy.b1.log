@@ -1,0 +1,18 @@
+[0;93m2026-12-14 04:03:56.770413664 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[1;31m2026-12-14 04:03:57.021840330 [E:onnxruntime:, inference_session.cc:3309 operator()] This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.[m
+[0;93m2026-12-14 04:03:57.040148035 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[0;93m2026-12-14 04:04:21.037948104 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[1;31m2026-12-14 04:04:21.291583311 [E:onnxruntime:, inference_session.cc:3309 operator()] This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.[m
+[0;93m2026-12-14 04:04:21.309140062 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[0;93m2026-12-14 04:04:48.901774474 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[1;31m2026-12-14 04:04:49.159963675 [E:onnxruntime:, inference_session.cc:3309 operator()] This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.[m
+[0;93m2026-12-14 04:04:49.182683983 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[0;93m2026-12-14 04:31:30.570372625 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[1;31m2026-12-14 04:31:30.819914435 [E:onnxruntime:, inference_session.cc:3309 operator()] This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.[m
+[0;93m2026-12-14 04:31:30.832675115 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[0;93m2026-12-14 04:32:02.656536055 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[1;31m2026-12-14 04:32:02.915944678 [E:onnxruntime:, inference_session.cc:3309 operator()] This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.[m
+[0;93m2026-12-14 04:32:02.938682529 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[0;93m2026-12-14 04:32:35.371791289 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[1;31m2026-12-14 04:32:35.624715243 [E:onnxruntime:, inference_session.cc:3309 operator()] This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.[m
+[0;93m2026-12-14 04:32:35.647934197 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m

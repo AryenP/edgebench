@@ -12,7 +12,7 @@ mkdir -p $E $LOG $L
   --quantize_mode int8 --calibration_data_path $A/calib_$M.npy --calibration_method entropy \
   --high_precision_dtype fp16 --output_path $A/$M.int8_entropy.onnx > $LOG/quant_$M.int8_entropy.log 2>&1
 python -m edgebench.quant.int8_ort --onnx $A/$M.fp32.onnx --calib $A/calib_$M.npy --out $A/$M.int8_ort.onnx \
-  --input-name input --n 100 > $LOG/quant_$M.int8_ort.log 2>&1
+  --input-name input --n 300 > $LOG/quant_$M.int8_ort.log 2>&1
 ls -la $A/$M.*.onnx
 
 for V in fp32 fp16 int8_entropy; do

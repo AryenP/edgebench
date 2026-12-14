@@ -1,0 +1,1 @@
+[0;93m2026-12-14 03:07:47.294196275 [W:onnxruntime:Default, tensorrt_execution_provider.cc:232 loadTimingCacheFile] [TensorRT EP] Could not read timing cache from: artifacts/ort_trt_cache/yolox_s.fp32.fp32/TensorrtExecutionProvider_cache_sm89.timing. A new timing cache will be generated and written.[m

@@ -1,0 +1,17 @@
+{
+ "model": "yolox_s",
+ "backend": "ort_cuda",
+ "backend_version": "1.32.0",
+ "precision": "fp16",
+ "variant": "",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "RTX 4070",
+ "eval_n": 4500,
+ "split": "eval",
+ "postproc_p50_ms": 1.2571285001286014,
+ "timestamp": "2026-12-14T03:36:53+0000",
+ "notes": "",
+ "metric": "mAP50",
+ "metric_value": 0.5929195251071794
+}

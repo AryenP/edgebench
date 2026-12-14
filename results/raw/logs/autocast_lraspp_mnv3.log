@@ -1,0 +1,6 @@
+2026-12-14 03:44:16,734 - [modelopt][onnx] - INFO - Successfully enabled 1 EPs for ORT: ['CPUExecutionProvider']
+2026-12-14 03:44:16,913 - [modelopt][onnx] - INFO - Running ONNX Runtime to obtain reference outputs (this may take a while)...
+2026-12-14 03:44:17,160 - [modelopt][onnx] - WARNING - Did not find  in value info map! Assuming not castable
+2026-12-14 03:44:17,167 - [modelopt][onnx] - WARNING - Some initializers contain values smaller than smallest fp16 value, values will be replaced with 6.0e-08.
+2026-12-14 03:44:17,303 - [modelopt][onnx] - INFO - Converted 146/146 nodes (100.00%) to fp16
+2026-12-14 03:44:17,307 - [modelopt][onnx] - INFO - Converted model saved to artifacts/lraspp_mnv3.fp16.onnx

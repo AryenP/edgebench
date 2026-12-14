@@ -10,21 +10,9 @@ GPU=$(/usr/lib/wsl/lib/nvidia-smi --query-gpu=name,driver_version,vbios_version,
 CPU=$(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')
 DIGESTS=$(for i in edgebench:trt10 nvcr.io/nvidia/tensorrt:26.05-py3 nvcr.io/nvidia/tensorrt:26.11-py3 nvcr.io/nvidia/pytorch:26.11-py3; do
   d=$(docker image inspect --format '{{.Id}} {{.RepoDigests}}' $i 2>/dev/null) && echo "\"$i\": \"$d\","; done)
-CONT=$(scripts/dk.sh -- python - <<'EOF' 2>/dev/null | tail -1
-import json, subprocess, tensorrt, onnxruntime, numpy, onnx
-def sh(c):
-    try: return subprocess.check_output(c, shell=True, text=True, stderr=subprocess.DEVNULL).strip()
-    except Exception: return None
-print(json.dumps({"tensorrt": tensorrt.__version__, "onnxruntime": onnxruntime.__version__,
-  "ort_providers": onnxruntime.get_available_providers(), "numpy": numpy.__version__, "onnx": onnx.__version__,
-  "modelopt": sh("/opt/quant/bin/pip show nvidia-modelopt | grep ^Version | cut -d' ' -f2"),
-  "modelopt_env_onnxruntime": sh("/opt/quant/bin/pip list 2>/dev/null | grep -i onnxruntime"),
-  "cuda": sh("echo $CUDA_VERSION"), "cudnn": sh("echo $CUDNN_VERSION"),
-  "python": sh("python3 --version"), "ubuntu": sh(". /etc/os-release; echo $VERSION_ID")}))
-EOF
-)
+CONT=$(scripts/dk.sh -- python scripts/env_container.py 2>/dev/null | tail -1)
 source .venv-tools/bin/activate
-TOOLS=$(python -c "import json,torch,onnx,onnxruntime,qai_hub,sys; print(json.dumps({'python':sys.version.split()[0],'torch':torch.__version__,'onnx':onnx.__version__,'onnxruntime':onnxruntime.__version__,'qai_hub':qai_hub.__version__}))")
+TOOLS=$(python -c "import json,torch,onnx,onnxruntime,qai_hub,sys; print(json.dumps({'python':sys.version.split()[0],'torch':torch.__version__,'onnx':onnx.__version__,'onnxruntime':onnxruntime.__version__,'qai_hub':str(qai_hub.__version__)}))")
 cat > results/env/env.json <<EOF
 {
  "captured": "$(date -Iseconds)",

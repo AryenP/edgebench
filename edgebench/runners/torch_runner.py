@@ -28,8 +28,12 @@ def load(model_key):
     net = torchvision.models.segmentation.lraspp_mobilenet_v3_large(weights=w).eval()
 
     class Wrap(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.net = net  # registered so .cuda() moves it
+
         def forward(self, x):
-            return net(x)["out"]
+            return self.net(x)["out"]
     return Wrap().eval(), "artifacts/sample_lraspp_mnv3.npy"
 
 

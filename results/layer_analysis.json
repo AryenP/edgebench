@@ -1,0 +1,5235 @@
+{
+ "lraspp_mnv3.fp16.b1": {
+  "n_layers": 140,
+  "total_ms": 2.03107326,
+  "n_reformat": 43,
+  "reformat_ms": 0.0358226,
+  "reformat_time_pct": 1.7637276166001026,
+  "reformat_boundaries": {
+   "Float->Half": 1,
+   "Half->Half": 42
+  },
+  "dtype_counts": {
+   "Half": 139,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 1.9823468599999996,
+   "Float": 0.0487264
+  },
+  "layer_type_counts": {
+   "Reformat": 1,
+   "CaskConvolution": 39,
+   "NoOp": 42,
+   "kgen": 20,
+   "CaskPooling": 9,
+   "CaskGemmConvolution": 27,
+   "Resize": 2
+  },
+  "layer_type_time_ms": {
+   "Reformat": 0.0358226,
+   "CaskConvolution": 0.9170488000000001,
+   "NoOp": 0.0,
+   "kgen": 0.35787276000000007,
+   "CaskPooling": 0.144611,
+   "CaskGemmConvolution": 0.5345262000000001,
+   "Resize": 0.041191900000000004
+  },
+  "n_layers_under_10us": 45,
+  "time_in_layers_under_10us_pct": 1.2253255699895338,
+  "non_int8_layers_by_time": [
+   {
+    "name": "__myl_Cast_myl139_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0487264
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0462509
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0438357
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.1/block.1.0/Conv + /m/backbone/backbone.4/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0388192
+   },
+   {
+    "name": "/m/backbone/backbone.13/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0321433
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.3/block.3.0/Conv + /m/backbone/backbone.15/Add",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0320874
+   },
+   {
+    "name": "/m/backbone/backbone.2/block/block.0/block.0.0/Conv + /m/backbone/backbone.2/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0310086
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.3/block.3.0/Conv + /m/backbone/backbone.14/Add",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0298936
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.1/block.1.0/Conv + /m/backbone/backbone.5/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0291808
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.3/block.3.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0276044
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.0/block.0.0/Conv + /m/backbone/backbone.5/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0265262
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0265107
+   },
+   {
+    "name": "/m/backbone/backbone.1/block/block.0/block.0.0/Conv + /m/backbone/backbone.1/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0264433
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl24_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0257975
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0257677
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0256676
+   },
+   {
+    "name": "/m/backbone/backbone.8/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0255499
+   },
+   {
+    "name": "/m/backbone/backbone.3/block/block.1/block.1.0/Conv + /m/backbone/backbone.3/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0252099
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.024876
+   },
+   {
+    "name": "/m/backbone/backbone.3/block/block.0/block.0.0/Conv + /m/backbone/backbone.3/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0248747
+   },
+   {
+    "name": "/m/backbone/backbone.1/block/block.1/block.1.0/Conv + /m/backbone/backbone.1/Add",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0246315
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.024629
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.02447
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.024417
+   },
+   {
+    "name": "/m/backbone/backbone.12/block/block.3/block.3.0/Conv + /m/backbone/backbone.12/Add",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0242204
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "Cast_myl139_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0487264
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0462509
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0438357
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.1/block.1.0/Conv + /m/backbone/backbone.4/blo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0388192
+   },
+   {
+    "name": "input_cast_to_fp16",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.0358226
+   },
+   {
+    "name": "/m/backbone/backbone.13/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0321433
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.3/block.3.0/Conv + /m/backbone/backbone.15/A",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0320874
+   },
+   {
+    "name": "/m/backbone/backbone.2/block/block.0/block.0.0/Conv + /m/backbone/backbone.2/blo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0310086
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.3/block.3.0/Conv + /m/backbone/backbone.14/A",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0298936
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.1/block.1.0/Conv + /m/backbone/backbone.5/blo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0291808
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.3/block.3.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0276044
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.0/block.0.0/Conv + /m/backbone/backbone.5/blo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0265262
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0265107
+   },
+   {
+    "name": "/m/backbone/backbone.1/block/block.0/block.0.0/Conv + /m/backbone/backbone.1/blo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0264433
+   },
+   {
+    "name": "CastCastMulAddMinMaxMulCast_myl24_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0257975
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0257677
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/blo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0256676
+   },
+   {
+    "name": "/m/backbone/backbone.8/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0255499
+   },
+   {
+    "name": "/m/backbone/backbone.3/block/block.1/block.1.0/Conv + /m/backbone/backbone.3/blo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0252099
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.024876
+   }
+  ]
+ },
+ "lraspp_mnv3.fp32.b1": {
+  "n_layers": 173,
+  "total_ms": 2.42160977,
+  "n_reformat": 67,
+  "reformat_ms": 0.0942441,
+  "reformat_time_pct": 3.8917954976701306,
+  "reformat_boundaries": {
+   "Float->Float": 67
+  },
+  "dtype_counts": {
+   "Float": 173
+  },
+  "dtype_time_ms": {
+   "Float": 2.4216097700000008
+  },
+  "layer_type_counts": {
+   "CaskConvolution": 47,
+   "NoOp": 60,
+   "kgen": 29,
+   "Reformat": 7,
+   "CaskPooling": 9,
+   "CaskGemmConvolution": 19,
+   "Resize": 2
+  },
+  "layer_type_time_ms": {
+   "CaskConvolution": 1.2435858,
+   "NoOp": 0.0,
+   "kgen": 0.47547776999999997,
+   "Reformat": 0.0942441,
+   "CaskPooling": 0.1457479,
+   "CaskGemmConvolution": 0.39692279999999996,
+   "Resize": 0.0656314
+  },
+  "n_layers_under_10us": 65,
+  "time_in_layers_under_10us_pct": 1.8915958536126982,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/m/backbone/backbone.14/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0539234
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0505211
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Float",
+    "ms": 0.049653
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.3/block.3.0/Conv + /m/backbone/backbone.14/Add",
+    "type": "CaskGemmConvolution",
+    "dtype": "Float",
+    "ms": 0.0399723
+   },
+   {
+    "name": "/m/backbone/backbone.13/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.039045
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.3/block.3.0/Conv + /m/backbone/backbone.15/Add",
+    "type": "CaskGemmConvolution",
+    "dtype": "Float",
+    "ms": 0.0388755
+   },
+   {
+    "name": "/m/backbone/backbone.2/block/block.0/block.0.0/Conv + /m/backbone/backbone.2/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0367523
+   },
+   {
+    "name": "/m/backbone/backbone.12/block/block.3/block.3.0/Conv + /m/backbone/backbone.12/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0364849
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0352055
+   },
+   {
+    "name": "/m/backbone/backbone.1/block/block.0/block.0.0/Conv + /m/backbone/backbone.1/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0329466
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.1/block.1.0/Conv + /m/backbone/backbone.5/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0324235
+   },
+   {
+    "name": "/m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0321972
+   },
+   {
+    "name": "/m/backbone/backbone.2/block/block.1/block.1.0/Conv + /m/backbone/backbone.2/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0307296
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0304323
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.1/block.1.0/Conv + /m/backbone/backbone.4/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0302066
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0297091
+   },
+   {
+    "name": "__myl_MulAddMinMaxMul_myl24_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0294675
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.0/block.0.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0292197
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.1/block.1.0/Conv + /m/backbone/backbone.6/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0287257
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.0/block.0.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0284216
+   },
+   {
+    "name": "/m/backbone/backbone.3/block/block.1/block.1.0/Conv + /m/backbone/backbone.3/block/block.1/block.1.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0283673
+   },
+   {
+    "name": "/m/backbone/backbone.1/block/block.1/block.1.0/Conv + /m/backbone/backbone.1/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0279397
+   },
+   {
+    "name": "/m/backbone/backbone.13/block/block.3/block.3.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0277886
+   },
+   {
+    "name": "/m/backbone/backbone.16/backbone.16.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.027668
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0262229
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "/m/backbone/backbone.14/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0539234
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0505211
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Float",
+    "ms": 0.049653
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.3/block.3.0/Conv + /m/backbone/backbone.14/A",
+    "type": "CaskGemmConvolution",
+    "dtype": "Float",
+    "ms": 0.0399723
+   },
+   {
+    "name": "/m/backbone/backbone.13/block/block.1/block.1.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.039045
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.3/block.3.0/Conv + /m/backbone/backbone.15/A",
+    "type": "CaskGemmConvolution",
+    "dtype": "Float",
+    "ms": 0.0388755
+   },
+   {
+    "name": "/m/backbone/backbone.2/block/block.0/block.0.0/Conv + /m/backbone/backbone.2/blo",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0367523
+   },
+   {
+    "name": "/m/backbone/backbone.12/block/block.3/block.3.0/Conv + /m/backbone/backbone.12/A",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0364849
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0352055
+   },
+   {
+    "name": "/m/backbone/backbone.1/block/block.0/block.0.0/Conv + /m/backbone/backbone.1/blo",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0329466
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.1/block.1.0/Conv + /m/backbone/backbone.5/blo",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0324235
+   },
+   {
+    "name": "/m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0321972
+   },
+   {
+    "name": "/m/backbone/backbone.2/block/block.1/block.1.0/Conv + /m/backbone/backbone.2/blo",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0307296
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0304323
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.1/block.1.0/Conv + /m/backbone/backbone.4/blo",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0302066
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0297091
+   },
+   {
+    "name": "MulAddMinMaxMul_myl24_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0294675
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.0/block.0.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0292197
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.1/block.1.0/Conv + /m/backbone/backbone.6/blo",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0287257
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.0/block.0.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0284216
+   }
+  ]
+ },
+ "lraspp_mnv3.int8_entropy.b1": {
+  "n_layers": 216,
+  "total_ms": 3.45082057,
+  "n_reformat": 107,
+  "reformat_ms": 1.35247967,
+  "reformat_time_pct": 39.19298736532105,
+  "reformat_boundaries": {
+   "Float->Int8": 1,
+   "Int8->Half": 21,
+   "Half->Int8": 20,
+   "Int8->Int8": 29,
+   "Half->Half": 36
+  },
+  "dtype_counts": {
+   "Int8": 135,
+   "Half": 80,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Int8": 2.607931900000001,
+   "Half": 0.78543307,
+   "Float": 0.0574556
+  },
+  "layer_type_counts": {
+   "Reformat": 67,
+   "NoOp": 41,
+   "CaskConvolution": 66,
+   "kgen": 31,
+   "CaskPooling": 9,
+   "Resize": 2
+  },
+  "layer_type_time_ms": {
+   "Reformat": 1.35247967,
+   "NoOp": 0.0,
+   "CaskConvolution": 1.2982515,
+   "kgen": 0.5760408,
+   "CaskPooling": 0.18244229999999997,
+   "Resize": 0.0416063
+  },
+  "n_layers_under_10us": 42,
+  "time_in_layers_under_10us_pct": 0.2771679896413739,
+  "non_int8_layers_by_time": [
+   {
+    "name": "__myl_Cast_myl215_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0574556
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.025907
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl4_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0206694
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl63_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.02014
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl89_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0201355
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl76_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0196245
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl52_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0196161
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl69_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0194952
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl95_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0194251
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl82_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0192199
+   },
+   {
+    "name": "m.classifier.high_classifier.weight + m.classifier.high_classifier.weight_QuantizeLinear + /m/classifier/high_classifier",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0186442
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl56_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0181375
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl120_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0178747
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl106_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0177699
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl140_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0174729
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl180_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.017405
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl200_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0172446
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl126_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0167948
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl160_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0154721
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl100_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0147695
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl146_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0141205
+   },
+   {
+    "name": "__myl_CastCastAddCast_myl212_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.013015
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl186_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0127487
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl166_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0122815
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "Cast_myl215_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0574556
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0335
+   },
+   {
+    "name": "onnx::Conv_666 + onnx::Conv_666_QuantizeLinear + /m/backbone/backbone.14/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0328352
+   },
+   {
+    "name": "onnx::Conv_675 + onnx::Conv_675_QuantizeLinear + /m/backbone/backbone.15/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0318352
+   },
+   {
+    "name": "input_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0309979
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.15/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0303991
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.14/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0293617
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.6/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0278471
+   },
+   {
+    "name": "onnx::Conv_657 + onnx::Conv_657_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0272529
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.5/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0263717
+   },
+   {
+    "name": "/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0261397
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.025907
+   },
+   {
+    "name": "onnx::Conv_639 + onnx::Conv_639_QuantizeLinear + /m/backbone/backbone.11/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0258104
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Int8",
+    "ms": 0.025769
+   },
+   {
+    "name": "onnx::Conv_564 + onnx::Conv_564_QuantizeLinear + /m/backbone/backbone.3/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0254088
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.13/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0252055
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.12/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.025089
+   },
+   {
+    "name": "onnx::Conv_660 + onnx::Conv_660_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0250781
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.4/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0248377
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Int8",
+    "ms": 0.0245039
+   }
+  ]
+ },
+ "lraspp_mnv3.int8_headfp16.b1": {
+  "n_layers": 218,
+  "total_ms": 3.20086544,
+  "n_reformat": 109,
+  "reformat_ms": 1.23747994,
+  "reformat_time_pct": 38.66079231371876,
+  "reformat_boundaries": {
+   "Float->Int8": 1,
+   "Int8->Half": 20,
+   "Half->Int8": 21,
+   "Int8->Int8": 25,
+   "Half->Half": 42
+  },
+  "dtype_counts": {
+   "Int8": 124,
+   "Half": 93,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Int8": 2.2817163,
+   "Half": 0.8646714399999998,
+   "Float": 0.0544777
+  },
+  "layer_type_counts": {
+   "Reformat": 64,
+   "NoOp": 46,
+   "CaskConvolution": 64,
+   "kgen": 31,
+   "CaskPooling": 9,
+   "CaskGemmConvolution": 2,
+   "Resize": 2
+  },
+  "layer_type_time_ms": {
+   "Reformat": 1.2374799400000005,
+   "NoOp": 0.0,
+   "CaskConvolution": 1.1783871999999997,
+   "kgen": 0.5383783000000001,
+   "CaskPooling": 0.1769512,
+   "CaskGemmConvolution": 0.0304906,
+   "Resize": 0.039178199999999996
+  },
+  "n_layers_under_10us": 49,
+  "time_in_layers_under_10us_pct": 0.8919475227924608,
+  "non_int8_layers_by_time": [
+   {
+    "name": "__myl_Cast_myl217_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0544777
+   },
+   {
+    "name": "/m/classifier/cbr/cbr.0/Conv + /m/classifier/cbr/cbr.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0234496
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0233022
+   },
+   {
+    "name": "onnx::Conv_579 + onnx::Conv_579_QuantizeLinear + /m/backbone/backbone.4/block/block.3/block.3.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0209769
+   },
+   {
+    "name": "onnx::Conv_588 + onnx::Conv_588_QuantizeLinear + /m/backbone/backbone.5/block/block.3/block.3.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0206609
+   },
+   {
+    "name": "__myl_CastCastAddCast_myl38_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0187395
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl92_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0187358
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl4_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0185542
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl79_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0182263
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl55_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0181401
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl66_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0180831
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl85_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0175994
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl72_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0175943
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl98_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0169255
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl183_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0169057
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl59_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0167864
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl129_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0167196
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl203_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0165311
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl123_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0163055
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl109_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.016298
+   },
+   {
+    "name": "/m/classifier/high_classifier/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0162823
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl143_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0161202
+   },
+   {
+    "name": "/m/classifier/scale/scale.0/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0160407
+   },
+   {
+    "name": "/m/classifier/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.015876
+   },
+   {
+    "name": "/m/classifier/low_classifier/Conv + /m/classifier/Add",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0155382
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "Cast_myl217_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0544777
+   },
+   {
+    "name": "onnx::Conv_666 + onnx::Conv_666_QuantizeLinear + /m/backbone/backbone.14/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0325368
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0317186
+   },
+   {
+    "name": "onnx::Conv_675 + onnx::Conv_675_QuantizeLinear + /m/backbone/backbone.15/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0317059
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.15/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0300807
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.14/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0299819
+   },
+   {
+    "name": "input_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0287849
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Int8",
+    "ms": 0.0263631
+   },
+   {
+    "name": "onnx::Conv_657 + onnx::Conv_657_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0258044
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.13/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0253878
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Int8",
+    "ms": 0.025185
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.6/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0245991
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.5/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0245759
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.12/block/bl",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0240895
+   },
+   {
+    "name": "onnx::Conv_639 + onnx::Conv_639_QuantizeLinear + /m/backbone/backbone.11/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0237614
+   },
+   {
+    "name": "onnx::Conv_660 + onnx::Conv_660_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0235861
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.4/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0235753
+   },
+   {
+    "name": "/m/classifier/cbr/cbr.0/Conv + /m/classifier/cbr/cbr.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0234496
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0233022
+   },
+   {
+    "name": "/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0231289
+   }
+  ]
+ },
+ "lraspp_mnv3.int8_max.b1": {
+  "n_layers": 216,
+  "total_ms": 4.2691257,
+  "n_reformat": 107,
+  "reformat_ms": 1.6336705,
+  "reformat_time_pct": 38.26709764015616,
+  "reformat_boundaries": {
+   "Float->Int8": 1,
+   "Int8->Half": 21,
+   "Half->Int8": 20,
+   "Int8->Int8": 29,
+   "Half->Half": 36
+  },
+  "dtype_counts": {
+   "Int8": 135,
+   "Half": 80,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Int8": 3.1795131000000003,
+   "Half": 0.9675605999999999,
+   "Float": 0.122052
+  },
+  "layer_type_counts": {
+   "Reformat": 67,
+   "NoOp": 41,
+   "CaskConvolution": 66,
+   "kgen": 31,
+   "CaskPooling": 9,
+   "Resize": 2
+  },
+  "layer_type_time_ms": {
+   "Reformat": 1.6336705,
+   "NoOp": 0.0,
+   "CaskConvolution": 1.6098885999999997,
+   "kgen": 0.7778892,
+   "CaskPooling": 0.20235650000000002,
+   "Resize": 0.0453209
+  },
+  "n_layers_under_10us": 43,
+  "time_in_layers_under_10us_pct": 0.41605942874907614,
+  "non_int8_layers_by_time": [
+   {
+    "name": "__myl_Cast_myl215_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.122052
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0309496
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl4_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0280267
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl52_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0270427
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl89_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0264389
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl63_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0264124
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl56_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0263958
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl76_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0260754
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl82_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0259497
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl69_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0259028
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl95_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0247301
+   },
+   {
+    "name": "m.classifier.high_classifier.weight + m.classifier.high_classifier.weight_QuantizeLinear + /m/classifier/high_classifier",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.022294
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl180_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0217643
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl120_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0213186
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl200_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0213183
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl106_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0209993
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl100_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0206746
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl140_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0194888
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl186_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0190273
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl160_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0187759
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl126_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0176596
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl166_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0157688
+   },
+   {
+    "name": "__myl_CastCastAddCast_myl212_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0156756
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl146_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0147084
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "Cast_myl215_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.122052
+   },
+   {
+    "name": "input_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0526541
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0410299
+   },
+   {
+    "name": "onnx::Conv_666 + onnx::Conv_666_QuantizeLinear + /m/backbone/backbone.14/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0376294
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.6/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0374255
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.5/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0372369
+   },
+   {
+    "name": "onnx::Conv_675 + onnx::Conv_675_QuantizeLinear + /m/backbone/backbone.15/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0367061
+   },
+   {
+    "name": "onnx::Conv_555 + onnx::Conv_555_QuantizeLinear + /m/backbone/backbone.2/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0350326
+   },
+   {
+    "name": "onnx::Conv_564 + onnx::Conv_564_QuantizeLinear + /m/backbone/backbone.3/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0333923
+   },
+   {
+    "name": "/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0328963
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/m/backbone/backbone.4/block/blo",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0321781
+   },
+   {
+    "name": "onnx::Conv_588 + onnx::Conv_588_QuantizeLinear + /m/backbone/backbone.5/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0318307
+   },
+   {
+    "name": "onnx::Conv_660 + onnx::Conv_660_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0316275
+   },
+   {
+    "name": "onnx::Conv_582 + onnx::Conv_582_QuantizeLinear + /m/backbone/backbone.5/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0314546
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0309496
+   },
+   {
+    "name": "onnx::Conv_657 + onnx::Conv_657_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0307735
+   },
+   {
+    "name": "onnx::Conv_591 + onnx::Conv_591_QuantizeLinear + /m/backbone/backbone.6/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0307072
+   },
+   {
+    "name": "onnx::Conv_639 + onnx::Conv_639_QuantizeLinear + /m/backbone/backbone.11/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0304597
+   },
+   {
+    "name": "onnx::Conv_579 + onnx::Conv_579_QuantizeLinear + /m/backbone/backbone.4/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0302648
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_588 + onnx::Conv_588_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0301201
+   }
+  ]
+ },
+ "lraspp_mnv3.int8_sefp16.b1": {
+  "n_layers": 221,
+  "total_ms": 3.60530434,
+  "n_reformat": 112,
+  "reformat_ms": 1.18626414,
+  "reformat_time_pct": 32.903301028950025,
+  "reformat_boundaries": {
+   "Float->Int8": 1,
+   "Int8->Half": 25,
+   "Half->Int8": 24,
+   "Half->Half": 60,
+   "Int8->Int8": 2
+  },
+  "dtype_counts": {
+   "Int8": 73,
+   "Half": 147,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Int8": 1.7025723000000001,
+   "Half": 1.8362774399999997,
+   "Float": 0.0664546
+  },
+  "layer_type_counts": {
+   "Reformat": 54,
+   "NoOp": 59,
+   "CaskConvolution": 49,
+   "kgen": 31,
+   "CaskPooling": 9,
+   "CaskGemmConvolution": 17,
+   "Resize": 2
+  },
+  "layer_type_time_ms": {
+   "Reformat": 1.18626414,
+   "NoOp": 0.0,
+   "CaskConvolution": 1.1468113,
+   "kgen": 0.6862401000000001,
+   "CaskPooling": 0.2156149,
+   "CaskGemmConvolution": 0.32980339999999997,
+   "Resize": 0.040570499999999995
+  },
+  "n_layers_under_10us": 61,
+  "time_in_layers_under_10us_pct": 0.48314201402481327,
+  "non_int8_layers_by_time": [
+   {
+    "name": "__myl_Cast_myl220_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0664546
+   },
+   {
+    "name": "onnx::Conv_576 + onnx::Conv_576_QuantizeLinear + onnx::Conv_576_DequantizeLinear + /m/backbone/backbone.4/block/block.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0446857
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0307489
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0300487
+   },
+   {
+    "name": "onnx::Conv_594 + onnx::Conv_594_QuantizeLinear + onnx::Conv_594_DequantizeLinear + /m/backbone/backbone.6/block/block.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0286011
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl38_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0279087
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0278145
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl24_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0277503
+   },
+   {
+    "name": "onnx::Conv_585 + onnx::Conv_585_QuantizeLinear + onnx::Conv_585_DequantizeLinear + /m/backbone/backbone.5/block/block.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0270462
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0265702
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0265273
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0264867
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl4_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0262855
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0262306
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/fc1/Conv + /m/backbone/backbone.4/block/block.2/activation/Relu",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0254972
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl57_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0249943
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/fc1/Conv + /m/backbone/backbone.5/block/block.2/activation/Relu",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.024664
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl50_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0246156
+   },
+   {
+    "name": "/m/backbone/backbone.13/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.024479
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0240414
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl68_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.023878
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl94_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0233737
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl87_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0233584
+   },
+   {
+    "name": "/m/backbone/backbone.12/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0230669
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl81_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0229888
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "Cast_myl220_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0664546
+   },
+   {
+    "name": "onnx::Conv_576 + onnx::Conv_576_QuantizeLinear + onnx::Conv_576_DequantizeLinear",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0446857
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.038058
+   },
+   {
+    "name": "onnx::Conv_666 + onnx::Conv_666_QuantizeLinear + /m/backbone/backbone.14/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0348923
+   },
+   {
+    "name": "input_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0341778
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/Mul_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0340156
+   },
+   {
+    "name": "onnx::Conv_675 + onnx::Conv_675_QuantizeLinear + /m/backbone/backbone.15/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.033912
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.0/block.0.2/Relu_output_0_DequantizeLinear",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.0335188
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/Mul_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.032115
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0307489
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.2/Mul_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0305697
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.0/block.0.2/Relu_output_0_DequantizeLinear",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.0301748
+   },
+   {
+    "name": "onnx::Conv_555 + onnx::Conv_555_QuantizeLinear + /m/backbone/backbone.2/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0301564
+   },
+   {
+    "name": "/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0300746
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0300487
+   },
+   {
+    "name": "onnx::Conv_564 + onnx::Conv_564_QuantizeLinear + /m/backbone/backbone.3/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0298599
+   },
+   {
+    "name": "onnx::Conv_657 + onnx::Conv_657_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0286316
+   },
+   {
+    "name": "onnx::Conv_594 + onnx::Conv_594_QuantizeLinear + onnx::Conv_594_DequantizeLinear",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0286011
+   },
+   {
+    "name": "onnx::Conv_582 + onnx::Conv_582_QuantizeLinear + /m/backbone/backbone.5/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0280439
+   },
+   {
+    "name": "CastCastMulAddMinMaxMulCast_myl38_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0279087
+   }
+  ]
+ },
+ "lraspp_mnv3.int8_sehead.b1": {
+  "n_layers": 223,
+  "total_ms": 3.24983326,
+  "n_reformat": 114,
+  "reformat_ms": 1.03700906,
+  "reformat_time_pct": 31.909608187098186,
+  "reformat_boundaries": {
+   "Float->Int8": 1,
+   "Int8->Half": 23,
+   "Half->Int8": 24,
+   "Half->Half": 65,
+   "Int8->Int8": 1
+  },
+  "dtype_counts": {
+   "Int8": 68,
+   "Half": 154,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Int8": 1.4803563000000004,
+   "Half": 1.708796060000001,
+   "Float": 0.0606809
+  },
+  "layer_type_counts": {
+   "Reformat": 51,
+   "NoOp": 64,
+   "CaskConvolution": 48,
+   "kgen": 31,
+   "CaskPooling": 9,
+   "CaskGemmConvolution": 18,
+   "Resize": 2
+  },
+  "layer_type_time_ms": {
+   "Reformat": 1.0370090600000004,
+   "NoOp": 0.0,
+   "CaskConvolution": 1.0421945999999997,
+   "kgen": 0.6188723,
+   "CaskPooling": 0.1992356,
+   "CaskGemmConvolution": 0.31185169999999995,
+   "Resize": 0.04067
+  },
+  "n_layers_under_10us": 67,
+  "time_in_layers_under_10us_pct": 0.750661897035296,
+  "non_int8_layers_by_time": [
+   {
+    "name": "__myl_Cast_myl222_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0606809
+   },
+   {
+    "name": "onnx::Conv_576 + onnx::Conv_576_QuantizeLinear + onnx::Conv_576_DequantizeLinear + /m/backbone/backbone.4/block/block.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0401056
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.030119
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.029982
+   },
+   {
+    "name": "onnx::Conv_579 + onnx::Conv_579_QuantizeLinear + /m/backbone/backbone.4/block/block.3/block.3.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0264282
+   },
+   {
+    "name": "/m/classifier/cbr/cbr.0/Conv + /m/classifier/cbr/cbr.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0261695
+   },
+   {
+    "name": "onnx::Conv_585 + onnx::Conv_585_QuantizeLinear + onnx::Conv_585_DequantizeLinear + /m/backbone/backbone.5/block/block.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0259574
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl37_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0254603
+   },
+   {
+    "name": "onnx::Conv_594 + onnx::Conv_594_QuantizeLinear + onnx::Conv_594_DequantizeLinear + /m/backbone/backbone.6/block/block.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0253778
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0251453
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl24_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.024604
+   },
+   {
+    "name": "/m/backbone/backbone.13/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0237266
+   },
+   {
+    "name": "/m/Resize",
+    "type": "Resize",
+    "dtype": "Half",
+    "ms": 0.0236514
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0236141
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0235325
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl4_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0233694
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0232686
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl52_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0222951
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/fc1/Conv + /m/backbone/backbone.4/block/block.2/activation/Relu",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0221572
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/fc1/Conv + /m/backbone/backbone.5/block/block.2/activation/Relu",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0220842
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl71_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0212909
+   },
+   {
+    "name": "/m/backbone/backbone.12/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0211873
+   },
+   {
+    "name": "__myl_CastCastAddCast_myl42_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0211518
+   },
+   {
+    "name": "__myl_CastCastMulAddMinMaxMulCast_myl84_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0211031
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.2/fc2/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0210182
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "Cast_myl222_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0606809
+   },
+   {
+    "name": "onnx::Conv_576 + onnx::Conv_576_QuantizeLinear + onnx::Conv_576_DequantizeLinear",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0401056
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.2/Mul_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0374165
+   },
+   {
+    "name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0355431
+   },
+   {
+    "name": "onnx::Conv_666 + onnx::Conv_666_QuantizeLinear + /m/backbone/backbone.14/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0339498
+   },
+   {
+    "name": "onnx::Conv_675 + onnx::Conv_675_QuantizeLinear + /m/backbone/backbone.15/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0317927
+   },
+   {
+    "name": "/m/backbone/backbone.5/Add_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0313718
+   },
+   {
+    "name": "input_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0311924
+   },
+   {
+    "name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.030119
+   },
+   {
+    "name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.029982
+   },
+   {
+    "name": "onnx::Conv_555 + onnx::Conv_555_QuantizeLinear + /m/backbone/backbone.2/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0282102
+   },
+   {
+    "name": "onnx::Conv_564 + onnx::Conv_564_QuantizeLinear + /m/backbone/backbone.3/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0281213
+   },
+   {
+    "name": "/m/backbone/backbone.5/block/block.0/block.0.2/Relu_output_0_DequantizeLinear",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.0281062
+   },
+   {
+    "name": "onnx::Conv_657 + onnx::Conv_657_QuantizeLinear + /m/backbone/backbone.13/block/b",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0272904
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.0/block.0.2/Relu_output_0_DequantizeLinear",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.0268246
+   },
+   {
+    "name": "/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0265652
+   },
+   {
+    "name": "onnx::Conv_579 + onnx::Conv_579_QuantizeLinear + /m/backbone/backbone.4/block/bl",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0264282
+   },
+   {
+    "name": "/m/classifier/cbr/cbr.0/Conv + /m/classifier/cbr/cbr.2/Relu",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0261695
+   },
+   {
+    "name": "/m/backbone/backbone.6/block/block.2/Mul_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0260855
+   },
+   {
+    "name": "/m/backbone/backbone.4/block/block.2/Mul_output_0_QuantizeLinear",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0259788
+   }
+  ]
+ },
+ "yolox_s.fp16.b1": {
+  "n_layers": 165,
+  "total_ms": 2.57936411,
+  "n_reformat": 56,
+  "reformat_ms": 0.52809232,
+  "reformat_time_pct": 20.4737407158852,
+  "reformat_boundaries": {
+   "Half->Half": 56
+  },
+  "dtype_counts": {
+   "Half": 164,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 2.561714710000001,
+   "Float": 0.0176494
+  },
+  "layer_type_counts": {
+   "kgen": 27,
+   "Slice": 4,
+   "Reformat": 38,
+   "CaskConvolution": 60,
+   "NoOp": 21,
+   "CaskJitConv": 6,
+   "CaskGemmConvolution": 3,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "kgen": 0.3751236399999999,
+   "Slice": 0.0564473,
+   "Reformat": 0.5280923200000001,
+   "CaskConvolution": 1.3424291499999998,
+   "NoOp": 0.0,
+   "CaskJitConv": 0.1339789,
+   "CaskGemmConvolution": 0.0436077,
+   "CaskPooling": 0.0465838,
+   "Resize": 0.0333247,
+   "Shuffle": 0.0197766
+  },
+  "n_layers_under_10us": 30,
+  "time_in_layers_under_10us_pct": 2.8505750589822694,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(PWN(/head/reg_convs.0/reg_convs.0.1/act/Sigmoid), PWN(/head/reg_convs.0/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0554824
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0529306
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark2/dark2.1/m/m.0/conv2/act/Si",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0503218
+   },
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/act/Sigmoid), PWN(/backbone/backbone/stem/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0458683
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(PWN(/head/cls_convs.0/cls_convs.0.1/act/Sigmoid), PWN(/head/cls_convs.0/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.038018
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.1/conv3/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0323177
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0316914
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0315778
+   },
+   {
+    "name": "/backbone/bu_conv1/conv/Conv + PWN(PWN(/backbone/bu_conv1/act/Sigmoid), PWN(/backbone/bu_conv1/act/Mul))",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0300722
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0288668
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv1/act/Sigmoi",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0281685
+   },
+   {
+    "name": "__myl_Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0274947
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.0/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0270804
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0270267
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0267324
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/conv2/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.1/conv2/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0256921
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddCast_myl158_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0251884
+   },
+   {
+    "name": "/head/reg_convs.1/reg_convs.1.1/conv/Conv + PWN(PWN(/head/reg_convs.1/reg_convs.1.1/act/Sigmoid), PWN(/head/reg_convs.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.023966
+   },
+   {
+    "name": "/backbone/bu_conv2/conv/Conv + PWN(PWN(/backbone/bu_conv2/act/Sigmoid), PWN(/backbone/bu_conv2/act/Mul))",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0236553
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.0/conv1/act/Sigmoi",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0232604
+   },
+   {
+    "name": "/backbone/C3_p3/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_p3/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_p3/m/m.0/conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0232423
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/conv3/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.022867
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0227501
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv2/act/Sigmoi",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0227333
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.1/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0226885
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(PWN(/head/reg_convs.0/reg_convs.",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0554824
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0529306
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0503218
+   },
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/ac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0458683
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(PWN(/head/cls_convs.0/cls_convs.",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.038018
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0323177
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv + PWN(PWN(/backbone/backbone/dark2/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0316914
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv + PWN(PWN(/backbone/backbone/dark3/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0315778
+   },
+   {
+    "name": "/backbone/bu_conv1/conv/Conv + PWN(PWN(/backbone/bu_conv1/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0300722
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv + PWN(PWN(/backbone/backbone/dark5/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0288668
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backb",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0281685
+   },
+   {
+    "name": "Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0274947
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0270804
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv + PWN(PWN(/backbone/backbone/dark4/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0270267
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0267324
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/conv2/conv/Conv + PWN(PWN(/backbone/backbone/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0256921
+   },
+   {
+    "name": "CastMulTanhMulAddCast_myl158_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0251884
+   },
+   {
+    "name": "/head/reg_convs.1/reg_convs.1.1/conv/Conv + PWN(PWN(/head/reg_convs.1/reg_convs.",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.023966
+   },
+   {
+    "name": "/backbone/bu_conv2/conv/Conv + PWN(PWN(/backbone/bu_conv2/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0236553
+   },
+   {
+    "name": "_v_519 copy",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.0232919
+   }
+  ]
+ },
+ "yolox_s.fp16.b32": {
+  "n_layers": 146,
+  "total_ms": 20.36399755,
+  "n_reformat": 37,
+  "reformat_ms": 1.84984425,
+  "reformat_time_pct": 9.08389546530858,
+  "reformat_boundaries": {
+   "Half->Half": 37
+  },
+  "dtype_counts": {
+   "Half": 145,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 20.05536254999999,
+   "Float": 0.308635
+  },
+  "layer_type_counts": {
+   "kgen": 27,
+   "Slice": 4,
+   "Reformat": 27,
+   "CaskConvolution": 59,
+   "NoOp": 13,
+   "CaskJitConv": 7,
+   "CaskGemmConvolution": 3,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "kgen": 2.545238929999999,
+   "Slice": 0.5474870000000001,
+   "Reformat": 1.8498442500000005,
+   "CaskConvolution": 12.463503470000003,
+   "NoOp": 0.0,
+   "CaskJitConv": 1.760581,
+   "CaskGemmConvolution": 0.41957,
+   "CaskPooling": 0.4321587,
+   "Resize": 0.1525722,
+   "Shuffle": 0.193042
+  },
+  "n_layers_under_10us": 26,
+  "time_in_layers_under_10us_pct": 0.3557471946366444,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/act/Sigmoid), PWN(/backbone/backbone/stem/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 1.24482
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 1.16502
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.71161
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(PWN(/head/reg_convs.0/reg_convs.0.1/act/Sigmoid), PWN(/head/reg_convs.0/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.634848
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(PWN(/head/cls_convs.0/cls_convs.0.1/act/Sigmoid), PWN(/head/cls_convs.0/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.632504
+   },
+   {
+    "name": "__myl_Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.526263
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark2/dark2.1/m/m.0/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.461136
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv1/conv/Conv || /backbone/backbone/dark2/dark2.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.451009
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.1/conv3/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.447212
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.408328
+   },
+   {
+    "name": "/backbone/C3_p3/conv1/conv/Conv || /backbone/C3_p3/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.354587
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.344365
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.32654
+   },
+   {
+    "name": "__myl_Cast_myl145_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.308635
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.297916
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.1/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.26043
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.2/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.2/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.256104
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/m.2/MaxPool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.255872
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.254366
+   },
+   {
+    "name": "/backbone/C3_p3/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_p3/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_p3/m/m.0/conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.2463
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/conv3/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.239411
+   },
+   {
+    "name": "/backbone/C3_p3/conv3/conv/Conv + PWN(PWN(/backbone/C3_p3/conv3/act/Sigmoid), PWN(/backbone/C3_p3/conv3/act/Mul))",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.238289
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddMulCast_myl15_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.235078
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddMulCast_myl11_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.233417
+   },
+   {
+    "name": "/head/stems.0/conv/Conv + PWN(PWN(/head/stems.0/act/Sigmoid), PWN(/head/stems.0/act/Mul))",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.228245
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/ac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 1.24482
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 1.16502
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv + PWN(PWN(/backbone/backbone/dark2/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.71161
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(PWN(/head/reg_convs.0/reg_convs.",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.634848
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(PWN(/head/cls_convs.0/cls_convs.",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.632504
+   },
+   {
+    "name": "Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.526263
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.461136
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv1/conv/Conv || /backbone/backbone/dark2/dar",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.451009
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.447212
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv + PWN(PWN(/backbone/backbone/dark3/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.408328
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to /backbone/backbone/stem/conv/conv/Co",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.393871
+   },
+   {
+    "name": "/backbone/C3_p3/conv1/conv/Conv || /backbone/C3_p3/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.354587
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv + PWN(PWN(/backbone/backbone/dark4/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.344365
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv + PWN(PWN(/backbone/backbone/dark5/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.32654
+   },
+   {
+    "name": "Cast_myl145_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.308635
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.297916
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.26043
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.2/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.256104
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/m.2/MaxPool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.255872
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.254366
+   }
+  ]
+ },
+ "yolox_s.fp16.b8": {
+  "n_layers": 159,
+  "total_ms": 5.45475163,
+  "n_reformat": 52,
+  "reformat_ms": 0.79529604,
+  "reformat_time_pct": 14.579876297685802,
+  "reformat_boundaries": {
+   "Float->Half": 1,
+   "Half->Half": 50,
+   "Half->Float": 1
+  },
+  "dtype_counts": {
+   "Half": 158,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 5.417259629999999,
+   "Float": 0.037492
+  },
+  "layer_type_counts": {
+   "Reformat": 38,
+   "Slice": 4,
+   "CaskConvolution": 63,
+   "NoOp": 17,
+   "kgen": 25,
+   "CaskJitConv": 6,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "Reformat": 0.7952960399999996,
+   "Slice": 0.0844439,
+   "CaskConvolution": 3.6413265699999986,
+   "NoOp": 0.0,
+   "kgen": 0.35684962000000003,
+   "CaskJitConv": 0.3872292,
+   "CaskPooling": 0.1156574,
+   "Resize": 0.0269301,
+   "Shuffle": 0.0470188
+  },
+  "n_layers_under_10us": 48,
+  "time_in_layers_under_10us_pct": 4.261613465982869,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/act/Sigmoid), PWN(/backbone/backbone/stem/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.310525
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.293038
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.190088
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(PWN(/head/cls_convs.0/cls_convs.0.1/act/Sigmoid), PWN(/head/cls_convs.0/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.172705
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(PWN(/head/reg_convs.0/reg_convs.0.1/act/Sigmoid), PWN(/head/reg_convs.0/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.16728
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.123132
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark2/dark2.1/m/m.0/conv2/act/Si",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.111423
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.105131
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.103201
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.0/act/Sigmoid), PWN(/backbone/backbo",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.102141
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.1/conv3/act/Sigmoid), PWN(/bac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0998938
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv1/conv/Conv || /backbone/backbone/dark2/dark2.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0922602
+   },
+   {
+    "name": "/backbone/C3_p3/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_p3/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_p3/m/m.0/conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0698647
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0689373
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddMulCast_myl15_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0681963
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.1/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0679706
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.2/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.2/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0677073
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/m.2/MaxPool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0657099
+   },
+   {
+    "name": "/backbone/bu_conv1/conv/Conv + PWN(PWN(/backbone/bu_conv1/act/Sigmoid), PWN(/backbone/bu_conv1/act/Mul))",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0646011
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.0/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0637728
+   },
+   {
+    "name": "/backbone/C3_p3/conv1/conv/Conv || /backbone/C3_p3/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.062767
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv2/act/Sigmoi",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0626912
+   },
+   {
+    "name": "/backbone/bu_conv2/conv/Conv + PWN(PWN(/backbone/bu_conv2/act/Sigmoid), PWN(/backbone/bu_conv2/act/Mul))",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.062489
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.1/conv2/act/Si",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0598224
+   },
+   {
+    "name": "/backbone/C3_n3/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_n3/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_n3/m/m.0/conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0597249
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/ac",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.310525
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.293038
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv + PWN(PWN(/backbone/backbone/dark2/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.190088
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(PWN(/head/cls_convs.0/cls_convs.",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.172705
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(PWN(/head/reg_convs.0/reg_convs.",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.16728
+   },
+   {
+    "name": "images_cast_to_fp16",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.13986
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv + PWN(PWN(/backbone/backbone/dark3/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.123132
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.111423
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.105131
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv + PWN(PWN(/backbone/backbone/dark5/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.103201
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv + PWN(PWN(/backbone/backbone/dark4/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.102141
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/da",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0998938
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/conv1/conv/Conv || /backbone/backbone/dark2/dar",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0922602
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to /backbone/backbone/stem/conv/conv/Co",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.0738318
+   },
+   {
+    "name": "/backbone/C3_p3/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_p3/m/m.0/conv2/act/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0698647
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0689373
+   },
+   {
+    "name": "CastMulTanhMulAddMulCast_myl15_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0681963
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0679706
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.2/conv2/conv/Conv + PWN(PWN(PWN(/backbone/b",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0677073
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/m.2/MaxPool",
+    "type": "CaskPooling",
+    "dtype": "Half",
+    "ms": 0.0657099
+   }
+  ]
+ },
+ "yolox_s.fp32.b1": {
+  "n_layers": 260,
+  "total_ms": 4.48260401,
+  "n_reformat": 98,
+  "reformat_ms": 0.39505772,
+  "reformat_time_pct": 8.813130027071027,
+  "reformat_boundaries": {
+   "Float->Float": 98
+  },
+  "dtype_counts": {
+   "Float": 260
+  },
+  "dtype_time_ms": {
+   "Float": 4.482604010000003
+  },
+  "layer_type_counts": {
+   "NoOp": 79,
+   "Slice": 4,
+   "Reformat": 22,
+   "CaskConvolution": 63,
+   "kgen": 80,
+   "CaskGemmConvolution": 6,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "NoOp": 0.0,
+   "Slice": 0.06992480000000001,
+   "Reformat": 0.39505771999999995,
+   "CaskConvolution": 2.599649,
+   "kgen": 1.12399029,
+   "CaskGemmConvolution": 0.16021390000000002,
+   "CaskPooling": 0.06886439999999999,
+   "Resize": 0.041599399999999995,
+   "Shuffle": 0.0233045
+  },
+  "n_layers_under_10us": 100,
+  "time_in_layers_under_10us_pct": 3.8105688037342382,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.16718
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.154421
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0831169
+   },
+   {
+    "name": "/backbone/bu_conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0790198
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.076442
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0734724
+   },
+   {
+    "name": "/backbone/bu_conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0729518
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0604318
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0600355
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0583402
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.2/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0541161
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0524558
+   },
+   {
+    "name": "/backbone/C3_p4/conv1/conv/Conv || /backbone/C3_p4/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0518552
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.051307
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.051086
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.2/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.050453
+   },
+   {
+    "name": "/backbone/C3_n4/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.049121
+   },
+   {
+    "name": "/backbone/C3_p4/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0480769
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.04731
+   },
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0463658
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0443478
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.044133
+   },
+   {
+    "name": "/backbone/C3_p4/m/m.0/conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0439005
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/conv3/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0427117
+   },
+   {
+    "name": "/backbone/C3_p3/conv1/conv/Conv || /backbone/C3_p3/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0412497
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.16718
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.154421
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0831169
+   },
+   {
+    "name": "/backbone/bu_conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0790198
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.076442
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0734724
+   },
+   {
+    "name": "/backbone/bu_conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0729518
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0604318
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0600355
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0583402
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.2/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0541161
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0524558
+   },
+   {
+    "name": "/backbone/C3_p4/conv1/conv/Conv || /backbone/C3_p4/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0518552
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.051307
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.051086
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.2/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.050453
+   },
+   {
+    "name": "/backbone/C3_n4/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.049121
+   },
+   {
+    "name": "/backbone/C3_p4/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0480769
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.04731
+   },
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0463658
+   }
+  ]
+ },
+ "yolox_s.fp32_notf32.b1": {
+  "n_layers": 269,
+  "total_ms": 4.15082069,
+  "n_reformat": 107,
+  "reformat_ms": 0.26986285,
+  "reformat_time_pct": 6.5014335755370825,
+  "reformat_boundaries": {
+   "Float->Float": 107
+  },
+  "dtype_counts": {
+   "Float": 269
+  },
+  "dtype_time_ms": {
+   "Float": 4.150820690000001
+  },
+  "layer_type_counts": {
+   "NoOp": 94,
+   "Slice": 4,
+   "Reformat": 16,
+   "CaskConvolution": 69,
+   "kgen": 80,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "NoOp": 0.0,
+   "Slice": 0.059645699999999996,
+   "Reformat": 0.26986285000000004,
+   "CaskConvolution": 2.7958811999999993,
+   "kgen": 0.9126255299999998,
+   "CaskPooling": 0.0656555,
+   "Resize": 0.02572221,
+   "Shuffle": 0.0214277
+  },
+  "n_layers_under_10us": 144,
+  "time_in_layers_under_10us_pct": 8.679837480524846,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.156116
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.137142
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0857301
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0802009
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0783058
+   },
+   {
+    "name": "/backbone/bu_conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0780585
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0760801
+   },
+   {
+    "name": "/backbone/bu_conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0707942
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.069431
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0678811
+   },
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0650318
+   },
+   {
+    "name": "/backbone/C3_p4/conv1/conv/Conv || /backbone/C3_p4/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.060595
+   },
+   {
+    "name": "/backbone/C3_p3/conv1/conv/Conv || /backbone/C3_p3/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0521784
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0501584
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.2/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0478502
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0476644
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0475264
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0474386
+   },
+   {
+    "name": "/backbone/C3_n4/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0474305
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0463508
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0421012
+   },
+   {
+    "name": "/backbone/C3_p4/m/m.0/conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0408329
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0404834
+   },
+   {
+    "name": "/backbone/C3_n3/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.040197
+   },
+   {
+    "name": "/backbone/C3_p3/m/m.0/conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0396371
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "/backbone/backbone/dark5/dark5.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.156116
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.137142
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0857301
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0802009
+   },
+   {
+    "name": "/backbone/backbone/dark3/dark3.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0783058
+   },
+   {
+    "name": "/backbone/bu_conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0780585
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0760801
+   },
+   {
+    "name": "/backbone/bu_conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0707942
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.069431
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0678811
+   },
+   {
+    "name": "/backbone/backbone/stem/conv/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0650318
+   },
+   {
+    "name": "/backbone/C3_p4/conv1/conv/Conv || /backbone/C3_p4/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.060595
+   },
+   {
+    "name": "/backbone/C3_p3/conv1/conv/Conv || /backbone/C3_p3/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0521784
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0501584
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.2/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0478502
+   },
+   {
+    "name": "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0476644
+   },
+   {
+    "name": "/backbone/backbone/dark4/dark4.1/m/m.1/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0475264
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0474386
+   },
+   {
+    "name": "/backbone/C3_n4/m/m.0/conv2/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0474305
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.2/m/m.0/conv1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Float",
+    "ms": 0.0463508
+   }
+  ]
+ },
+ "yolox_s.int8_entropy.b1": {
+  "n_layers": 150,
+  "total_ms": 2.60885968,
+  "n_reformat": 44,
+  "reformat_ms": 0.7870632,
+  "reformat_time_pct": 30.16885906259243,
+  "reformat_boundaries": {
+   "Half->Int8": 4,
+   "Int8->Int8": 26,
+   "Half->Half": 14
+  },
+  "dtype_counts": {
+   "Half": 32,
+   "Int8": 117,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 0.45690420000000004,
+   "Int8": 2.13995508,
+   "Float": 0.0120004
+  },
+  "layer_type_counts": {
+   "kgen": 9,
+   "Slice": 4,
+   "Reformat": 44,
+   "CaskConvolution": 77,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Scale": 1,
+   "CaskJitConv": 6,
+   "NoOp": 3,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "kgen": 0.1531406,
+   "Slice": 0.0797269,
+   "Reformat": 0.7870631999999999,
+   "CaskConvolution": 1.3736431800000006,
+   "CaskPooling": 0.052418,
+   "Resize": 0.0285761,
+   "Scale": 0.0179762,
+   "CaskJitConv": 0.091083,
+   "NoOp": 0.0,
+   "Shuffle": 0.0252325
+  },
+  "n_layers_under_10us": 5,
+  "time_in_layers_under_10us_pct": 0.6695599665214649,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0252325
+   },
+   {
+    "name": "Slice_2",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0241379
+   },
+   {
+    "name": "__myl_Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0201858
+   },
+   {
+    "name": "Slice_0",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0190273
+   },
+   {
+    "name": "Slice_1",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0187743
+   },
+   {
+    "name": "head.obj_preds.0.weight + head.obj_preds.0.weight_QuantizeLinear + /head/obj_preds.0/Conv + PWN(/head/Sigmoid)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0184074
+   },
+   {
+    "name": "Slice_3",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0177874
+   },
+   {
+    "name": "head.obj_preds.1.weight + head.obj_preds.1.weight_QuantizeLinear + /head/obj_preds.1/Conv + PWN(/head/Sigmoid_2)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0175659
+   },
+   {
+    "name": "head.cls_preds.1.weight + head.cls_preds.1.weight_QuantizeLinear + /head/cls_preds.1/Conv + PWN(/head/Sigmoid_3)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0156483
+   },
+   {
+    "name": "head.reg_preds.2.weight + head.reg_preds.2.weight_QuantizeLinear + /head/reg_preds.2/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0152402
+   },
+   {
+    "name": "head.cls_preds.0.weight + head.cls_preds.0.weight_QuantizeLinear + /head/cls_preds.0/Conv + PWN(/head/Sigmoid_1)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0135796
+   },
+   {
+    "name": "head.obj_preds.2.weight + head.obj_preds.2.weight_QuantizeLinear + /head/obj_preds.2/Conv + PWN(/head/Sigmoid_4)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0135711
+   },
+   {
+    "name": "head.reg_preds.1.weight + head.reg_preds.1.weight_QuantizeLinear + /head/reg_preds.1/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0135629
+   },
+   {
+    "name": "head.cls_preds.2.weight + head.cls_preds.2.weight_QuantizeLinear + /head/cls_preds.2/Conv + PWN(/head/Sigmoid_5)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0123107
+   },
+   {
+    "name": "__myl_Cast_myl149_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0120004
+   },
+   {
+    "name": "head.reg_preds.0.weight + head.reg_preds.0.weight_QuantizeLinear + /head/reg_preds.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0119887
+   },
+   {
+    "name": "/head/Reshape",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_1",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_2",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "onnx::Conv_897 + onnx::Conv_897_QuantizeLinear + /backbone/backbone/stem/conv/co",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0330869
+   },
+   {
+    "name": "/backbone/backbone/stem/Concat_output_0_QuantizeLinear_clone_2",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0294954
+   },
+   {
+    "name": "onnx::Conv_918 + onnx::Conv_918_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0292203
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_897 + onnx::Conv_897_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0287928
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_969 + onnx::Conv_969_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0264095
+   },
+   {
+    "name": "/backbone/backbone/stem/Concat_output_0_QuantizeLinear_clone_0",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0262448
+   },
+   {
+    "name": "onnx::Conv_915 + onnx::Conv_915_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0255674
+   },
+   {
+    "name": "onnx::Conv_930 + onnx::Conv_930_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0254167
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0253705
+   },
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0252325
+   },
+   {
+    "name": "Slice_2",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0241379
+   },
+   {
+    "name": "onnx::Conv_936 + onnx::Conv_936_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0239194
+   },
+   {
+    "name": "onnx::Conv_978 + onnx::Conv_978_QuantizeLinear + /backbone/backbone/dark5/dark5.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0236674
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/backbone/backbone/dark3/dark3.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0234702
+   },
+   {
+    "name": "onnx::Conv_900 + onnx::Conv_900_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0229924
+   },
+   {
+    "name": "onnx::Conv_933 + onnx::Conv_933_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0229845
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_933 + onnx::Conv_933_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0228799
+   },
+   {
+    "name": "onnx::Conv_1080 + onnx::Conv_1080_QuantizeLinear + /head/cls_convs.0/cls_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0227665
+   },
+   {
+    "name": "Reformatting CopyNode for Output Tensor 0 to PWN(/backbone/backbone/dark2/dark2.",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.022762
+   },
+   {
+    "name": "/backbone/backbone/stem/Concat__v_514_clone_2 copy",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0226428
+   }
+  ]
+ },
+ "yolox_s.int8_entropy.b32": {
+  "n_layers": 147,
+  "total_ms": 12.882486740000001,
+  "n_reformat": 41,
+  "reformat_ms": 2.49531281,
+  "reformat_time_pct": 19.36980693527188,
+  "reformat_boundaries": {
+   "Half->Int8": 4,
+   "Int8->Int8": 25,
+   "Half->Half": 12
+  },
+  "dtype_counts": {
+   "Half": 30,
+   "Int8": 116,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 2.1123011199999997,
+   "Int8": 10.45775462,
+   "Float": 0.312431
+  },
+  "layer_type_counts": {
+   "kgen": 9,
+   "Slice": 4,
+   "Reformat": 41,
+   "CaskConvolution": 77,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Scale": 1,
+   "CaskJitConv": 6,
+   "NoOp": 3,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "kgen": 1.1574630000000001,
+   "Slice": 0.536416,
+   "Reformat": 2.4953128099999997,
+   "CaskConvolution": 7.703326299999997,
+   "CaskPooling": 0.4272044,
+   "Resize": 0.0596895,
+   "Scale": 0.0234427,
+   "CaskJitConv": 0.28890703,
+   "NoOp": 0.0,
+   "Shuffle": 0.190725
+  },
+  "n_layers_under_10us": 10,
+  "time_in_layers_under_10us_pct": 0.39110026671760423,
+  "non_int8_layers_by_time": [
+   {
+    "name": "__myl_Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.524529
+   },
+   {
+    "name": "__myl_Cast_myl146_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.312431
+   },
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.190725
+   },
+   {
+    "name": "Slice_0",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.140185
+   },
+   {
+    "name": "head.cls_preds.0.weight + head.cls_preds.0.weight_QuantizeLinear + /head/cls_preds.0/Conv + PWN(/head/Sigmoid_1)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.139881
+   },
+   {
+    "name": "Slice_3",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.13461
+   },
+   {
+    "name": "Slice_1",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.131257
+   },
+   {
+    "name": "Slice_2",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.130364
+   },
+   {
+    "name": "head.reg_preds.0.weight + head.reg_preds.0.weight_QuantizeLinear + /head/reg_preds.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0948196
+   },
+   {
+    "name": "head.obj_preds.0.weight + head.obj_preds.0.weight_QuantizeLinear + /head/obj_preds.0/Conv + PWN(/head/Sigmoid)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.087748
+   },
+   {
+    "name": "head.cls_preds.1.weight + head.cls_preds.1.weight_QuantizeLinear + /head/cls_preds.1/Conv + PWN(/head/Sigmoid_3)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0265836
+   },
+   {
+    "name": "head.reg_preds.1.weight + head.reg_preds.1.weight_QuantizeLinear + /head/reg_preds.1/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0146574
+   },
+   {
+    "name": "head.obj_preds.1.weight + head.obj_preds.1.weight_QuantizeLinear + /head/obj_preds.1/Conv + PWN(/head/Sigmoid_2)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0143725
+   },
+   {
+    "name": "head.cls_preds.2.weight + head.cls_preds.2.weight_QuantizeLinear + /head/cls_preds.2/Conv + PWN(/head/Sigmoid_5)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0122948
+   },
+   {
+    "name": "head.obj_preds.2.weight + head.obj_preds.2.weight_QuantizeLinear + /head/obj_preds.2/Conv + PWN(/head/Sigmoid_4)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.00802713
+   },
+   {
+    "name": "head.reg_preds.2.weight + head.reg_preds.2.weight_QuantizeLinear + /head/reg_preds.2/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0079621
+   },
+   {
+    "name": "/head/Reshape",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_1",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_2",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "onnx::Conv_897 + onnx::Conv_897_QuantizeLinear + /backbone/backbone/stem/conv/co",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.761055
+   },
+   {
+    "name": "Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.524529
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_897 + onnx::Conv_897_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.444459
+   },
+   {
+    "name": "onnx::Conv_900 + onnx::Conv_900_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.367498
+   },
+   {
+    "name": "onnx::Conv_1077 + onnx::Conv_1077_QuantizeLinear + /head/cls_convs.0/cls_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.316022
+   },
+   {
+    "name": "Cast_myl146_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.312431
+   },
+   {
+    "name": "onnx::Conv_1086 + onnx::Conv_1086_QuantizeLinear + /head/reg_convs.0/reg_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.309958
+   },
+   {
+    "name": "onnx::Conv_1080 + onnx::Conv_1080_QuantizeLinear + /head/cls_convs.0/cls_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.307482
+   },
+   {
+    "name": "onnx::Conv_1083 + onnx::Conv_1083_QuantizeLinear + /head/reg_convs.0/reg_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.301902
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/m.2/MaxPool",
+    "type": "CaskPooling",
+    "dtype": "Int8",
+    "ms": 0.251804
+   },
+   {
+    "name": "onnx::Conv_915 + onnx::Conv_915_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.23184
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.225663
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.225638
+   },
+   {
+    "name": "onnx::Conv_918 + onnx::Conv_918_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.209832
+   },
+   {
+    "name": "onnx::Conv_912 + onnx::Conv_912_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.192165
+   },
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.190725
+   },
+   {
+    "name": "CastMulCastCastMulCastAddCastMulMinMaxRounCast_myl21_0",
+    "type": "kgen",
+    "dtype": "Int8",
+    "ms": 0.173013
+   },
+   {
+    "name": "onnx::Conv_906 + onnx::Conv_906_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.172527
+   },
+   {
+    "name": "onnx::Conv_903 + onnx::Conv_903_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.170543
+   },
+   {
+    "name": "onnx::Conv_948 + onnx::Conv_948_QuantizeLinear + /backbone/backbone/dark4/dark4.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.162544
+   }
+  ]
+ },
+ "yolox_s.int8_entropy.b8": {
+  "n_layers": 148,
+  "total_ms": 4.15046386,
+  "n_reformat": 44,
+  "reformat_ms": 1.1083083599999999,
+  "reformat_time_pct": 26.703240827640887,
+  "reformat_boundaries": {
+   "Float->Half": 1,
+   "Half->Int8": 4,
+   "Int8->Int8": 25,
+   "Half->Half": 13,
+   "Half->Float": 1
+  },
+  "dtype_counts": {
+   "Half": 31,
+   "Int8": 116,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 0.63985777,
+   "Int8": 3.471217890000002,
+   "Float": 0.0393882
+  },
+  "layer_type_counts": {
+   "Reformat": 44,
+   "Slice": 4,
+   "CaskConvolution": 77,
+   "kgen": 7,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Scale": 1,
+   "CaskJitConv": 6,
+   "NoOp": 3,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "Reformat": 1.10830836,
+   "Slice": 0.08282379999999999,
+   "CaskConvolution": 2.557667400000001,
+   "kgen": 0.083272,
+   "CaskPooling": 0.12235089999999998,
+   "Resize": 0.028701200000000003,
+   "Scale": 0.012811,
+   "CaskJitConv": 0.10601929999999998,
+   "NoOp": 0.0,
+   "Shuffle": 0.0485099
+  },
+  "n_layers_under_10us": 7,
+  "time_in_layers_under_10us_pct": 0.8117227648863324,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0485099
+   },
+   {
+    "name": "Slice_2",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0309564
+   },
+   {
+    "name": "head.cls_preds.0.weight + head.cls_preds.0.weight_QuantizeLinear + /head/cls_preds.0/Conv + PWN(/head/Sigmoid_1)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0266567
+   },
+   {
+    "name": "head.reg_preds.2.weight + head.reg_preds.2.weight_QuantizeLinear + /head/reg_preds.2/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0183848
+   },
+   {
+    "name": "head.cls_preds.2.weight + head.cls_preds.2.weight_QuantizeLinear + /head/cls_preds.2/Conv + PWN(/head/Sigmoid_5)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0178824
+   },
+   {
+    "name": "Slice_0",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0175572
+   },
+   {
+    "name": "Slice_3",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0172489
+   },
+   {
+    "name": "Slice_1",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0170613
+   },
+   {
+    "name": "head.obj_preds.0.weight + head.obj_preds.0.weight_QuantizeLinear + /head/obj_preds.0/Conv + PWN(/head/Sigmoid)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0163701
+   },
+   {
+    "name": "head.obj_preds.2.weight + head.obj_preds.2.weight_QuantizeLinear + /head/obj_preds.2/Conv + PWN(/head/Sigmoid_4)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0157204
+   },
+   {
+    "name": "head.reg_preds.0.weight + head.reg_preds.0.weight_QuantizeLinear + /head/reg_preds.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.015718
+   },
+   {
+    "name": "head.cls_preds.1.weight + head.cls_preds.1.weight_QuantizeLinear + /head/cls_preds.1/Conv + PWN(/head/Sigmoid_3)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0153991
+   },
+   {
+    "name": "head.obj_preds.1.weight + head.obj_preds.1.weight_QuantizeLinear + /head/obj_preds.1/Conv + PWN(/head/Sigmoid_2)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0139906
+   },
+   {
+    "name": "head.reg_preds.1.weight + head.reg_preds.1.weight_QuantizeLinear + /head/reg_preds.1/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0116793
+   },
+   {
+    "name": "/head/Reshape",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_1",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_2",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "onnx::Conv_897 + onnx::Conv_897_QuantizeLinear + /backbone/backbone/stem/conv/co",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.186403
+   },
+   {
+    "name": "images_cast_to_fp16",
+    "type": "Reformat",
+    "dtype": "Half",
+    "ms": 0.144311
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_897 + onnx::Conv_897_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.117815
+   },
+   {
+    "name": "onnx::Conv_900 + onnx::Conv_900_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.107612
+   },
+   {
+    "name": "onnx::Conv_1077 + onnx::Conv_1077_QuantizeLinear + /head/cls_convs.0/cls_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0869144
+   },
+   {
+    "name": "onnx::Conv_1080 + onnx::Conv_1080_QuantizeLinear + /head/cls_convs.0/cls_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0845937
+   },
+   {
+    "name": "onnx::Conv_1086 + onnx::Conv_1086_QuantizeLinear + /head/reg_convs.0/reg_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0816982
+   },
+   {
+    "name": "onnx::Conv_1083 + onnx::Conv_1083_QuantizeLinear + /head/reg_convs.0/reg_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0816303
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/m.2/MaxPool",
+    "type": "CaskPooling",
+    "dtype": "Int8",
+    "ms": 0.0695276
+   },
+   {
+    "name": "onnx::Conv_918 + onnx::Conv_918_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0598953
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0597137
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0594569
+   },
+   {
+    "name": "onnx::Conv_978 + onnx::Conv_978_QuantizeLinear + /backbone/backbone/dark5/dark5.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0558399
+   },
+   {
+    "name": "onnx::Conv_948 + onnx::Conv_948_QuantizeLinear + /backbone/backbone/dark4/dark4.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0555334
+   },
+   {
+    "name": "onnx::Conv_915 + onnx::Conv_915_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0504047
+   },
+   {
+    "name": "onnx::Conv_912 + onnx::Conv_912_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0486489
+   },
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0485099
+   },
+   {
+    "name": "onnx::Conv_942 + onnx::Conv_942_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0422526
+   },
+   {
+    "name": "output_cast_to_fp32",
+    "type": "Reformat",
+    "dtype": "Float",
+    "ms": 0.0393882
+   },
+   {
+    "name": "onnx::Conv_1032 + onnx::Conv_1032_QuantizeLinear + /backbone/C3_p3/m/m.0/conv2/c",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0390173
+   }
+  ]
+ },
+ "yolox_s.int8_headfp16.b1": {
+  "n_layers": 185,
+  "total_ms": 2.95216703,
+  "n_reformat": 68,
+  "reformat_ms": 0.85244383,
+  "reformat_time_pct": 28.87518969412784,
+  "reformat_boundaries": {
+   "Half->Int8": 6,
+   "Int8->Int8": 24,
+   "Half->Half": 38
+  },
+  "dtype_counts": {
+   "Half": 85,
+   "Int8": 99,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 1.12032223,
+   "Int8": 1.8205458000000003,
+   "Float": 0.011299
+  },
+  "layer_type_counts": {
+   "kgen": 26,
+   "Slice": 4,
+   "Reformat": 53,
+   "CaskConvolution": 74,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Scale": 1,
+   "NoOp": 18,
+   "CaskGemmConvolution": 3,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "kgen": 0.40851568999999993,
+   "Slice": 0.0768178,
+   "Reformat": 0.8524438299999999,
+   "CaskConvolution": 1.44019211,
+   "CaskPooling": 0.0614311,
+   "Resize": 0.0238407,
+   "Scale": 0.0157902,
+   "NoOp": 0.0,
+   "CaskGemmConvolution": 0.049717700000000004,
+   "Shuffle": 0.0234179
+  },
+  "n_layers_under_10us": 26,
+  "time_in_layers_under_10us_pct": 2.128495080442654,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0575814
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(/head/reg_convs.0/reg_convs.0.1/act/Sigmoid, /head/reg_convs.0/reg_convs",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0550321
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(/head/cls_convs.0/cls_convs.0.1/act/Sigmoid, /head/cls_convs.0/cls_convs",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0371824
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddCast_myl113_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0273264
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.025778
+   },
+   {
+    "name": "/head/reg_convs.1/reg_convs.1.1/conv/Conv + PWN(/head/reg_convs.1/reg_convs.1.1/act/Sigmoid, /head/reg_convs.1/reg_convs",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0248238
+   },
+   {
+    "name": "Slice_1",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.023906
+   },
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0234179
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.1/conv/Conv + PWN(/head/cls_convs.1/cls_convs.1.1/act/Sigmoid, /head/cls_convs.1/cls_convs",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0219884
+   },
+   {
+    "name": "/head/reg_convs.2/reg_convs.2.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0201975
+   },
+   {
+    "name": "__myl_Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0186047
+   },
+   {
+    "name": "/head/stems.2/conv/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.018457
+   },
+   {
+    "name": "/head/cls_convs.2/cls_convs.2.0/conv/Conv || /head/reg_convs.2/reg_convs.2.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0184493
+   },
+   {
+    "name": "/head/stems.1/conv/Conv",
+    "type": "CaskGemmConvolution",
+    "dtype": "Half",
+    "ms": 0.0183802
+   },
+   {
+    "name": "/head/cls_preds.1/Conv + PWN(/head/Sigmoid_3)",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0183371
+   },
+   {
+    "name": "Slice_2",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0183299
+   },
+   {
+    "name": "/head/cls_convs.2/cls_convs.2.1/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0180868
+   },
+   {
+    "name": "Slice_3",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0180025
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddMulCast_myl128_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0177095
+   },
+   {
+    "name": "/head/stems.0/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0170924
+   },
+   {
+    "name": "onnx::Conv_1071 + onnx::Conv_1071_QuantizeLinear + /backbone/C3_n4/conv3/conv/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0169153
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddMulCast_myl98_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0168618
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddMulCast_myl93_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0167192
+   },
+   {
+    "name": "Slice_0",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0165794
+   },
+   {
+    "name": "__myl_CastMulTanhMulAddMulCast_myl140_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0161438
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0575814
+   },
+   {
+    "name": "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(/head/reg_convs.0/reg_convs.0.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0550321
+   },
+   {
+    "name": "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(/head/cls_convs.0/cls_convs.0.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0371824
+   },
+   {
+    "name": "onnx::Conv_897 + onnx::Conv_897_QuantizeLinear + /backbone/backbone/stem/conv/co",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0315084
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_897 + onnx::Conv_897_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0289267
+   },
+   {
+    "name": "CastMulTanhMulAddCast_myl113_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0273264
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_969 + onnx::Conv_969_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0272506
+   },
+   {
+    "name": "onnx::Conv_918 + onnx::Conv_918_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0264372
+   },
+   {
+    "name": "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/con",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.025778
+   },
+   {
+    "name": "/backbone/backbone/dark5/dark5.1/m.2/MaxPool",
+    "type": "CaskPooling",
+    "dtype": "Int8",
+    "ms": 0.0253862
+   },
+   {
+    "name": "onnx::Conv_978 + onnx::Conv_978_QuantizeLinear + /backbone/backbone/dark5/dark5.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0249648
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_963 + onnx::Conv_963_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0248382
+   },
+   {
+    "name": "/head/reg_convs.1/reg_convs.1.1/conv/Conv + PWN(/head/reg_convs.1/reg_convs.1.1/",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0248238
+   },
+   {
+    "name": "onnx::Conv_948 + onnx::Conv_948_QuantizeLinear + /backbone/backbone/dark4/dark4.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0248017
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0242537
+   },
+   {
+    "name": "Slice_1",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.023906
+   },
+   {
+    "name": "onnx::Conv_945 + onnx::Conv_945_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.023831
+   },
+   {
+    "name": "onnx::Conv_930 + onnx::Conv_930_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0234825
+   },
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0234179
+   },
+   {
+    "name": "onnx::Conv_942 + onnx::Conv_942_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0225847
+   }
+  ]
+ },
+ "yolox_s.int8_max.b1": {
+  "n_layers": 150,
+  "total_ms": 2.77921637,
+  "n_reformat": 43,
+  "reformat_ms": 0.82592147,
+  "reformat_time_pct": 29.717782282636747,
+  "reformat_boundaries": {
+   "Half->Int8": 4,
+   "Int8->Int8": 25,
+   "Half->Half": 14
+  },
+  "dtype_counts": {
+   "Half": 32,
+   "Int8": 117,
+   "Float": 1
+  },
+  "dtype_time_ms": {
+   "Half": 0.4924115,
+   "Int8": 2.273330469999999,
+   "Float": 0.0134744
+  },
+  "layer_type_counts": {
+   "kgen": 9,
+   "Slice": 4,
+   "Reformat": 43,
+   "CaskConvolution": 77,
+   "CaskPooling": 3,
+   "Resize": 2,
+   "Scale": 2,
+   "CaskJitConv": 6,
+   "NoOp": 3,
+   "Shuffle": 1
+  },
+  "layer_type_time_ms": {
+   "kgen": 0.1614408,
+   "Slice": 0.0822427,
+   "Reformat": 0.82592147,
+   "CaskConvolution": 1.4602709,
+   "CaskPooling": 0.0558822,
+   "Resize": 0.030305699999999998,
+   "Scale": 0.0395619,
+   "CaskJitConv": 0.09757039999999999,
+   "NoOp": 0.0,
+   "Shuffle": 0.0260203
+  },
+  "n_layers_under_10us": 4,
+  "time_in_layers_under_10us_pct": 0.34354180203680945,
+  "non_int8_layers_by_time": [
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0260203
+   },
+   {
+    "name": "Slice_2",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.024377
+   },
+   {
+    "name": "__myl_Cast_myl0_0",
+    "type": "kgen",
+    "dtype": "Half",
+    "ms": 0.0209691
+   },
+   {
+    "name": "Slice_0",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0198899
+   },
+   {
+    "name": "Slice_1",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0194865
+   },
+   {
+    "name": "head.obj_preds.0.weight + head.obj_preds.0.weight_QuantizeLinear + /head/obj_preds.0/Conv + PWN(/head/Sigmoid)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0189619
+   },
+   {
+    "name": "Slice_3",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.0184893
+   },
+   {
+    "name": "head.obj_preds.1.weight + head.obj_preds.1.weight_QuantizeLinear + /head/obj_preds.1/Conv + PWN(/head/Sigmoid_2)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0184204
+   },
+   {
+    "name": "head.cls_preds.1.weight + head.cls_preds.1.weight_QuantizeLinear + /head/cls_preds.1/Conv + PWN(/head/Sigmoid_3)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0169954
+   },
+   {
+    "name": "head.reg_preds.2.weight + head.reg_preds.2.weight_QuantizeLinear + /head/reg_preds.2/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0166399
+   },
+   {
+    "name": "head.cls_preds.0.weight + head.cls_preds.0.weight_QuantizeLinear + /head/cls_preds.0/Conv + PWN(/head/Sigmoid_1)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0152094
+   },
+   {
+    "name": "head.reg_preds.1.weight + head.reg_preds.1.weight_QuantizeLinear + /head/reg_preds.1/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.0147292
+   },
+   {
+    "name": "head.obj_preds.2.weight + head.obj_preds.2.weight_QuantizeLinear + /head/obj_preds.2/Conv + PWN(/head/Sigmoid_4)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.014662
+   },
+   {
+    "name": "head.reg_preds.0.weight + head.reg_preds.0.weight_QuantizeLinear + /head/reg_preds.0/Conv",
+    "type": "CaskConvolution",
+    "dtype": "Half",
+    "ms": 0.014598
+   },
+   {
+    "name": "__myl_Cast_myl149_0",
+    "type": "kgen",
+    "dtype": "Float",
+    "ms": 0.0134744
+   },
+   {
+    "name": "head.cls_preds.2.weight + head.cls_preds.2.weight_QuantizeLinear + /head/cls_preds.2/Conv + PWN(/head/Sigmoid_5)",
+    "type": "CaskJitConv",
+    "dtype": "Half",
+    "ms": 0.0133213
+   },
+   {
+    "name": "/head/Reshape",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_1",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   },
+   {
+    "name": "/head/Reshape_2",
+    "type": "NoOp",
+    "dtype": "Half",
+    "ms": 0.0
+   }
+  ],
+  "top_layers": [
+   {
+    "name": "onnx::Conv_897 + onnx::Conv_897_QuantizeLinear + /backbone/backbone/stem/conv/co",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0346276
+   },
+   {
+    "name": "/backbone/backbone/stem/Concat_output_0_QuantizeLinear_clone_2",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0304811
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_897 + onnx::Conv_897_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0298146
+   },
+   {
+    "name": "onnx::Conv_918 + onnx::Conv_918_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0286782
+   },
+   {
+    "name": "/backbone/backbone/stem/Concat_output_0_QuantizeLinear_clone_0",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0277589
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_969 + onnx::Conv_969_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0273051
+   },
+   {
+    "name": "onnx::Conv_930 + onnx::Conv_930_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.026311
+   },
+   {
+    "name": "/head/Transpose",
+    "type": "Shuffle",
+    "dtype": "Half",
+    "ms": 0.0260203
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0259208
+   },
+   {
+    "name": "Reformatting CopyNode for Output Tensor 0 to PWN(/backbone/backbone/dark2/dark2.",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0253385
+   },
+   {
+    "name": "onnx::Conv_915 + onnx::Conv_915_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0251263
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 0 to onnx::Conv_933 + onnx::Conv_933_Quan",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0244354
+   },
+   {
+    "name": "onnx::Conv_978 + onnx::Conv_978_QuantizeLinear + /backbone/backbone/dark5/dark5.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0243797
+   },
+   {
+    "name": "Slice_2",
+    "type": "Slice",
+    "dtype": "Half",
+    "ms": 0.024377
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/backbone/backbone/dark3/dark3.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0243573
+   },
+   {
+    "name": "onnx::Conv_1077 + onnx::Conv_1077_QuantizeLinear + /head/cls_convs.0/cls_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0243329
+   },
+   {
+    "name": "Reformatting CopyNode for Input Tensor 1 to PWN(/backbone/backbone/dark2/dark2.1",
+    "type": "Reformat",
+    "dtype": "Int8",
+    "ms": 0.0240416
+   },
+   {
+    "name": "onnx::Conv_1080 + onnx::Conv_1080_QuantizeLinear + /head/cls_convs.0/cls_convs.0",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0238492
+   },
+   {
+    "name": "onnx::Conv_933 + onnx::Conv_933_QuantizeLinear + /backbone/backbone/dark3/dark3.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0238425
+   },
+   {
+    "name": "onnx::Conv_900 + onnx::Conv_900_QuantizeLinear + /backbone/backbone/dark2/dark2.",
+    "type": "CaskConvolution",
+    "dtype": "Int8",
+    "ms": 0.0238156
+   }
+  ]
+ }
+}

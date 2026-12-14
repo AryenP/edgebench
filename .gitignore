@@ -14,3 +14,6 @@ results/raw/hub_outputs/
 .env
 results/raw/logs/hub_*.log
 results/raw/logs/chain.log
+results/raw/trtexec/times_*.json
+results/raw/seg/
+results/raw/hub_ref_*.json

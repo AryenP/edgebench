@@ -19,8 +19,9 @@ data:             ## COCO val2017 + YOLOX-s weights (never committed)
 export:           ## splits, FP32 ONNX (b1/b8/b32), gate G1, calib + eval caches
 	bash scripts/tools_stage.sh
 
-quant:            ## FP16 + INT8 (Q/DQ) ONNX variants
+quant:            ## FP16 + INT8 (Q/DQ) ONNX variants, ORT CPU INT8
 	$(DK) -- bash scripts/quant_yolox.sh
+	$(DK) -- python -m edgebench.quant.int8_ort
 
 engines:          ## strongly typed TensorRT engines
 	$(DK) -- bash scripts/engines_yolox.sh
@@ -28,15 +29,19 @@ engines:          ## strongly typed TensorRT engines
 bench-gpu:        ## latency: trtexec + python harness on TRT / ORT TRT / ORT CUDA / ORT CPU
 	$(DK) -- bash edgebench/bench/trtexec_sweep.sh
 	$(DK) -- bash scripts/bench_gpu.sh
+	$(DK) -- bash scripts/bench_graph.sh
+	$(DK) -- bash scripts/bench_e2e.sh
+	$(DK) -- bash scripts/torch_baseline.sh
 
 eval:             ## COCO mAP per backend x precision + gate G2
 	$(DK) -- bash scripts/eval_yolox.sh
+	$(DK) -- bash scripts/bootstrap.sh
 
 seg:              ## segmentation model: export, quantize, engines, latency, mIoU
 	bash scripts/seg_all.sh
 
 hub:              ## Qualcomm AI Hub jobs (needs `qai-hub configure`)
-	source .venv-tools/bin/activate && PYTHONPATH=$(PWD) python -m edgebench.hub.hub_jobs
+	bash scripts/hub_all.sh
 
 report:           ## results.csv, tables, plots
 	$(DK) -- bash scripts/report.sh

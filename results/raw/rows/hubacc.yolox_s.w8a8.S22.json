@@ -1,0 +1,19 @@
+{
+ "model": "yolox_s",
+ "backend": "aihub_tflite",
+ "backend_version": "qai-hub 0.60.0",
+ "precision": "w8a8",
+ "variant": "npu",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "Samsung Galaxy S22 (Family)",
+ "metric": "mAP50-95",
+ "metric_value": 0.43529411023396214,
+ "ref_value": 0.45077897418270785,
+ "ap50": 0.6254168384598204,
+ "ref_ap50": 0.6344110861432601,
+ "eval_n": 200,
+ "job_id": "j5qjr79og,jglj207m5,j56kz3vyg,jp3y148ng",
+ "timestamp": "2026-12-13T20:17:18-0800",
+ "notes": "on-device outputs via AI Hub inference jobs; first 200 eval images; ref_value = FP32 ONNX on the same 200"
+}

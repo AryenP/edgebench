@@ -29,6 +29,8 @@ def main():
         comp = np.array([t.get("computeMs", t.get("endComputeMs", 0) - t.get("startComputeMs", 0)) for t in times])
         if comp.size == 0:
             continue
+        (raw / "times").mkdir(parents=True, exist_ok=True)  # compact copy of every per-iteration time (the JSON is not committed)
+        np.save(raw / "times" / f"{a.model}.trt_trtexec_{a.tag}.{variant_full}.b{batch}.S1.r{rep}.npy", comp.astype(np.float32))
         log = (raw / "logs" / f"trtexec_{a.model}.{variant_full}.b{batch}.{a.tag}.r{rep}.log").read_text(errors="ignore")
         ver = re.search(r"TensorRT version: ([\d.]+)", log)
         enq = re.search(r"Enqueue Time: min = [\d.]+ ms, max = [\d.]+ ms, mean = ([\d.]+) ms, median = ([\d.]+)", log)

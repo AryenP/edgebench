@@ -1,0 +1,17 @@
+{
+ "model": "yolox_s",
+ "backend": "trt_python",
+ "backend_version": "10.16.1.11",
+ "precision": "fp32",
+ "variant": "",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "RTX 4070",
+ "eval_n": 4500,
+ "split": "eval",
+ "postproc_p50_ms": 1.3461750004353235,
+ "timestamp": "2026-12-14T03:28:08+0000",
+ "notes": "",
+ "metric": "mAP50-95",
+ "metric_value": 0.4047997163307722
+}

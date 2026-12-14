@@ -1,0 +1,58 @@
+{
+ "dets_yolox_s.trt_python.fp32.eval": {
+  "AP": 0.4047997163307721,
+  "AP50": 0.592972022980777,
+  "AP_ci95": [
+   0.39971754481357863,
+   0.41706199792828397
+  ]
+ },
+ "dets_yolox_s.trt_python.fp16.eval": {
+  "AP": 0.4047041270933734,
+  "AP50": 0.5929103441081109,
+  "base": "dets_yolox_s.trt_python.fp32.eval",
+  "dAP": -9.558923739871883e-05,
+  "dAP_ci95": [
+   -0.0003809893449131657,
+   0.00014380939266921684
+  ],
+  "n_resamples": 1000,
+  "n_images": 4500
+ },
+ "dets_yolox_s.trt_python.int8.entropy.eval": {
+  "AP": 0.39765082854494743,
+  "AP50": 0.5882590983685795,
+  "base": "dets_yolox_s.trt_python.fp32.eval",
+  "dAP": -0.007148887785824676,
+  "dAP_ci95": [
+   -0.009123446156177186,
+   -0.005343117895867301
+  ],
+  "n_resamples": 1000,
+  "n_images": 4500
+ },
+ "dets_yolox_s.trt_python.int8.max.eval": {
+  "AP": 0.38629766369494994,
+  "AP50": 0.5778727985010905,
+  "base": "dets_yolox_s.trt_python.fp32.eval",
+  "dAP": -0.018502052635822164,
+  "dAP_ci95": [
+   -0.021002656586104132,
+   -0.016652689359093985
+  ],
+  "n_resamples": 1000,
+  "n_images": 4500
+ },
+ "dets_yolox_s.trt_python.int8.headfp16.eval": {
+  "AP": 0.40179385433235765,
+  "AP50": 0.5895854744792549,
+  "base": "dets_yolox_s.trt_python.fp32.eval",
+  "dAP": -0.0030058619984144608,
+  "dAP_ci95": [
+   -0.004906323704645372,
+   -0.0016536540194236708
+  ],
+  "n_resamples": 1000,
+  "n_images": 4500
+ }
+}

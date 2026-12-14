@@ -97,6 +97,9 @@ def collect(model_keys):
     for mk in model_keys:
         ms = s.get(mk, {})
         m = MODELS[mk]
+        refp = Path(f"results/raw/hub_ref_{mk}.json")
+        if refp.exists():
+            ref[mk] = tuple(json.loads(refp.read_text()))
         if mk not in ref:
             sess = ort.InferenceSession(m["onnx"], providers=["CPUExecutionProvider"])
             dets = []
@@ -104,6 +107,7 @@ def collect(model_keys):
                 out = sess.run(None, {m["input"]: np.ascontiguousarray(u8[i:i + 1]).astype(np.float32)})[0]
                 dets += coco.to_coco_dets(ids[i], *coco.postprocess(out[0], ratios[i]))
             ref[mk] = score(dets, ids)
+            refp.write_text(json.dumps(ref[mk]))
             print(mk, "FP32 ONNX reference on the same 200:", f"AP={ref[mk][0]*100:.2f} AP50={ref[mk][1]*100:.2f}")
         for ak in [k for k in ms if k.startswith("acc.")]:
             _, variant, dk = ak.split(".")

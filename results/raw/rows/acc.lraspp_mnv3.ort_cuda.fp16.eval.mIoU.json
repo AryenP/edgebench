@@ -1,0 +1,16 @@
+{
+ "model": "lraspp_mnv3",
+ "backend": "ort_cuda",
+ "backend_version": "1.32.0",
+ "precision": "fp16",
+ "variant": "",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "RTX 4070",
+ "eval_n": 1449,
+ "split": "voc2012_val",
+ "timestamp": "2026-12-14T04:09:31+0000",
+ "notes": "",
+ "metric": "mIoU",
+ "metric_value": 0.6909513000562524
+}

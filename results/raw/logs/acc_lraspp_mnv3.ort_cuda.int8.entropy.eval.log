@@ -1,0 +1,3 @@
+[0;93m2026-12-14 04:09:32.149480145 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[1;31m2026-12-14 04:09:32.427324902 [E:onnxruntime:, inference_session.cc:3309 operator()] This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user.[m
+[0;93m2026-12-14 04:09:32.438567084 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m

@@ -1,0 +1,17 @@
+{
+ "model": "yolox_s",
+ "backend": "ort_cpu",
+ "backend_version": "1.32.0",
+ "precision": "int8",
+ "variant": "ort",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "host CPU",
+ "eval_n": 4500,
+ "split": "eval",
+ "postproc_p50_ms": 1.2587934998009587,
+ "timestamp": "2026-12-14T04:55:29+0000",
+ "notes": "",
+ "metric": "mAP50-95",
+ "metric_value": 0.37150303386970085
+}

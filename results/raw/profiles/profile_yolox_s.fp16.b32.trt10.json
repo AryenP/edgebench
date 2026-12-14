@@ -1,0 +1,149 @@
+[
+  { "count" : 585 }
+, { "name" : "__myl_Cast_myl0_0", "timeMs" : 307.864, "averageMs" : 0.526263, "medianMs" : 0.513664, "percentage" : 2.58428 }
+, { "name" : "Slice_0", "timeMs" : 84.527, "averageMs" : 0.144491, "medianMs" : 0.14336, "percentage" : 0.70954 }
+, { "name" : "Slice_1", "timeMs" : 78.3727, "averageMs" : 0.13397, "medianMs" : 0.132096, "percentage" : 0.657879 }
+, { "name" : "Slice_2", "timeMs" : 75.7174, "averageMs" : 0.129431, "medianMs" : 0.129024, "percentage" : 0.635589 }
+, { "name" : "Slice_3", "timeMs" : 81.6633, "averageMs" : 0.139595, "medianMs" : 0.134144, "percentage" : 0.685501 }
+, { "name" : "_v_519 copy", "timeMs" : 44.4171, "averageMs" : 0.0759266, "medianMs" : 0.074752, "percentage" : 0.372847 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/act/Sigmoid), PWN(/backbone/backbone/stem/conv/act/Mul))", "timeMs" : 230.415, "averageMs" : 0.393871, "medianMs" : 0.386912, "percentage" : 1.93416 }
+, { "name" : "/backbone/backbone/stem/conv/conv/Conv + PWN(PWN(/backbone/backbone/stem/conv/act/Sigmoid), PWN(/backbone/backbone/stem/conv/act/Mul))", "timeMs" : 728.219, "averageMs" : 1.24482, "medianMs" : 1.24006, "percentage" : 6.11284 }
+, { "name" : "/backbone/backbone/dark2/dark2.0/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.0/act/Sigmoid), PWN(/backbone/backbone/dark2/dark2.0/act/Mul))", "timeMs" : 416.292, "averageMs" : 0.71161, "medianMs" : 0.699392, "percentage" : 3.49445 }
+, { "name" : "/backbone/backbone/dark2/dark2.1/conv1/conv/Conv || /backbone/backbone/dark2/dark2.1/conv2/conv/Conv", "timeMs" : 263.84, "averageMs" : 0.451009, "medianMs" : 0.443392, "percentage" : 2.21474 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /backbone/backbone/dark2/dark2.1/conv1/conv/Conv || /backbone/backbone/dark2/dark2.1/conv2/conv/Conv", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl11_0", "timeMs" : 136.549, "averageMs" : 0.233417, "medianMs" : 0.222208, "percentage" : 1.14622 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to PWN(PWN(/backbone/backbone/dark2/dark2.1/conv1/act/Sigmoid), PWN(/backbone/backbone/dark2/dark2.1/conv1/act/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/backbone/backbone/dark2/dark2.1/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.1/m/m.0/conv1/act/Sigmoid), PWN(/backbone/backbone/dark2/dark2.1/m/m.0/conv1/act/Mul))", "timeMs" : 131.553, "averageMs" : 0.224876, "medianMs" : 0.222208, "percentage" : 1.10428 }
+, { "name" : "/backbone/backbone/dark2/dark2.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark2/dark2.1/m/m.0/conv2/act/Sigmoid), PWN(/backbone/backbone/dark2/dark2.1/m/m.0/conv2/act/Mul)), PWN(/backbone/backbone/dark2/dark2.1/m/m.0/Add))", "timeMs" : 269.765, "averageMs" : 0.461136, "medianMs" : 0.4608, "percentage" : 2.26447 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl15_0", "timeMs" : 137.521, "averageMs" : 0.235078, "medianMs" : 0.231424, "percentage" : 1.15438 }
+, { "name" : "/backbone/backbone/dark2/dark2.1/m/m.0/Add_output_0 copy", "timeMs" : 148.075, "averageMs" : 0.25312, "medianMs" : 0.237568, "percentage" : 1.24298 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.1/conv3/act/Sigmoid), PWN(/backbone/backbone/dark2/dark2.1/conv3/act/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/backbone/backbone/dark2/dark2.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark2/dark2.1/conv3/act/Sigmoid), PWN(/backbone/backbone/dark2/dark2.1/conv3/act/Mul))", "timeMs" : 261.619, "averageMs" : 0.447212, "medianMs" : 0.441344, "percentage" : 2.19609 }
+, { "name" : "/backbone/backbone/dark3/dark3.0/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.0/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.0/act/Mul))", "timeMs" : 238.872, "averageMs" : 0.408328, "medianMs" : 0.402368, "percentage" : 2.00515 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/conv1/conv/Conv || /backbone/backbone/dark3/dark3.1/conv2/conv/Conv", "timeMs" : 126.918, "averageMs" : 0.216954, "medianMs" : 0.212992, "percentage" : 1.06538 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /backbone/backbone/dark3/dark3.1/conv1/conv/Conv || /backbone/backbone/dark3/dark3.1/conv2/conv/Conv", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl22_0", "timeMs" : 63.7656, "averageMs" : 0.109001, "medianMs" : 0.106496, "percentage" : 0.535264 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to PWN(PWN(/backbone/backbone/dark3/dark3.1/conv1/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/conv1/act/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv1/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv1/act/Mul))", "timeMs" : 74.3579, "averageMs" : 0.127107, "medianMs" : 0.124928, "percentage" : 0.624177 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv2/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/m/m.0/conv2/act/Mul)), PWN(/backbone/backbone/dark3/dark3.1/m/m.0/Add))", "timeMs" : 148.804, "averageMs" : 0.254366, "medianMs" : 0.253952, "percentage" : 1.2491 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/m/m.1/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.1/conv1/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/m/m.1/conv1/act/Mul))", "timeMs" : 62.2531, "averageMs" : 0.106416, "medianMs" : 0.105472, "percentage" : 0.522567 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.1/conv2/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/m/m.1/conv2/act/Mul)), PWN(/backbone/backbone/dark3/dark3.1/m/m.1/Add))", "timeMs" : 152.352, "averageMs" : 0.26043, "medianMs" : 0.254752, "percentage" : 1.27888 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/m/m.2/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.2/conv1/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/m/m.2/conv1/act/Mul))", "timeMs" : 62.4183, "averageMs" : 0.106698, "medianMs" : 0.105472, "percentage" : 0.523954 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/m/m.2/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark3/dark3.1/m/m.2/conv2/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/m/m.2/conv2/act/Mul)), PWN(/backbone/backbone/dark3/dark3.1/m/m.2/Add))", "timeMs" : 149.821, "averageMs" : 0.256104, "medianMs" : 0.256, "percentage" : 1.25763 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl30_0", "timeMs" : 53.5386, "averageMs" : 0.091519, "medianMs" : 0.090112, "percentage" : 0.449416 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/m/m.2/Add_output_0 copy", "timeMs" : 73.801, "averageMs" : 0.126156, "medianMs" : 0.123904, "percentage" : 0.619503 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /backbone/backbone/dark3/dark3.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/conv3/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/conv3/act/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/backbone/backbone/dark3/dark3.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark3/dark3.1/conv3/act/Sigmoid), PWN(/backbone/backbone/dark3/dark3.1/conv3/act/Mul))", "timeMs" : 140.056, "averageMs" : 0.239411, "medianMs" : 0.236544, "percentage" : 1.17566 }
+, { "name" : "/backbone/backbone/dark4/dark4.0/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.0/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.0/act/Mul))", "timeMs" : 201.454, "averageMs" : 0.344365, "medianMs" : 0.336896, "percentage" : 1.69105 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/conv1/conv/Conv || /backbone/backbone/dark4/dark4.1/conv2/conv/Conv", "timeMs" : 66.2327, "averageMs" : 0.113218, "medianMs" : 0.11264, "percentage" : 0.555973 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl36_0", "timeMs" : 18.4883, "averageMs" : 0.031604, "medianMs" : 0.03072, "percentage" : 0.155195 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.0/conv1/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.1/m/m.0/conv1/act/Mul))", "timeMs" : 26.5791, "averageMs" : 0.0454343, "medianMs" : 0.045056, "percentage" : 0.223111 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/m/m.0/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.0/conv2/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.1/m/m.0/conv2/act/Mul)), PWN(/backbone/backbone/dark4/dark4.1/m/m.0/Add))", "timeMs" : 103.072, "averageMs" : 0.176191, "medianMs" : 0.176128, "percentage" : 0.865207 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/m/m.1/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.1/conv1/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.1/m/m.1/conv1/act/Mul))", "timeMs" : 25.5363, "averageMs" : 0.0436518, "medianMs" : 0.044032, "percentage" : 0.214358 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/m/m.1/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.1/conv2/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.1/m/m.1/conv2/act/Mul)), PWN(/backbone/backbone/dark4/dark4.1/m/m.1/Add))", "timeMs" : 102.98, "averageMs" : 0.176034, "medianMs" : 0.176128, "percentage" : 0.864439 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/m/m.2/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.2/conv1/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.1/m/m.2/conv1/act/Mul))", "timeMs" : 25.5838, "averageMs" : 0.043733, "medianMs" : 0.044032, "percentage" : 0.214757 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/m/m.2/conv2/conv/Conv + PWN(PWN(PWN(/backbone/backbone/dark4/dark4.1/m/m.2/conv2/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.1/m/m.2/conv2/act/Mul)), PWN(/backbone/backbone/dark4/dark4.1/m/m.2/Add))", "timeMs" : 103.147, "averageMs" : 0.17632, "medianMs" : 0.176128, "percentage" : 0.865843 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl43_0", "timeMs" : 31.0659, "averageMs" : 0.0531042, "medianMs" : 0.050176, "percentage" : 0.260775 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/m/m.2/Add_output_0 copy", "timeMs" : 38.4042, "averageMs" : 0.0656482, "medianMs" : 0.06144, "percentage" : 0.322374 }
+, { "name" : "/backbone/backbone/dark4/dark4.1/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark4/dark4.1/conv3/act/Sigmoid), PWN(/backbone/backbone/dark4/dark4.1/conv3/act/Mul))", "timeMs" : 68.6356, "averageMs" : 0.117326, "medianMs" : 0.116736, "percentage" : 0.576144 }
+, { "name" : "/backbone/backbone/dark5/dark5.0/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.0/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.0/act/Mul))", "timeMs" : 191.026, "averageMs" : 0.32654, "medianMs" : 0.326656, "percentage" : 1.60352 }
+, { "name" : "/backbone/backbone/dark5/dark5.1/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.1/conv1/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.1/conv1/act/Mul))", "timeMs" : 33.535, "averageMs" : 0.0573248, "medianMs" : 0.057344, "percentage" : 0.281501 }
+, { "name" : "/backbone/backbone/dark5/dark5.1/m.0/MaxPool", "timeMs" : 30.7117, "averageMs" : 0.0524987, "medianMs" : 0.052224, "percentage" : 0.257801 }
+, { "name" : "/backbone/backbone/dark5/dark5.1/m.1/MaxPool", "timeMs" : 72.4158, "averageMs" : 0.123788, "medianMs" : 0.123904, "percentage" : 0.607875 }
+, { "name" : "/backbone/backbone/dark5/dark5.1/m.2/MaxPool", "timeMs" : 149.685, "averageMs" : 0.255872, "medianMs" : 0.251904, "percentage" : 1.25649 }
+, { "name" : "/backbone/backbone/dark5/dark5.1/conv1/act/Mul_output_0 copy", "timeMs" : 8.69235, "averageMs" : 0.0148587, "medianMs" : 0.013312, "percentage" : 0.0729656 }
+, { "name" : "/backbone/backbone/dark5/dark5.1/conv2/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.1/conv2/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.1/conv2/act/Mul))", "timeMs" : 93.1625, "averageMs" : 0.159252, "medianMs" : 0.155648, "percentage" : 0.782028 }
+, { "name" : "/backbone/backbone/dark5/dark5.2/conv1/conv/Conv || /backbone/backbone/dark5/dark5.2/conv2/conv/Conv", "timeMs" : 45.8682, "averageMs" : 0.0784072, "medianMs" : 0.078784, "percentage" : 0.385028 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/backbone/backbone/dark5/dark5.2/conv1/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.2/conv1/act/Mul))", "timeMs" : 7.84172, "averageMs" : 0.0134046, "medianMs" : 0.013312, "percentage" : 0.0658252 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl55_0", "timeMs" : 6.31053, "averageMs" : 0.0107872, "medianMs" : 0.011264, "percentage" : 0.0529721 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /backbone/backbone/dark5/dark5.2/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv1/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv1/act/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/backbone/backbone/dark5/dark5.2/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv1/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv1/act/Mul))", "timeMs" : 22.6431, "averageMs" : 0.0387061, "medianMs" : 0.038912, "percentage" : 0.190071 }
+, { "name" : "/backbone/backbone/dark5/dark5.2/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv2/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.2/m/m.0/conv2/act/Mul))", "timeMs" : 98.121, "averageMs" : 0.167728, "medianMs" : 0.167936, "percentage" : 0.82365 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl59_0", "timeMs" : 11.3976, "averageMs" : 0.0194831, "medianMs" : 0.019456, "percentage" : 0.095674 }
+, { "name" : "/backbone/backbone/dark5/dark5.2/conv3/conv/Conv + PWN(PWN(/backbone/backbone/dark5/dark5.2/conv3/act/Sigmoid), PWN(/backbone/backbone/dark5/dark5.2/conv3/act/Mul))", "timeMs" : 54.5176, "averageMs" : 0.0931924, "medianMs" : 0.093184, "percentage" : 0.457633 }
+, { "name" : "/backbone/lateral_conv0/conv/Conv + PWN(PWN(/backbone/lateral_conv0/act/Sigmoid), PWN(/backbone/lateral_conv0/act/Mul))", "timeMs" : 33.3882, "averageMs" : 0.0570739, "medianMs" : 0.057344, "percentage" : 0.280269 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /backbone/lateral_conv0/conv/Conv + PWN(PWN(/backbone/lateral_conv0/act/Sigmoid), PWN(/backbone/lateral_conv0/act/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /backbone/upsample/Resize", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/backbone/upsample/Resize", "timeMs" : 17.2594, "averageMs" : 0.0295032, "medianMs" : 0.029696, "percentage" : 0.144879 }
+, { "name" : "/backbone/upsample/Resize_output_0 copy", "timeMs" : 54.6279, "averageMs" : 0.0933811, "medianMs" : 0.091136, "percentage" : 0.45856 }
+, { "name" : "/backbone/C3_p4/conv1/conv/Conv || /backbone/C3_p4/conv2/conv/Conv", "timeMs" : 113.076, "averageMs" : 0.193292, "medianMs" : 0.191392, "percentage" : 0.949186 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl67_0", "timeMs" : 20.6708, "averageMs" : 0.0353348, "medianMs" : 0.033792, "percentage" : 0.173516 }
+, { "name" : "/backbone/C3_p4/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/C3_p4/m/m.0/conv1/act/Sigmoid), PWN(/backbone/C3_p4/m/m.0/conv1/act/Mul))", "timeMs" : 27.899, "averageMs" : 0.0476906, "medianMs" : 0.045056, "percentage" : 0.234191 }
+, { "name" : "/backbone/C3_p4/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_p4/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_p4/m/m.0/conv2/act/Mul))", "timeMs" : 101.82, "averageMs" : 0.174051, "medianMs" : 0.17408, "percentage" : 0.854699 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl70_0", "timeMs" : 29.9865, "averageMs" : 0.051259, "medianMs" : 0.0512, "percentage" : 0.251714 }
+, { "name" : "/backbone/C3_p4/conv3/conv/Conv + PWN(PWN(/backbone/C3_p4/conv3/act/Sigmoid), PWN(/backbone/C3_p4/conv3/act/Mul))", "timeMs" : 70.9908, "averageMs" : 0.121352, "medianMs" : 0.120832, "percentage" : 0.595914 }
+, { "name" : "/backbone/reduce_conv1/conv/Conv + PWN(PWN(/backbone/reduce_conv1/act/Sigmoid), PWN(/backbone/reduce_conv1/act/Mul))", "timeMs" : 46.9733, "averageMs" : 0.0802962, "medianMs" : 0.080896, "percentage" : 0.394305 }
+, { "name" : "/backbone/upsample_1/Resize", "timeMs" : 71.9951, "averageMs" : 0.123069, "medianMs" : 0.120896, "percentage" : 0.604344 }
+, { "name" : "/backbone/upsample_1/Resize_output_0 copy", "timeMs" : 143.14, "averageMs" : 0.244683, "medianMs" : 0.241696, "percentage" : 1.20155 }
+, { "name" : "/backbone/C3_p3/conv1/conv/Conv || /backbone/C3_p3/conv2/conv/Conv", "timeMs" : 207.433, "averageMs" : 0.354587, "medianMs" : 0.34304, "percentage" : 1.74125 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl76_0", "timeMs" : 60.7399, "averageMs" : 0.103829, "medianMs" : 0.1024, "percentage" : 0.509865 }
+, { "name" : "/backbone/C3_p3/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/C3_p3/m/m.0/conv1/act/Sigmoid), PWN(/backbone/C3_p3/m/m.0/conv1/act/Mul))", "timeMs" : 74.0814, "averageMs" : 0.126635, "medianMs" : 0.123904, "percentage" : 0.621856 }
+, { "name" : "/backbone/C3_p3/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_p3/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_p3/m/m.0/conv2/act/Mul))", "timeMs" : 144.085, "averageMs" : 0.2463, "medianMs" : 0.246784, "percentage" : 1.20949 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl79_0", "timeMs" : 58.9237, "averageMs" : 0.100724, "medianMs" : 0.100352, "percentage" : 0.494619 }
+, { "name" : "/backbone/C3_p3/conv3/conv/Conv + PWN(PWN(/backbone/C3_p3/conv3/act/Sigmoid), PWN(/backbone/C3_p3/conv3/act/Mul))", "timeMs" : 139.399, "averageMs" : 0.238289, "medianMs" : 0.231424, "percentage" : 1.17015 }
+, { "name" : "/backbone/bu_conv2/conv/Conv + PWN(PWN(/backbone/bu_conv2/act/Sigmoid), PWN(/backbone/bu_conv2/act/Mul))", "timeMs" : 126.09, "averageMs" : 0.215538, "medianMs" : 0.212992, "percentage" : 1.05843 }
+, { "name" : "/backbone/reduce_conv1/act/Mul_output_0 copy", "timeMs" : 25.9816, "averageMs" : 0.0444131, "medianMs" : 0.044032, "percentage" : 0.218096 }
+, { "name" : "/backbone/C3_n3/conv1/conv/Conv || /backbone/C3_n3/conv2/conv/Conv", "timeMs" : 66.14, "averageMs" : 0.11306, "medianMs" : 0.11264, "percentage" : 0.555195 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl84_0", "timeMs" : 18.3108, "averageMs" : 0.0313005, "medianMs" : 0.03072, "percentage" : 0.153705 }
+, { "name" : "/backbone/C3_n3/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/C3_n3/m/m.0/conv1/act/Sigmoid), PWN(/backbone/C3_n3/m/m.0/conv1/act/Mul))", "timeMs" : 26.4356, "averageMs" : 0.0451891, "medianMs" : 0.045056, "percentage" : 0.221907 }
+, { "name" : "/backbone/C3_n3/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_n3/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_n3/m/m.0/conv2/act/Mul))", "timeMs" : 101.672, "averageMs" : 0.173799, "medianMs" : 0.17408, "percentage" : 0.853462 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl87_0", "timeMs" : 29.8691, "averageMs" : 0.0510582, "medianMs" : 0.050432, "percentage" : 0.250728 }
+, { "name" : "/backbone/C3_n3/conv3/conv/Conv + PWN(PWN(/backbone/C3_n3/conv3/act/Sigmoid), PWN(/backbone/C3_n3/conv3/act/Mul))", "timeMs" : 70.6999, "averageMs" : 0.120854, "medianMs" : 0.120832, "percentage" : 0.593471 }
+, { "name" : "/backbone/bu_conv1/conv/Conv + PWN(PWN(/backbone/bu_conv1/act/Sigmoid), PWN(/backbone/bu_conv1/act/Mul))", "timeMs" : 113.431, "averageMs" : 0.193899, "medianMs" : 0.193536, "percentage" : 0.952165 }
+, { "name" : "/backbone/lateral_conv0/act/Mul_output_0 copy", "timeMs" : 14.8231, "averageMs" : 0.0253387, "medianMs" : 0.024576, "percentage" : 0.124429 }
+, { "name" : "/backbone/C3_n4/conv1/conv/Conv || /backbone/C3_n4/conv2/conv/Conv", "timeMs" : 48.9874, "averageMs" : 0.0837392, "medianMs" : 0.077952, "percentage" : 0.411212 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/backbone/C3_n4/conv1/act/Sigmoid), PWN(/backbone/C3_n4/conv1/act/Mul))", "timeMs" : 8.26218, "averageMs" : 0.0141234, "medianMs" : 0.013312, "percentage" : 0.0693547 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl93_0", "timeMs" : 6.78531, "averageMs" : 0.0115988, "medianMs" : 0.011264, "percentage" : 0.0569575 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /backbone/C3_n4/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/C3_n4/m/m.0/conv1/act/Sigmoid), PWN(/backbone/C3_n4/m/m.0/conv1/act/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/backbone/C3_n4/m/m.0/conv1/conv/Conv + PWN(PWN(/backbone/C3_n4/m/m.0/conv1/act/Sigmoid), PWN(/backbone/C3_n4/m/m.0/conv1/act/Mul))", "timeMs" : 22.9278, "averageMs" : 0.0391928, "medianMs" : 0.038912, "percentage" : 0.192461 }
+, { "name" : "/backbone/C3_n4/m/m.0/conv2/conv/Conv + PWN(PWN(/backbone/C3_n4/m/m.0/conv2/act/Sigmoid), PWN(/backbone/C3_n4/m/m.0/conv2/act/Mul))", "timeMs" : 98.4385, "averageMs" : 0.168271, "medianMs" : 0.167936, "percentage" : 0.826316 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl97_0", "timeMs" : 11.0134, "averageMs" : 0.0188263, "medianMs" : 0.018624, "percentage" : 0.0924488 }
+, { "name" : "/backbone/C3_n4/conv3/conv/Conv + PWN(PWN(/backbone/C3_n4/conv3/act/Sigmoid), PWN(/backbone/C3_n4/conv3/act/Mul))", "timeMs" : 54.5999, "averageMs" : 0.0933332, "medianMs" : 0.093184, "percentage" : 0.458325 }
+, { "name" : "/head/stems.2/conv/Conv + PWN(PWN(/head/stems.2/act/Sigmoid), PWN(/head/stems.2/act/Mul))", "timeMs" : 21.6078, "averageMs" : 0.0369364, "medianMs" : 0.036864, "percentage" : 0.181381 }
+, { "name" : "/head/cls_convs.2/cls_convs.2.0/conv/Conv || /head/reg_convs.2/reg_convs.2.0/conv/Conv", "timeMs" : 50.0111, "averageMs" : 0.085489, "medianMs" : 0.085216, "percentage" : 0.419805 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl101_0", "timeMs" : 4.35406, "averageMs" : 0.00744284, "medianMs" : 0.007168, "percentage" : 0.036549 }
+, { "name" : "/head/cls_convs.2/cls_convs.2.1/conv/Conv + PWN(PWN(/head/cls_convs.2/cls_convs.2.1/act/Sigmoid), PWN(/head/cls_convs.2/cls_convs.2.1/act/Mul))", "timeMs" : 35.5335, "averageMs" : 0.060741, "medianMs" : 0.060416, "percentage" : 0.298276 }
+, { "name" : "/head/cls_preds.2/Conv + PWN(/head/Sigmoid_5)", "timeMs" : 10.2698, "averageMs" : 0.0175552, "medianMs" : 0.017408, "percentage" : 0.0862072 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /head/cls_preds.2/Conv + PWN(/head/Sigmoid_5)", "timeMs" : 16.3519, "averageMs" : 0.0279519, "medianMs" : 0.027648, "percentage" : 0.137261 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl105_0", "timeMs" : 4.45108, "averageMs" : 0.00760868, "medianMs" : 0.007168, "percentage" : 0.0373634 }
+, { "name" : "/head/reg_convs.2/reg_convs.2.1/conv/Conv + PWN(PWN(/head/reg_convs.2/reg_convs.2.1/act/Sigmoid), PWN(/head/reg_convs.2/reg_convs.2.1/act/Mul))", "timeMs" : 35.0409, "averageMs" : 0.0598989, "medianMs" : 0.059456, "percentage" : 0.294141 }
+, { "name" : "/head/reg_preds.2/Conv || /head/obj_preds.2/Conv", "timeMs" : 5.8456, "averageMs" : 0.00999247, "medianMs" : 0.009056, "percentage" : 0.0490693 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/head/Sigmoid_4)", "timeMs" : 2.29306, "averageMs" : 0.00391976, "medianMs" : 0.004096, "percentage" : 0.0192485 }
+, { "name" : "__myl_CastMulTanhMulAddCast_myl109_0", "timeMs" : 2.06641, "averageMs" : 0.00353232, "medianMs" : 0.003072, "percentage" : 0.0173459 }
+, { "name" : "/head/reg_preds.2/Conv_output_0 copy", "timeMs" : 2.68372, "averageMs" : 0.00458756, "medianMs" : 0.004096, "percentage" : 0.0225278 }
+, { "name" : "/head/Sigmoid_4_output_0 copy", "timeMs" : 20.1622, "averageMs" : 0.0344654, "medianMs" : 0.029696, "percentage" : 0.169247 }
+, { "name" : "/head/Reshape_2", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/head/Reshape_2_copy_output", "timeMs" : 12.635, "averageMs" : 0.0215984, "medianMs" : 0.018432, "percentage" : 0.106062 }
+, { "name" : "/head/stems.1/conv/Conv + PWN(PWN(/head/stems.1/act/Sigmoid), PWN(/head/stems.1/act/Mul))", "timeMs" : 54.3046, "averageMs" : 0.0928284, "medianMs" : 0.091136, "percentage" : 0.455846 }
+, { "name" : "/head/cls_convs.1/cls_convs.1.0/conv/Conv || /head/reg_convs.1/reg_convs.1.0/conv/Conv", "timeMs" : 174.281, "averageMs" : 0.297916, "medianMs" : 0.297984, "percentage" : 1.46296 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl116_0", "timeMs" : 12.5354, "averageMs" : 0.021428, "medianMs" : 0.021504, "percentage" : 0.105225 }
+, { "name" : "/head/cls_convs.1/cls_convs.1.1/conv/Conv + PWN(PWN(/head/cls_convs.1/cls_convs.1.1/act/Sigmoid), PWN(/head/cls_convs.1/cls_convs.1.1/act/Mul))", "timeMs" : 104.24, "averageMs" : 0.178189, "medianMs" : 0.178176, "percentage" : 0.875019 }
+, { "name" : "/head/cls_preds.1/Conv + PWN(/head/Sigmoid_3)", "timeMs" : 24.3074, "averageMs" : 0.0415512, "medianMs" : 0.041888, "percentage" : 0.204042 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /head/cls_preds.1/Conv + PWN(/head/Sigmoid_3)", "timeMs" : 17.6105, "averageMs" : 0.0301034, "medianMs" : 0.029696, "percentage" : 0.147826 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl120_0", "timeMs" : 22.5754, "averageMs" : 0.0385904, "medianMs" : 0.038912, "percentage" : 0.189503 }
+, { "name" : "/head/reg_convs.1/reg_convs.1.1/conv/Conv + PWN(PWN(/head/reg_convs.1/reg_convs.1.1/act/Sigmoid), PWN(/head/reg_convs.1/reg_convs.1.1/act/Mul))", "timeMs" : 101.517, "averageMs" : 0.173534, "medianMs" : 0.17408, "percentage" : 0.852159 }
+, { "name" : "/head/reg_preds.1/Conv || /head/obj_preds.1/Conv", "timeMs" : 9.45726, "averageMs" : 0.0161663, "medianMs" : 0.016384, "percentage" : 0.0793865 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(/head/Sigmoid_2)", "timeMs" : 2.86529, "averageMs" : 0.00489793, "medianMs" : 0.00512, "percentage" : 0.0240519 }
+, { "name" : "__myl_CastMulTanhMulAddCast_myl124_0", "timeMs" : 2.09972, "averageMs" : 0.00358926, "medianMs" : 0.003296, "percentage" : 0.0176255 }
+, { "name" : "/head/reg_preds.1/Conv_output_0 copy", "timeMs" : 3.59653, "averageMs" : 0.00614791, "medianMs" : 0.006144, "percentage" : 0.0301901 }
+, { "name" : "/head/Sigmoid_2_output_0 copy", "timeMs" : 23.3259, "averageMs" : 0.0398734, "medianMs" : 0.034816, "percentage" : 0.195803 }
+, { "name" : "/head/Reshape_1", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/head/Reshape_1_copy_output", "timeMs" : 19.288, "averageMs" : 0.0329709, "medianMs" : 0.03072, "percentage" : 0.161908 }
+, { "name" : "/head/stems.0/conv/Conv + PWN(PWN(/head/stems.0/act/Sigmoid), PWN(/head/stems.0/act/Mul))", "timeMs" : 133.524, "averageMs" : 0.228245, "medianMs" : 0.22528, "percentage" : 1.12083 }
+, { "name" : "/head/cls_convs.0/cls_convs.0.0/conv/Conv || /head/reg_convs.0/reg_convs.0.0/conv/Conv", "timeMs" : 681.539, "averageMs" : 1.16502, "medianMs" : 1.16019, "percentage" : 5.721 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl131_0", "timeMs" : 127.274, "averageMs" : 0.217562, "medianMs" : 0.21504, "percentage" : 1.06837 }
+, { "name" : "/head/cls_convs.0/cls_convs.0.1/conv/Conv + PWN(PWN(/head/cls_convs.0/cls_convs.0.1/act/Sigmoid), PWN(/head/cls_convs.0/cls_convs.0.1/act/Mul))", "timeMs" : 370.015, "averageMs" : 0.632504, "medianMs" : 0.626688, "percentage" : 3.10599 }
+, { "name" : "/head/cls_preds.0/Conv + PWN(/head/Sigmoid_1)", "timeMs" : 114.1, "averageMs" : 0.195043, "medianMs" : 0.191488, "percentage" : 0.957783 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /head/cls_preds.0/Conv + PWN(/head/Sigmoid_1)", "timeMs" : 81.9602, "averageMs" : 0.140103, "medianMs" : 0.13824, "percentage" : 0.687993 }
+, { "name" : "__myl_CastMulTanhMulAddMulCast_myl135_0", "timeMs" : 127.581, "averageMs" : 0.218086, "medianMs" : 0.21504, "percentage" : 1.07094 }
+, { "name" : "/head/reg_convs.0/reg_convs.0.1/conv/Conv + PWN(PWN(/head/reg_convs.0/reg_convs.0.1/act/Sigmoid), PWN(/head/reg_convs.0/reg_convs.0.1/act/Mul))", "timeMs" : 371.386, "averageMs" : 0.634848, "medianMs" : 0.62464, "percentage" : 3.1175 }
+, { "name" : "/head/reg_preds.0/Conv || /head/obj_preds.0/Conv", "timeMs" : 91.7594, "averageMs" : 0.156854, "medianMs" : 0.157696, "percentage" : 0.77025 }
+, { "name" : "Reformatting CopyNode for Output Tensor 0 to /head/reg_preds.0/Conv || /head/obj_preds.0/Conv", "timeMs" : 4.22574, "averageMs" : 0.00722349, "medianMs" : 0.007168, "percentage" : 0.0354719 }
+, { "name" : "__myl_CastMulTanhMulAddCast_myl139_0", "timeMs" : 2.67774, "averageMs" : 0.00457733, "medianMs" : 0.004192, "percentage" : 0.0224776 }
+, { "name" : "/head/reg_preds.0/Conv_output_0 copy", "timeMs" : 3.06568, "averageMs" : 0.00524047, "medianMs" : 0.00512, "percentage" : 0.025734 }
+, { "name" : "/head/Sigmoid_output_0 copy", "timeMs" : 2.15533, "averageMs" : 0.00368433, "medianMs" : 0.004096, "percentage" : 0.0180924 }
+, { "name" : "/head/Reshape", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/head/Reshape_copy_output", "timeMs" : 71.4587, "averageMs" : 0.122152, "medianMs" : 0.119808, "percentage" : 0.599841 }
+, { "name" : "/head/Transpose", "timeMs" : 112.93, "averageMs" : 0.193042, "medianMs" : 0.190464, "percentage" : 0.947959 }
+, { "name" : "__myl_Cast_myl145_0", "timeMs" : 180.551, "averageMs" : 0.308635, "medianMs" : 0.305152, "percentage" : 1.51559 }
+]

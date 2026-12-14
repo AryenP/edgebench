@@ -1,0 +1,16 @@
+{
+ "model": "lraspp_mnv3",
+ "backend": "trt_python",
+ "backend_version": "10.16.1.11",
+ "precision": "fp16",
+ "variant": "",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "RTX 4070",
+ "eval_n": 1449,
+ "split": "voc2012_val",
+ "timestamp": "2026-12-14T04:07:16+0000",
+ "notes": "",
+ "metric": "mF1",
+ "metric_value": 0.8042511099332104
+}

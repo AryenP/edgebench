@@ -1,0 +1,221 @@
+# EdgeBench
+
+A reproducible benchmark that takes two vision models from PyTorch to ONNX to FP32 / FP16 /
+INT8 and measures them on **TensorRT**, **ONNX Runtime** (TensorRT, CUDA and CPU providers) and
+**two Snapdragon phones** (Qualcomm AI Hub): latency, throughput, memory, engine size and
+accuracy, with the method written down and every table generated from one CSV.
+
+<!-- BEGIN:table0 -->
+| YOLOX-s, 640×640, batch 1 | p50 latency (ms) | vs PyTorch eager | COCO mAP50-95 |
+|---|---|---|---|
+| PyTorch eager FP32, RTX 4070 | 5.36 (5.19–5.39) | 1.0× | 40.48 |
+| TensorRT FP32 | 2.27 (2.27–2.27) | 2.4× | 40.48 |
+| TensorRT FP16 | 0.94 (0.94–0.94) | 5.7× | 40.47 |
+| TensorRT INT8 (Q/DQ, head FP16) | 0.81 (0.81–0.81) | 6.6× | 40.18 |
+| TensorRT INT8 (Q/DQ, entropy) | 0.73 (0.73–0.73) | 7.4× | 39.77 |
+| Snapdragon 8 Elite NPU (Galaxy S25), w8a8, Focus→conv export | 0.98 (0.98–0.99) min-of-runs | — | 43.3 on 200 images (FP32: 45.1) |
+| Snapdragon 8 Elite NPU (Galaxy S25), w8a8, stock export | 5.52 (5.48–5.52) min-of-runs | — | 43.8 on 200 images (FP32: 45.1) |
+| Snapdragon 8 Gen 1 NPU (Galaxy S22), w8a8, Focus→conv export | 2.35 (2.32–2.37) min-of-runs | — | 43.8 on 200 images (FP32: 45.1) |
+
+GPU rows: scope S1 (model compute, tensors on device), median of 3 fresh-process p50s (min–max), mAP on 4,500 COCO val2017 images not used for calibration. Phone rows: Qualcomm AI Hub's statistic (minimum over on-device runs), median over 3 jobs.
+<!-- END:table0 -->
+
+![Latency by backend and precision](results/plots/latency_by_backend.png)
+
+**Reproduce:** `make setup && make data && make bench && make report`
+
+![60-second demo](docs/demo.gif)
+
+## What it found
+
+1. **FP16 is the free win.** TensorRT FP16 is 2.4× faster than TensorRT FP32 and 5.7× faster
+   than PyTorch eager, with no measurable accuracy change (−0.01 AP, 95% CI −0.04 to +0.01).
+2. **INT8 underdelivers at batch 1.** INT8 is only 1.29× faster than FP16 at batch 1 but 1.61×
+   at batch 32. The per-layer profile shows why: convolutions are overhead-bound at batch 1,
+   and precision boundaries add Reformat layers (30% of INT8 engine time vs 20% for FP16).
+   Full analysis: [docs/WRITEUP.md](docs/WRITEUP.md).
+3. **One export change made the phone 5× faster.** The stock YOLOX export ran entirely on the
+   Snapdragon NPU yet was far slower than expected; the per-layer profile showed the four
+   strided slices of the Focus stem dominating. Replacing Focus with an exactly equivalent 2×2
+   stride-2 convolution (max output difference 0.0) cut Galaxy S25 latency from 9.3 ms to
+   3.1 ms (float) and from 5.5 ms to 0.98 ms (8-bit).
+4. **On a depthwise model, fewer INT8 layers is faster.** For LRASPP-MobileNetV3 the full INT8
+   engine is slower than FP16 and loses 4.2 mIoU; leaving squeeze-excite blocks in FP16 is both
+   faster and more accurate (Table 7).
+5. **How you call the engine matters as much as its precision.** The same engine measured from
+   a plain Python loop vs with CUDA graphs and spin-wait differs by more than the FP16→INT8
+   gap (Table 6). End to end, the network is under half of the per-image time.
+
+## Results
+
+Method, scopes, gates and deviations: [docs/METHOD.md](docs/METHOD.md). All tables below are
+written by `make report` from [`results/results.csv`](results/results.csv); the full set is in
+[`results/tables.md`](results/tables.md).
+
+### Table 1 — YOLOX-s, batch 1, RTX 4070
+<!-- BEGIN:table1 -->
+| Backend | FP32 (TF32) | FP16 | INT8 (entropy) | INT8 (head FP16) | mAP50-95 / mAP50: FP32 → FP16 → INT8 | GPU mem MB (FP16) | Artifact MB FP32 / FP16 / INT8 |
+|---|---|---|---|---|---|---|---|
+| PyTorch eager `2.15.0+cu132` | 5.36 (5.19–5.39) | 6.83 (6.67–6.85) | N/A | N/A | — → — → — | 255 | — / — / — |
+| TensorRT 10 (trtexec) `10.16.1` | 2.27 (2.27–2.27) | 0.94 (0.94–0.94) | 0.73 (0.73–0.73) | 0.81 (0.81–0.81) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | — | 42.3 / 20.0 / 10.2 |
+| TensorRT 10 (python, CUDA graph + spin-wait) `10.16.1.11` | 2.27 (2.27–2.28) | 0.94 (0.94–0.94) | 0.73 (0.73–0.73) | 0.81 (0.81–0.81) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 239 | 42.3 / 20.0 / 10.2 |
+| TensorRT 10 (python, plain enqueue) `10.16.1.11` | 2.60 (2.57–2.63) | 1.33 (1.33–1.85) | 1.78 (1.76–2.99) | 1.98 (1.93–2.00) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 239 | 42.3 / 20.0 / 10.2 |
+| ORT TensorRT EP `1.32.0` | 2.58 (2.56–2.59) | 1.81 (1.81–1.81) | 1.66 (1.64–1.68) | 1.79 (1.76–1.87) | 40.5 / 59.3 → 40.5 / 59.3 → 39.7 / 58.7 | 263 | 34.3 / 34.3 / 17.5 |
+| ORT CUDA EP `1.32.0` | 3.85 (3.78–3.90) | 4.41 (4.39–4.41) | 7.59 (7.53–7.63) | 6.86 (6.84–6.88) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 251 | 34.3 / 17.2 / 17.5 |
+| ORT CPU EP `1.32.0` | 52.45 (51.82–52.70) | N/A | 87.00 (86.72–87.52) | N/A | 40.5 / 59.3 → N/A → 37.2 / 56.0 | RSS 202 | 34.3 / — / 9.1 |
+
+TensorRT FP32 with `--noTF32` (true FP32, trtexec): 2.45 (2.45–2.46) ms. Latency = scope S1 (model compute, device-resident tensors), batch 1, ms: median of 3 per-process p50s (min–max of the p50s). `*` = a repeat was discarded for SM-clock drift > 5%.
+<!-- END:table1 -->
+
+### Table 2 — batch sweep (TensorRT, FP16 vs INT8)
+<!-- BEGIN:table2 -->
+| Batch | FP16 img/s | INT8 img/s | INT8/FP16 speedup | FP16 p50 ms | INT8 p50 ms |
+|---|---|---|---|---|---|
+| 1 | 1066 | 1378 | 1.29× | 0.94 (0.94–0.94) | 0.73 (0.73–0.73) |
+| 8 | 1643 | 2519 | 1.53× | 4.87 (4.87–4.87)* | 3.18 (3.18–3.18) |
+| 32 | 1604 | 2576 | 1.61× | 19.95 (19.93–19.98)* | 12.42 (12.39–12.43) |
+<!-- END:table2 -->
+
+![Batch sweep](results/plots/batch_sweep.png)
+
+### Table 3 — INT8 ablations (calibrator; head in FP16)
+<!-- BEGIN:table3 -->
+| Variant | AP | ΔAP vs FP32 (95% CI) | p50 ms | # Reformat layers | Reformat share of time | INT8 / FP16 / FP32 layers |
+|---|---|---|---|---|---|---|
+| FP32 (reference) | 40.48 | — | 2.27 (2.27–2.27) | 98 | 8.8% | 0 / 0 / 260 |
+| FP16 | 40.47 | -0.01 (-0.04, +0.01) | 0.94 (0.94–0.94) | 56 | 20.5% | 0 / 164 / 1 |
+| INT8 entropy, full | 39.77 | -0.71 (-0.91, -0.53) | 0.73 (0.73–0.73) | 44 | 30.2% | 117 / 32 / 1 |
+| INT8 max, full | 38.63 | -1.85 (-2.10, -1.67) | 0.73 (0.73–0.73) | 43 | 29.7% | 117 / 32 / 1 |
+| INT8 entropy, head FP16 | 40.18 | -0.30 (-0.49, -0.17) | 0.81 (0.81–0.81) | 68 | 28.9% | 99 / 85 / 1 |
+<!-- END:table3 -->
+
+![Accuracy vs latency](results/plots/accuracy_vs_latency.png)
+![Layer breakdown](results/plots/layer_breakdown.png)
+
+### Table 4 — Snapdragon (Qualcomm AI Hub)
+<!-- BEGIN:table4 -->
+| Model | Device | Precision | Latency ms: min (spread over jobs); median | Peak mem MB | Layers NPU / GPU / CPU | On-device accuracy, n=200 (FP32 ONNX, same 200) | Qualcomm published ms |
+|---|---|---|---|---|---|---|---|
+| lraspp_mnv3 | S22 | float | 11.53 (11.52–11.57); 11.66 | 198 | 131 / 0 / 0 | — | — |
+| lraspp_mnv3 | S25 | float | 4.75 (4.75–4.78); 4.81 | 185 | 131 / 0 / 0 | — | — |
+| lraspp_mnv3 | S22 | w8a8 | 3.77 (3.73–3.79); 3.88 | 85 | 139 / 0 / 0 | — | — |
+| lraspp_mnv3 | S25 | w8a8 | 1.55 (1.54–1.57); 1.61 | 57 | 139 / 0 / 0 | — | — |
+| yolox_s | S22 | float | 19.57 (19.57–19.72); 20.58 | 209 | 281 / 0 / 0 | mAP50-95 45.2 (45.1) | — |
+| yolox_s | S25 | float | 9.27 (9.12–9.30); 9.71 | 165 | 281 / 0 / 0 | mAP50-95 44.9 (45.1) | 3.86 |
+| yolox_s | S22 | w8a8 | 8.06 (8.04–8.13); 8.38 | 78 | 295 / 0 / 0 | mAP50-95 43.5 (45.1) | 2.75 |
+| yolox_s | S25 | w8a8 | 5.52 (5.48–5.52); 5.82 | 51 | 295 / 0 / 0 | mAP50-95 43.8 (45.1) | 1.17 |
+| yolox_s_focusconv | S22 | float | 12.20 (12.15–12.22); 12.36 | 211 | 277 / 0 / 0 | mAP50-95 45.2 (45.1) | — |
+| yolox_s_focusconv | S25 | float | 3.09 (3.08–3.09); 3.13 | 161 | 277 / 0 / 0 | mAP50-95 44.9 (45.1) | — |
+| yolox_s_focusconv | S22 | w8a8 | 2.35 (2.32–2.37); 2.41 | 80 | 291 / 0 / 0 | mAP50-95 43.8 (45.1) | — |
+| yolox_s_focusconv | S25 | w8a8 | 0.98 (0.98–0.99); 0.99 | 46 | 291 / 0 / 0 | mAP50-95 43.3 (45.1) | — |
+
+AI Hub statistic: minimum over the on-device runs of one job (`estimated_inference_time`); the spread is over 3 jobs; the median is the median of `all_inference_times`. Not comparable to a GPU p50 without that label.
+<!-- END:table4 -->
+
+![Snapdragon vs RTX 4070](results/plots/snapdragon_vs_rtx4070.png)
+
+`yolox_s_focusconv` is the same network and weights with the Focus stem expressed as a
+convolution. The "Qualcomm published" column is taken from Qualcomm's model card as an outside
+reference; it was not measured here.
+
+### Table 5 — LRASPP-MobileNetV3-Large (segmentation), batch 1, RTX 4070
+<!-- BEGIN:table5 -->
+| Backend | FP32 (TF32) | FP16 | INT8 (entropy) | mIoU / mF1: FP32 → FP16 → INT8 | GPU mem MB (FP16) | Artifact MB FP32 / FP16 / INT8 |
+|---|---|---|---|---|---|---|
+| PyTorch eager `2.15.0+cu132` | 3.59 (3.55–3.60) | 4.78 (4.73–4.80) | N/A | — → — → — | 247 | — / — / — |
+| TensorRT 10 (trtexec) `10.16.1` | 1.00 (0.99–1.00) | 0.59 (0.59–0.59) | 0.81 (0.81–0.81) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | — | 14.1 / 7.6 / 5.6 |
+| TensorRT 10 (python, CUDA graph + spin-wait) `10.16.1.11` | 1.00 (1.00–1.00) | 0.60 (0.60–0.61) | 0.81 (0.81–0.81) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | 235 | 14.1 / 7.6 / 5.6 |
+| TensorRT 10 (python, plain enqueue) `10.16.1.11` | 1.53 (1.53–2.41) | 1.01 (0.92–1.23) | 2.13 (2.08–2.16) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | 235 | 14.1 / 7.6 / 5.6 |
+| ORT TensorRT EP `1.32.0` | 1.30 (1.29–1.31) | 1.06 (0.94–1.26) | 11.16 (11.16–11.16)* | 69.1 / 80.4 → 69.1 / 80.4 → 0.0 / 0.1 | 257 | 12.3 / 12.3 / 6.5 |
+| ORT CUDA EP `1.32.0` | 2.67 (2.64–2.73) | 2.63 (2.62–2.65) | 10.10 (10.01–10.20)* | 69.1 / 80.4 → 69.1 / 80.4 → 58.9 / 72.2 | 247 | 12.3 / 6.2 / 6.5 |
+| ORT CPU EP `1.32.0` | 14.09 (14.05–14.40) | N/A | 32.15 (31.97–32.16) | 69.1 / 80.4 → N/A → 44.8 / 59.1 | RSS 185 | 12.3 / — / 3.6 |
+
+Latency = scope S1 (model compute, device-resident tensors), batch 1, ms: median of 3 per-process p50s (min–max of the p50s). `*` = a repeat was discarded for SM-clock drift > 5%.
+<!-- END:table5 -->
+
+### Table 6 — measurement scopes
+<!-- BEGIN:table6 -->
+| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end | S3 stages: decode / preprocess / infer+copies / NMS |
+|---|---|---|---|---|---|---|
+| FP32 | 2.27 (2.27–2.27) | 2.27 (2.27–2.28) | 2.60 (2.57–2.63) | 3.18 (3.12–3.65) | 5.60 (5.59–5.63) | 1.25 / 0.48 / 2.89 / 0.84 |
+| FP16 | 0.94 (0.94–0.94) | 0.94 (0.94–0.94) | 1.33 (1.33–1.85) | 2.36 (2.35–2.37) | 4.51 (4.43–4.55) | 1.28 / 0.51 / 1.74 / 0.90 |
+| INT8 entropy | 0.73 (0.73–0.73) | 0.73 (0.73–0.73) | 1.78 (1.76–2.99) | 2.28 (2.26–2.31) | 4.24 (4.00–4.29) | 1.26 / 0.51 / 1.49 / 0.90 |
+| INT8 head FP16 | 0.81 (0.81–0.81) | 0.81 (0.81–0.81) | 1.98 (1.93–2.00) | 2.52 (2.51–2.53) | 4.21 (4.12–4.39) | 1.25 / 0.47 / 1.58 / 0.82 |
+
+All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (from RAM) + letterbox + H2D + engine + D2H + decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process.
+<!-- END:table6 -->
+
+### Table 7 — segmentation INT8 ablations
+<!-- BEGIN:table7 -->
+| Variant | mIoU | mF1 | ΔmIoU vs FP32 | p50 ms (trtexec) | Reformat share of time | INT8 / FP16 / FP32 layers |
+|---|---|---|---|---|---|---|
+| FP32 (reference) | 69.10 | 80.43 | — | 1.00 (0.99–1.00) | 3.9% | 0 / 0 / 173 |
+| FP16 | 69.10 | 80.43 | -0.01 | 0.59 (0.59–0.59) | 1.8% | 0 / 139 / 1 |
+| INT8 entropy, full | 64.90 | 77.27 | -4.21 | 0.81 (0.81–0.81) | 39.2% | 135 / 80 / 1 |
+| INT8 max, full | 30.41 | 43.78 | -38.70 | 0.81 (0.81–0.81) | 38.3% | 135 / 80 / 1 |
+| INT8, head FP16 | 64.69 | 77.14 | -4.41 | 0.81 (0.81–0.81) | 38.7% | 124 / 93 / 1 |
+| INT8, squeeze-excite FP16 | 66.27 | 78.26 | -2.83 | 0.75 (0.75–0.75) | 32.9% | 73 / 147 / 1 |
+| INT8, SE + head FP16 | 66.00 | 78.04 | -3.10 | 0.75 (0.75–0.75) | 31.9% | 68 / 154 / 1 |
+<!-- END:table7 -->
+
+## Qualcomm AI Hub jobs
+
+Every profile job is public-linkable (sign-in required to view); compile, quantize and
+inference job IDs are in [`results/raw/hub_jobs.csv`](results/raw/hub_jobs.csv).
+
+<!-- BEGIN:hubjobs -->
+| Model | Precision | Device | Profile jobs |
+|---|---|---|---|
+| yolox_s | float | S25 | [jgkjql7wp](https://workbench.aihub.qualcomm.com/jobs/jgkjql7wp/) · [j5qjr7eng](https://workbench.aihub.qualcomm.com/jobs/j5qjr7eng/) · [jglj206j5](https://workbench.aihub.qualcomm.com/jobs/jglj206j5/) |
+| yolox_s | float | S22 | [j56kz3e6g](https://workbench.aihub.qualcomm.com/jobs/j56kz3e6g/) · [jp3y14v3g](https://workbench.aihub.qualcomm.com/jobs/jp3y14v3g/) · [jgojn1kq5](https://workbench.aihub.qualcomm.com/jobs/jgojn1kq5/) |
+| yolox_s | w8a8 | S25 | [jpvjr1rkp](https://workbench.aihub.qualcomm.com/jobs/jpvjr1rkp/) · [jgjj202vg](https://workbench.aihub.qualcomm.com/jobs/jgjj202vg/) · [jpejwrwo5](https://workbench.aihub.qualcomm.com/jobs/jpejwrwo5/) |
+| yolox_s | w8a8 | S22 | [jgz1jxjop](https://workbench.aihub.qualcomm.com/jobs/jgz1jxjop/) · [j5wj3d33g](https://workbench.aihub.qualcomm.com/jobs/j5wj3d33g/) · [jg96y3ywg](https://workbench.aihub.qualcomm.com/jobs/jg96y3ywg/) |
+| yolox_s_focusconv | float | S25 | [jp0n211n5](https://workbench.aihub.qualcomm.com/jobs/jp0n211n5/) · [jp8lm33og](https://workbench.aihub.qualcomm.com/jobs/jp8lm33og/) · [jgkjqllnp](https://workbench.aihub.qualcomm.com/jobs/jgkjqllnp/) |
+| yolox_s_focusconv | float | S22 | [j5qjr77og](https://workbench.aihub.qualcomm.com/jobs/j5qjr77og/) · [jglj20em5](https://workbench.aihub.qualcomm.com/jobs/jglj20em5/) · [j56kz3qyg](https://workbench.aihub.qualcomm.com/jobs/j56kz3qyg/) |
+| yolox_s_focusconv | w8a8 | S25 | [jp3y14qng](https://workbench.aihub.qualcomm.com/jobs/jp3y14qng/) · [jgojn1ek5](https://workbench.aihub.qualcomm.com/jobs/jgojn1ek5/) · [jpvjr1zrp](https://workbench.aihub.qualcomm.com/jobs/jpvjr1zrp/) |
+| yolox_s_focusconv | w8a8 | S22 | [jgjj20keg](https://workbench.aihub.qualcomm.com/jobs/jgjj20keg/) · [jpejwr4v5](https://workbench.aihub.qualcomm.com/jobs/jpejwr4v5/) · [jgz1jxvxp](https://workbench.aihub.qualcomm.com/jobs/jgz1jxvxp/) |
+| lraspp_mnv3 | float | S25 | [jglj202j5](https://workbench.aihub.qualcomm.com/jobs/jglj202j5/) · [j56kz3z6g](https://workbench.aihub.qualcomm.com/jobs/j56kz3z6g/) · [jp3y1413g](https://workbench.aihub.qualcomm.com/jobs/jp3y1413g/) |
+| lraspp_mnv3 | float | S22 | [jpvjr1vkp](https://workbench.aihub.qualcomm.com/jobs/jpvjr1vkp/) · [jgjj20evg](https://workbench.aihub.qualcomm.com/jobs/jgjj20evg/) · [jpejwrko5](https://workbench.aihub.qualcomm.com/jobs/jpejwrko5/) |
+| lraspp_mnv3 | w8a8 | S25 | [jgz1jxrop](https://workbench.aihub.qualcomm.com/jobs/jgz1jxrop/) · [j5wj3dq3g](https://workbench.aihub.qualcomm.com/jobs/j5wj3dq3g/) · [jg96y3wwg](https://workbench.aihub.qualcomm.com/jobs/jg96y3wwg/) |
+| lraspp_mnv3 | w8a8 | S22 | [jp1rwde85](https://workbench.aihub.qualcomm.com/jobs/jp1rwde85/) · [jgdjqrorg](https://workbench.aihub.qualcomm.com/jobs/jgdjqrorg/) · [j57qljxvp](https://workbench.aihub.qualcomm.com/jobs/j57qljxvp/) |
+<!-- END:hubjobs -->
+
+## Known issues (reported, not hidden)
+
+- **ONNX Runtime TensorRT EP + quantized LRASPP gives wrong output** (mIoU 0.0, Table 5). The
+  same Q/DQ file is correct in native TensorRT and in the CUDA EP. The number is left in the
+  table as measured and excluded from every conclusion; root cause not yet found.
+- **ONNX Runtime CUDA EP and CPU EP are slower in INT8 than in FP32.** Neither has fused
+  integer kernels for these graphs, so Q/DQ pairs are executed as extra work. This is expected
+  behaviour for Q/DQ models outside TensorRT, and is why the INT8 columns for those providers
+  are not a recommendation.
+- **Plain-enqueue Python timings are noisy at batch 1** (sub-millisecond engines, host wake-up
+  jitter). Their spread is printed; the CUDA-graph rows are the stable ones.
+- GPU clocks were not locked; drift is logged per run and filtered (see METHOD).
+- TensorRT 11 was not run.
+
+## Layout
+
+```
+edgebench/export   PyTorch -> ONNX, gate G1, Focus->conv variant
+edgebench/quant    ORT static quantizer (ModelOpt is driven from scripts/)
+edgebench/runners  TensorRT (plain + CUDA graph), ONNX Runtime, PyTorch
+edgebench/bench    latency protocol, trtexec sweep, end-to-end scope, GPU state logging
+edgebench/eval     COCO mAP, VOC mIoU, paired bootstrap
+edgebench/hub      Qualcomm AI Hub compile / profile / on-device accuracy
+edgebench/report   results.csv -> tables, plots, layer analysis, README injection
+results/           results.csv, tables.md, plots, raw rows, per-iteration times, layer profiles
+docs/              METHOD.md, WRITEUP.md
+```
+
+## Requirements
+
+Windows 11 + WSL2 (or Linux), an NVIDIA GPU with a current driver, Docker with GPU support,
+about 60 GB of disk. Phone results need a free [Qualcomm AI Hub](https://aihub.qualcomm.com)
+account; run `qai-hub configure` yourself — the token lives in `~/.qai_hub/` and is never
+written to this repository.
+
+## License
+
+Apache-2.0. YOLOX is Apache-2.0 (Megvii); torchvision models are BSD-3-Clause. COCO and Pascal
+VOC images are downloaded by `make data` and are not redistributed here.

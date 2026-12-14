@@ -63,7 +63,7 @@ def grouped(ax, df, model, backends, precs):
 
 def p_latency(df, model="yolox_s", name="latency_by_backend.png", title="YOLOX-s, batch 1, RTX 4070"):
     gpu = [(b, l) for b, l in (("torch_eager", "PyTorch\neager"), ("trt_trtexec", "TensorRT 10\n(trtexec)"),
-                               ("trt_python", "TensorRT 10\n(python)"), ("trt11_trtexec", "TensorRT 11\n(trtexec)"),
+                               ("trt_python_graph", "TensorRT 10\n(python,\nCUDA graph)"), ("trt11_trtexec", "TensorRT 11\n(trtexec)"),
                                ("ort_trt", "ORT\nTensorRT EP"), ("ort_cuda", "ORT\nCUDA EP"))
            if lat(df, model, b, "fp32") is not None]
     precs = [p for p in PREC if any(lat(df, model, b, *p[2]) for b, _ in gpu)]
@@ -87,17 +87,26 @@ def p_pareto(df, model="yolox_s"):
             r = lat(df, model, "trt_trtexec" if bk == "trt_python" else bk, p, v)
             if a is None or r is None:
                 continue
-            pts.append((r["med"], a, key, f"{bl} {pl.split(' (')[0]}{' ' + v if v else ''}"))
+            pts.append((r["med"], a, key, bl + {"max": " (max calib.)", "ort": " (ORT quantizer)"}.get(v, "")))
+    pts.sort()
+    top = max(p[1] for p in pts) if pts else 0
+    prev_x, prev_dy = None, 30
     for x, y, key, lab in pts:
         ax.scatter([x], [y], s=46, color=C[key], edgecolor="white", linewidth=1.2, zorder=3)
-        ax.annotate(lab, (x, y), xytext=(5, 4), textcoords="offset points", fontsize=7, color=INK2)
+        if top - y < 0.05:  # the FP32/FP16 points share one accuracy: stagger their labels
+            dy = {8: 19, 19: 30, 30: 8}[prev_dy] if prev_x and x / prev_x < 2.2 else 8  # step labels of close neighbours
+            ax.annotate(lab, (x, y), xytext=(0, dy), textcoords="offset points", fontsize=7, color=INK2, ha="center")
+            prev_x, prev_dy = x, dy
+        else:
+            ax.annotate(lab, (x, y), xytext=(6, -3), textcoords="offset points", fontsize=7, color=INK2)
+    ax.set_ylim(top=top + 0.55)
     ax.set_xscale("log")
     style(ax, xl="p50 latency, ms (log scale, S1, batch 1)", yl="COCO mAP50-95 (4,500 eval images)",
           title="YOLOX-s: accuracy vs latency, one point per configuration")
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     for key, pl, _ in PREC:
         ax.scatter([], [], s=46, color=C[key], label=pl)
-    ax.legend(frameon=False, fontsize=8, loc="lower right", labelcolor=INK2)
+    ax.legend(frameon=False, fontsize=8, loc="lower left", labelcolor=INK2, title="colour = precision, label = backend", title_fontsize=7)
     save(fig, "accuracy_vs_latency.png")
 
 
@@ -153,28 +162,38 @@ def p_layers():
 
 
 def p_hub(df, model="yolox_s"):
-    hub = df[(df["backend"] == "aihub_tflite") & (df["model"] == model) & (df["scope"] == "on-device")]
+    """Small multiples (one panel per device, shared y): stock export vs Focus->conv export, float vs 8-bit."""
+    from matplotlib.patches import Patch
+    hub = df[(df["backend"] == "aihub_tflite") & (df["scope"] == "on-device")]
     if hub.empty:
         return
-    bars = []
-    for label, p, v, key in (("RTX 4070\nTRT FP16", "fp16", "", "fp16"), ("RTX 4070\nTRT INT8", "int8", "entropy", "int8")):
-        r = lat(df, model, "trt_trtexec", p, v, col="min_ms")
-        if r:
-            bars.append((label, r["med"], key))
-    for dev in ("S25", "S22"):
-        for prec, key in (("float", "fp16"), ("w8a8", "int8")):
-            g = hub[hub["device"].str.contains(dev) & (hub["precision"] == prec)]
-            if not g.empty:
-                bars.append((f"Galaxy {dev}\nNPU {prec}", float(g["min_ms"].median()), key))
-    fig, ax = plt.subplots(figsize=(8.2, 4.2))
-    for i, (label, v, key) in enumerate(bars):
-        ax.bar(i, v, 0.62, color=C[key])
-        ax.text(i, v, f"{v:.2f}", ha="center", va="bottom", fontsize=8, color=INK)
-    ax.set_xticks(range(len(bars))); ax.set_xticklabels([b[0] for b in bars], fontsize=8)
-    ax.bar([], [], color=C["fp16"], label="float / FP16"); ax.bar([], [], color=C["int8"], label="8-bit (INT8 Q/DQ, w8a8)")
-    ax.legend(frameon=False, fontsize=8, labelcolor=INK2)
-    style(ax, yl="minimum latency, ms",
-          title="YOLOX-s 640×640, batch 1: Snapdragon NPU (AI Hub) vs RTX 4070 — minimum latency")
+    panels = [("RTX 4070, TensorRT", [("stock\nexport", [("fp16", lat(df, model, "trt_trtexec", "fp16", "", col="min_ms")),
+                                                             ("int8", lat(df, model, "trt_trtexec", "int8", "entropy", col="min_ms"))])])]
+    for dev, name in (("S25", "Galaxy S25 NPU (Snapdragon 8 Elite)"), ("S22", "Galaxy S22 NPU (Snapdragon 8 Gen 1)")):
+        groups = []
+        for mk, glabel in ((model, "stock\nexport"), (model + "_focusconv", "Focus→conv\nexport")):
+            vals = []
+            for prec, key in (("float", "fp16"), ("w8a8", "int8")):
+                g = hub[(hub["model"] == mk) & hub["device"].str.contains(dev) & (hub["precision"] == prec)]
+                vals.append((key, {"med": float(g["min_ms"].median())} if not g.empty else None))
+            groups.append((glabel, vals))
+        panels.append((name, groups))
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4.2), sharey=True, gridspec_kw={"width_ratios": [1, 2, 2]})
+    for ax, (title, groups) in zip(axes, panels):
+        for gi, (glabel, vals) in enumerate(groups):
+            for j, (key, r) in enumerate(vals):
+                if not r:
+                    continue
+                x = gi + (j - 0.5) * 0.36
+                ax.bar(x, r["med"], 0.34, color=C[key])
+                ax.text(x, r["med"], f"{r['med']:.2f}", ha="center", va="bottom", fontsize=8, color=INK)
+        ax.set_xticks(range(len(groups))); ax.set_xticklabels([g[0] for g in groups], fontsize=8)
+        ax.set_xlim(-0.6, len(groups) - 0.4)
+        style(ax, yl="minimum latency, ms" if ax is axes[0] else None, title=title)
+        ax.title.set_fontsize(9)
+    axes[1].legend(handles=[Patch(color=C["fp16"], label="float / FP16"), Patch(color=C["int8"], label="8-bit (INT8 Q/DQ, w8a8)")],
+                   frameon=False, fontsize=8, labelcolor=INK2, loc="upper right")
+    fig.suptitle("YOLOX-s 640×640, batch 1: Snapdragon NPU (Qualcomm AI Hub) vs RTX 4070", x=0.01, y=1.04, ha="left", fontsize=11, color=INK)
     fig.text(0.01, -0.04, "Different statistics by source: GPU = min over ≥1,000 trtexec iterations (median of 3 runs); "
              "AI Hub = min over its on-device runs (median of 3 jobs).", fontsize=8, color=INK2)
     save(fig, "snapdragon_vs_rtx4070.png")

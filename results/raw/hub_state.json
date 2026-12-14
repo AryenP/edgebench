@@ -140,6 +140,68 @@
    "jgjj20keg",
    "jpejwr4v5",
    "jgz1jxvxp"
+  ],
+  "acc.float.S25": [
+   "j5qjr7nmg",
+   "jp3y14dzg",
+   "jpvjr18mp",
+   "jgjj2098g"
+  ],
+  "acc.float.S22": [
+   "jpejwrq05",
+   "jgz1jx66p",
+   "j5wj3dkjg",
+   "jp1rwd9l5"
+  ],
+  "ioq.w8a8.S25": {
+   "in_scale": 1.0,
+   "in_zp": -128,
+   "in_dtype": "int8",
+   "in_shape": [
+    1,
+    3,
+    640,
+    640
+   ],
+   "out_scale": 0.023827655240893364,
+   "out_zp": -26,
+   "out_dtype": "int8",
+   "out_shape": [
+    1,
+    8400,
+    85
+   ]
+  },
+  "acc.w8a8.S25": [
+   "jgdjqrklg",
+   "j57qljqrp",
+   "jp4zdxzlg",
+   "jpxw67w95"
+  ],
+  "ioq.w8a8.S22": {
+   "in_scale": 1.0,
+   "in_zp": -128,
+   "in_dtype": "int8",
+   "in_shape": [
+    1,
+    3,
+    640,
+    640
+   ],
+   "out_scale": 0.023827655240893364,
+   "out_zp": -26,
+   "out_dtype": "int8",
+   "out_shape": [
+    1,
+    8400,
+    85
+   ]
+  },
+  "acc.w8a8.S22": [
+   "j5mj6wjq5",
+   "jgnjm9jmp",
+   "jp22972mp",
+   "jpy9j4945"
   ]
  }
 }

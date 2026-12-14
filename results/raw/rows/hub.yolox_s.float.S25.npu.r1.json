@@ -29,6 +29,6 @@
  "clocks_locked": "n/a",
  "job_id": "j5qjr7eng",
  "job_url": "https://workbench.aihub.qualcomm.com/jobs/j5qjr7eng/",
- "timestamp": "2026-12-13T18:45:49-0800",
+ "timestamp": "2026-12-13T20:16:01-0800",
  "notes": "AI Hub statistic: min over on-device runs (estimated_inference_time); p50 from all_inference_times"
 }

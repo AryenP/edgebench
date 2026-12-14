@@ -1,0 +1,75 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 81, in <module>
+    main()
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 45, in main
+    model, inp = load(a.model)
+                 ^^^^^^^^^^^^^
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 21, in load
+    from yolox.exp import get_exp
+  File "/src/YOLOX/yolox/exp/__init__.py", line 4, in <module>
+    from .base_exp import BaseExp
+  File "/src/YOLOX/yolox/exp/base_exp.py", line 13, in <module>
+    from yolox.utils import LRScheduler
+  File "/src/YOLOX/yolox/utils/__init__.py", line 5, in <module>
+    from .boxes import *
+  File "/src/YOLOX/yolox/utils/boxes.py", line 7, in <module>
+    import torchvision
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/__init__.py", line 8, in <module>
+    from torchvision import (
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/datasets/__init__.py", line 1, in <module>
+    from ._optical_flow import FlyingChairs, FlyingThings3D, HD1K, KittiFlow, Sintel
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/datasets/_optical_flow.py", line 10, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 81, in <module>
+    main()
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 45, in main
+    model, inp = load(a.model)
+                 ^^^^^^^^^^^^^
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 21, in load
+    from yolox.exp import get_exp
+  File "/src/YOLOX/yolox/exp/__init__.py", line 4, in <module>
+    from .base_exp import BaseExp
+  File "/src/YOLOX/yolox/exp/base_exp.py", line 13, in <module>
+    from yolox.utils import LRScheduler
+  File "/src/YOLOX/yolox/utils/__init__.py", line 5, in <module>
+    from .boxes import *
+  File "/src/YOLOX/yolox/utils/boxes.py", line 7, in <module>
+    import torchvision
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/__init__.py", line 8, in <module>
+    from torchvision import (
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/datasets/__init__.py", line 1, in <module>
+    from ._optical_flow import FlyingChairs, FlyingThings3D, HD1K, KittiFlow, Sintel
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/datasets/_optical_flow.py", line 10, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 81, in <module>
+    main()
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 45, in main
+    model, inp = load(a.model)
+                 ^^^^^^^^^^^^^
+  File "/workspace/edgebench/edgebench/runners/torch_runner.py", line 21, in load
+    from yolox.exp import get_exp
+  File "/src/YOLOX/yolox/exp/__init__.py", line 4, in <module>
+    from .base_exp import BaseExp
+  File "/src/YOLOX/yolox/exp/base_exp.py", line 13, in <module>
+    from yolox.utils import LRScheduler
+  File "/src/YOLOX/yolox/utils/__init__.py", line 5, in <module>
+    from .boxes import *
+  File "/src/YOLOX/yolox/utils/boxes.py", line 7, in <module>
+    import torchvision
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/__init__.py", line 8, in <module>
+    from torchvision import (
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/datasets/__init__.py", line 1, in <module>
+    from ._optical_flow import FlyingChairs, FlyingThings3D, HD1K, KittiFlow, Sintel
+  File "/opt/quant/lib/python3.12/site-packages/torchvision/datasets/_optical_flow.py", line 10, in <module>
+    from PIL import Image
+ModuleNotFoundError: No module named 'PIL'

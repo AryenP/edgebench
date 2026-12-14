@@ -24,6 +24,9 @@ def make_runner(backend, model_path, precision):
     if backend == "trt_python":
         from edgebench.runners.trt_runner import TrtRunner
         return TrtRunner(model_path)
+    if backend == "trt_python_graph":
+        from edgebench.runners.trt_graph_runner import TrtGraphRunner
+        return TrtGraphRunner(model_path)
     if backend.startswith("ort_"):
         from edgebench.runners.ort_runner import OrtRunner
         return OrtRunner(model_path, backend.split("_", 1)[1], precision)
@@ -48,7 +51,7 @@ def run(fn, n_iters, warm_s=2.0, warm_n=200):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="model key, e.g. yolox_s")
-    ap.add_argument("--backend", required=True, choices=["trt_python", "ort_trt", "ort_cuda", "ort_cpu"])
+    ap.add_argument("--backend", required=True, choices=["trt_python", "trt_python_graph", "ort_trt", "ort_cuda", "ort_cpu"])
     ap.add_argument("--precision", required=True)
     ap.add_argument("--variant", default="")
     ap.add_argument("--path", required=True)

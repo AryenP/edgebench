@@ -7,7 +7,7 @@ cd /workspace/edgebench
 PY=/opt/quant/bin/python
 TV=$($PY -c "import torch; v=torch.__version__.split('+')[0].split('.'); print(f'0.{int(v[1])+14}')" 2>/dev/null)
 /opt/quant/bin/pip install -q --no-deps "torchvision==$TV.*" 2>&1 | tail -1
-/opt/quant/bin/pip install -q loguru tabulate thop opencv-python-headless psutil pycocotools 2>&1 | tail -1
+/opt/quant/bin/pip install -q pillow loguru tabulate thop opencv-python-headless psutil pycocotools 2>&1 | tail -1
 export PYTHONPATH=/workspace/edgebench:/src/YOLOX
 $PY -c "import torch, torchvision; print('torch', torch.__version__, 'torchvision', torchvision.__version__, 'cuda', torch.cuda.is_available())"
 for M in ${MODELS:-yolox_s lraspp_mnv3}; do

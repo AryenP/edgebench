@@ -69,7 +69,8 @@ def f_acc(v, d=1):
 
 
 BACKENDS = [("torch_eager", "PyTorch eager"), ("trt_trtexec", "TensorRT 10 (trtexec)"),
-            ("trt_python", "TensorRT 10 (python)"), ("trt11_trtexec", "TensorRT 11 (trtexec)"),
+            ("trt_python_graph", "TensorRT 10 (python, CUDA graph + spin-wait)"),
+            ("trt_python", "TensorRT 10 (python, plain enqueue)"), ("trt11_trtexec", "TensorRT 11 (trtexec)"),
             ("ort_trt", "ORT TensorRT EP"), ("ort_cuda", "ORT CUDA EP"), ("ort_cpu", "ORT CPU EP")]
 
 
@@ -102,7 +103,7 @@ def table1(df, model="yolox_s", metric=("mAP50-95", "mAP50"), split="eval", head
                 cells.append("N/A")
                 continue
             cells.append(f_lat(lat(df, model, bk, *vs[k])))
-        acc_bk = "trt_python" if bk in ("trt_trtexec",) else bk
+        acc_bk = "trt_python" if bk in ("trt_trtexec", "trt_python_graph") else bk  # same engine files
         a = []
         for k in ("fp32", "fp16", "int8"):
             if vs[k] is None or bk in ("torch_eager", "trt11_trtexec"):
@@ -181,16 +182,80 @@ def table4(df):
     return "\n".join(out) + ("\n\nAI Hub statistic: minimum over the on-device runs of one job (`estimated_inference_time`); "
                              "the spread is over 3 jobs; the median is the median of `all_inference_times`. Not comparable to a GPU p50 without that label.")
 
+def table6(df, model="yolox_s"):
+    """Measurement scopes on the same engines (python harness, CUDA graph + spin-wait)."""
+    out = ["| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end | S3 stages: decode / preprocess / infer+copies / NMS |",
+           "|---|---|---|---|---|---|---|"]
+    for label, prec, var in (("FP32", "fp32", ""), ("FP16", "fp16", ""), ("INT8 entropy", "int8", "entropy"), ("INT8 head FP16", "int8", "headfp16")):
+        s3 = sel(df, model=model, backend="trt_python_graph", precision=prec, variant=var, scope="S3")
+        st = DASH
+        if not s3.empty:
+            st = " / ".join(f"{s3[c].median():.2f}" for c in ("s3_decode_p50_ms", "s3_pre_p50_ms", "s3_infer_p50_ms", "s3_post_p50_ms"))
+        out.append(f"| {label} | {f_lat(lat(df, model, 'trt_trtexec', prec, var))} | {f_lat(lat(df, model, 'trt_python_graph', prec, var))} | "
+                   f"{f_lat(lat(df, model, 'trt_python', prec, var))} | {f_lat(lat(df, model, 'trt_python', prec, var, scope='S2'))} | "
+                   f"{f_lat(lat(df, model, 'trt_python_graph', prec, var, scope='S3'))} | {st} |")
+    return "\n".join(out) + ("\n\nAll ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (from RAM) + letterbox + H2D + engine + D2H + "
+                             "decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process.")
+
+
+def table7(df, model="lraspp_mnv3"):
+    la = json.loads(Path("results/layer_analysis.json").read_text()) if Path("results/layer_analysis.json").exists() else {}
+    out = ["| Variant | mIoU | mF1 | ΔmIoU vs FP32 | p50 ms (trtexec) | Reformat share of time | INT8 / FP16 / FP32 layers |", "|---|---|---|---|---|---|---|"]
+    base = acc(df, model, "trt_python", "fp32", "", "mIoU")
+    for label, prec, var in (("FP32 (reference)", "fp32", ""), ("FP16", "fp16", ""), ("INT8 entropy, full", "int8", "entropy"),
+                             ("INT8 max, full", "int8", "max"), ("INT8, head FP16", "int8", "headfp16"),
+                             ("INT8, squeeze-excite FP16", "int8", "sefp16"), ("INT8, SE + head FP16", "int8", "sehead")):
+        a, f1 = acc(df, model, "trt_python", prec, var, "mIoU"), acc(df, model, "trt_python", prec, var, "mF1")
+        L = la.get(f"{model}.{prec}{('_' + var) if var else ''}.b1", {})
+        dt = L.get("dtype_counts", {})
+        d = DASH if a is None or base is None or prec == "fp32" else f"{a - base:+.2f}"
+        out.append(f"| {label} | {f_acc(a, 2)} | {f_acc(f1, 2)} | {d} | {f_lat(lat(df, model, 'trt_trtexec', prec, var))} | "
+                   f"{('%.1f%%' % L['reformat_time_pct']) if 'reformat_time_pct' in L else DASH} | "
+                   + (f"{dt.get('Int8', 0)} / {dt.get('Half', 0)} / {dt.get('Float', 0)} |" if L else f"{DASH} |"))
+    return "\n".join(out)
+
+def table0(df):
+    """Headline: one row per step of the optimisation path."""
+    base = lat(df, "yolox_s", "torch_eager", "fp32")
+    out = ["| YOLOX-s, 640×640, batch 1 | p50 latency (ms) | vs PyTorch eager | COCO mAP50-95 |", "|---|---|---|---|"]
+    rows = [("PyTorch eager FP32, RTX 4070", "torch_eager", "fp32", "", ("ort_cpu", "fp32", "")),
+            ("TensorRT FP32", "trt_trtexec", "fp32", "", ("trt_python", "fp32", "")),
+            ("TensorRT FP16", "trt_trtexec", "fp16", "", ("trt_python", "fp16", "")),
+            ("TensorRT INT8 (Q/DQ, head FP16)", "trt_trtexec", "int8", "headfp16", ("trt_python", "int8", "headfp16")),
+            ("TensorRT INT8 (Q/DQ, entropy)", "trt_trtexec", "int8", "entropy", ("trt_python", "int8", "entropy"))]
+    for label, bk, prec, var, ak in rows:
+        x = lat(df, "yolox_s", bk, prec, var)
+        a = acc(df, "yolox_s", *ak, "mAP50-95", "eval")
+        sp = DASH if not x or not base else f"{base['med'] / x['med']:.1f}×"
+        out.append(f"| {label} | {f_lat(x)} | {sp} | {f_acc(a, 2)} |")
+    hub = df[(df["backend"] == "aihub_tflite") & (df["scope"] == "on-device")]
+    for label, model, dev, prec in (("Snapdragon 8 Elite NPU (Galaxy S25), w8a8, Focus→conv export", "yolox_s_focusconv", "S25", "w8a8"),
+                                    ("Snapdragon 8 Elite NPU (Galaxy S25), w8a8, stock export", "yolox_s", "S25", "w8a8"),
+                                    ("Snapdragon 8 Gen 1 NPU (Galaxy S22), w8a8, Focus→conv export", "yolox_s_focusconv", "S22", "w8a8")):
+        g = hub[(hub["model"] == model) & hub["device"].str.contains(dev) & (hub["precision"] == prec)]
+        if g.empty:
+            continue
+        m = g["min_ms"].dropna().to_numpy()
+        accr = df[(df["backend"] == "aihub_tflite") & (df["scope"] == "accuracy") & (df["model"] == model) &
+                  df["device"].astype(str).str.contains(dev) & (df["precision"] == prec)]
+        a = DASH if accr.empty else f"{accr.iloc[-1]['metric_value'] * 100:.1f} on 200 images (FP32: {accr.iloc[-1].get('ref_value', float('nan')) * 100:.1f})"
+        out.append(f"| {label} | {np.median(m):.2f} ({m.min():.2f}–{m.max():.2f}) min-of-runs | {DASH} | {a} |")
+    return "\n".join(out) + ("\n\nGPU rows: scope S1 (model compute, tensors on device), median of 3 fresh-process p50s (min–max), mAP on 4,500 COCO val2017 images "
+                             "not used for calibration. Phone rows: Qualcomm AI Hub's statistic (minimum over on-device runs), median over 3 jobs.")
+
 
 def main():
     df = load()
     parts = ["# EdgeBench results (generated by `make report`; do not edit)\n",
+             "## Table 0: headline\n", table0(df), "",
              "## Table 1: YOLOX-s, batch 1, RTX 4070\n", table1(df),
              "\n## Table 2: batch sweep, TensorRT 10 (trtexec), YOLOX-s\n", table2(df),
              "\n## Table 3: INT8 ablations, YOLOX-s, TensorRT 10, batch 1\n", table3(df),
              "\n## Table 4: Snapdragon via Qualcomm AI Hub\n", table4(df),
              "\n## Table 5: LRASPP-MobileNetV3-Large (fallback segmentation model), RTX 4070, batch 1, 520×520\n",
-             table1(df, "lraspp_mnv3", ("mIoU", "mF1"), None, head=False)]
+             table1(df, "lraspp_mnv3", ("mIoU", "mF1"), None, head=False),
+             "\n## Table 6: measurement scopes, YOLOX-s, TensorRT 10, batch 1\n", table6(df),
+             "\n## Table 7: INT8 ablations, LRASPP-MobileNetV3-Large, TensorRT 10, batch 1\n", table7(df)]
     Path("results/tables.md").write_text("\n".join(parts) + "\n")
     print("\n".join(parts))
 

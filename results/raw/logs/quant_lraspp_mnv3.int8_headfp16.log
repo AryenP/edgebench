@@ -1,0 +1,657 @@
+2026-12-14 04:58:41,786 - [modelopt][onnx] - INFO - Starting quantization process for model: artifacts/lraspp_mnv3.fp32.onnx
+2026-12-14 04:58:41,786 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-14 04:58:41,786 - [modelopt][onnx] - INFO - Preprocessing the model artifacts/lraspp_mnv3.fp32.onnx
+2026-12-14 04:58:42,029 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-14 04:58:42,120 - [modelopt][onnx] - INFO - Model is cloned to artifacts/lraspp_mnv3.fp32_opset19.onnx with opset_version 19
+2026-12-14 04:58:42,125 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-14 04:58:42,125 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-14 04:58:42,144 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-14 04:58:42,151 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-14 04:58:42,151 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-14 04:58:42,159 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-14 04:58:42,171 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-14 04:58:42,171 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-14 04:58:42,171 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-14 04:58:42,171 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-14 04:58:42,171 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-14 04:58:42,172 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-14 04:58:42,172 - [modelopt][onnx] - ERROR - Failed to import TensorRT >= 10.0
+2026-12-14 04:58:42,172 - [modelopt][onnx] - WARNING - Failed to enable ORT with TensorRT EP: 'Could not import the `tensorrt` python package. Please install `tensorrt>=10.0` to use ORT's TensorRT Execution Provider. For more information on version compatibility, please check https://onnxruntime.ai/docs/execution-providers/TensorRT-ExecutionProvider.html#requirements.'
+2026-12-14 04:58:42,172 - [modelopt][onnx] - INFO - Successfully enabled 2 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0})]
+2026-12-14 04:58:42,172 - [modelopt][onnx] - INFO - Quantizable op types: ['Conv', 'Resize', 'Mul', 'HardSwish', 'Add', 'GlobalAveragePool']
+2026-12-14 04:58:42,172 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-14 04:58:42,172 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-14 04:58:42,173 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-14 04:58:42,173 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-14 04:58:42,173 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-14 04:58:42,173 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-14 04:58:42,173 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-14 04:58:42,173 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-14 04:58:42,174 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-14 04:58:42,174 - [modelopt][onnx] - INFO - Found 62 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-14 04:58:42,174 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 76
+2026-12-14 04:58:42,174 - [modelopt][onnx] - INFO - Found 8 pooling/window ops
+2026-12-14 04:58:42,174 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 112
+2026-12-14 04:58:42,174 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 108
+2026-12-14 04:58:42,174 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-14 04:58:42,178 - [modelopt][onnx] - INFO - Starting static quantization
+[0;93m2026-12-14 04:58:42.262266735 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:855 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[0;93m2026-12-14 04:58:42.431149466 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 40 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 30%|███       | 41/136 [00:00<00:00, 401.17it/s] 60%|██████    | 82/136 [00:00<00:00, 357.63it/s] 99%|█████████▉| 135/136 [00:00<00:00, 421.60it/s]100%|██████████| 136/136 [00:00<00:00, 410.45it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.99it/s] 74%|███████▍  | 101/136 [00:00<00:00, 504.36it/s]100%|██████████| 136/136 [00:00<00:00, 500.15it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.87it/s] 78%|███████▊  | 106/136 [00:00<00:00, 467.06it/s]100%|██████████| 136/136 [00:00<00:00, 474.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 405.53it/s] 78%|███████▊  | 106/136 [00:00<00:00, 483.76it/s]100%|██████████| 136/136 [00:00<00:00, 514.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.37it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.29it/s]100%|██████████| 136/136 [00:00<00:00, 507.98it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.69it/s] 73%|███████▎  | 99/136 [00:00<00:00, 497.80it/s]100%|██████████| 136/136 [00:00<00:00, 502.68it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.05it/s] 74%|███████▍  | 101/136 [00:00<00:00, 500.21it/s]100%|██████████| 136/136 [00:00<00:00, 504.79it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 404.27it/s] 78%|███████▊  | 106/136 [00:00<00:00, 481.48it/s]100%|██████████| 136/136 [00:00<00:00, 511.72it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 416.49it/s] 78%|███████▊  | 106/136 [00:00<00:00, 489.44it/s]100%|██████████| 136/136 [00:00<00:00, 519.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 405.36it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.80it/s]100%|██████████| 136/136 [00:00<00:00, 510.70it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.05it/s] 73%|███████▎  | 99/136 [00:00<00:00, 499.30it/s]100%|██████████| 136/136 [00:00<00:00, 505.07it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 404.42it/s] 78%|███████▊  | 106/136 [00:00<00:00, 482.04it/s]100%|██████████| 136/136 [00:00<00:00, 511.71it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 409.71it/s] 78%|███████▊  | 106/136 [00:00<00:00, 484.73it/s]100%|██████████| 136/136 [00:00<00:00, 511.50it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.02it/s] 72%|███████▏  | 98/136 [00:00<00:00, 492.05it/s]100%|██████████| 136/136 [00:00<00:00, 504.30it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.30it/s] 69%|██████▉   | 94/136 [00:00<00:00, 468.89it/s]100%|██████████| 136/136 [00:00<00:00, 494.90it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.42it/s] 72%|███████▏  | 98/136 [00:00<00:00, 489.22it/s]100%|██████████| 136/136 [00:00<00:00, 498.15it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.81it/s] 71%|███████▏  | 97/136 [00:00<00:00, 480.82it/s]100%|██████████| 136/136 [00:00<00:00, 493.01it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 419.21it/s] 78%|███████▊  | 106/136 [00:00<00:00, 488.34it/s]100%|██████████| 136/136 [00:00<00:00, 518.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.67it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.45it/s]100%|██████████| 136/136 [00:00<00:00, 504.78it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.74it/s] 73%|███████▎  | 99/136 [00:00<00:00, 496.41it/s]100%|██████████| 136/136 [00:00<00:00, 500.00it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 418.77it/s] 69%|██████▉   | 94/136 [00:00<00:00, 461.48it/s]100%|██████████| 136/136 [00:00<00:00, 487.34it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.39it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.97it/s]100%|██████████| 136/136 [00:00<00:00, 497.66it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 417.13it/s] 78%|███████▊  | 106/136 [00:00<00:00, 486.09it/s]100%|██████████| 136/136 [00:00<00:00, 516.74it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 406.16it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.27it/s]100%|██████████| 136/136 [00:00<00:00, 504.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.53it/s] 71%|███████▏  | 97/136 [00:00<00:00, 482.02it/s]100%|██████████| 136/136 [00:00<00:00, 494.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 407.52it/s] 78%|███████▊  | 106/136 [00:00<00:00, 482.97it/s]100%|██████████| 136/136 [00:00<00:00, 512.86it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 406.88it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.90it/s]100%|██████████| 136/136 [00:00<00:00, 504.50it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 447.99it/s] 69%|██████▉   | 94/136 [00:00<00:00, 462.44it/s]100%|██████████| 136/136 [00:00<00:00, 486.13it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.18it/s] 68%|██████▊   | 92/136 [00:00<00:00, 456.54it/s]100%|██████████| 136/136 [00:00<00:00, 488.25it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.88it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.26it/s]100%|██████████| 136/136 [00:00<00:00, 506.53it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.51it/s] 74%|███████▎  | 100/136 [00:00<00:00, 504.07it/s]100%|██████████| 136/136 [00:00<00:00, 504.35it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 447.51it/s] 69%|██████▉   | 94/136 [00:00<00:00, 462.43it/s]100%|██████████| 136/136 [00:00<00:00, 491.76it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 446.92it/s] 70%|██████▉   | 95/136 [00:00<00:00, 471.91it/s]100%|██████████| 136/136 [00:00<00:00, 491.78it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 414.44it/s] 78%|███████▊  | 106/136 [00:00<00:00, 485.75it/s]100%|██████████| 136/136 [00:00<00:00, 515.96it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.23it/s] 73%|███████▎  | 99/136 [00:00<00:00, 498.12it/s]100%|██████████| 136/136 [00:00<00:00, 504.04it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.64it/s] 71%|███████▏  | 97/136 [00:00<00:00, 485.14it/s]100%|██████████| 136/136 [00:00<00:00, 495.46it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 409.11it/s] 78%|███████▊  | 106/136 [00:00<00:00, 480.88it/s]100%|██████████| 136/136 [00:00<00:00, 510.34it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 412.66it/s] 78%|███████▊  | 106/136 [00:00<00:00, 483.88it/s]100%|██████████| 136/136 [00:00<00:00, 515.71it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.48it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.80it/s]100%|██████████| 136/136 [00:00<00:00, 509.07it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.24it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.39it/s]100%|██████████| 136/136 [00:00<00:00, 505.24it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 415.81it/s] 78%|███████▊  | 106/136 [00:00<00:00, 487.77it/s]100%|██████████| 136/136 [00:00<00:00, 517.72it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.31it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.29it/s]100%|██████████| 136/136 [00:00<00:00, 500.84it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 405.36it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.76it/s]100%|██████████| 136/136 [00:00<00:00, 508.50it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 408.47it/s] 78%|███████▊  | 106/136 [00:00<00:00, 483.02it/s]100%|██████████| 136/136 [00:00<00:00, 513.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.70it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.01it/s]100%|██████████| 136/136 [00:00<00:00, 495.90it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.86it/s] 78%|███████▊  | 106/136 [00:00<00:00, 482.98it/s]100%|██████████| 136/136 [00:00<00:00, 512.67it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 404.65it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.91it/s]100%|██████████| 136/136 [00:00<00:00, 499.33it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.33it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.86it/s]100%|██████████| 136/136 [00:00<00:00, 499.37it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 410.82it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.32it/s]100%|██████████| 136/136 [00:00<00:00, 506.72it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.27it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.85it/s]100%|██████████| 136/136 [00:00<00:00, 498.10it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.85it/s] 71%|███████▏  | 97/136 [00:00<00:00, 482.03it/s]100%|██████████| 136/136 [00:00<00:00, 496.61it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.34it/s] 71%|███████▏  | 97/136 [00:00<00:00, 482.33it/s]100%|██████████| 136/136 [00:00<00:00, 494.09it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 396.76it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.82it/s]100%|██████████| 136/136 [00:00<00:00, 499.26it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.20it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.13it/s]100%|██████████| 136/136 [00:00<00:00, 498.89it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.86it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.08it/s]100%|██████████| 136/136 [00:00<00:00, 506.61it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 413.54it/s] 78%|███████▊  | 106/136 [00:00<00:00, 486.59it/s]100%|██████████| 136/136 [00:00<00:00, 516.50it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.50it/s] 74%|███████▎  | 100/136 [00:00<00:00, 504.55it/s]100%|██████████| 136/136 [00:00<00:00, 506.28it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.56it/s] 71%|███████▏  | 97/136 [00:00<00:00, 485.90it/s]100%|██████████| 136/136 [00:00<00:00, 498.24it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.38it/s] 78%|███████▊  | 106/136 [00:00<00:00, 481.31it/s]100%|██████████| 136/136 [00:00<00:00, 509.29it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.65it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.82it/s]100%|██████████| 136/136 [00:00<00:00, 504.40it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.73it/s] 74%|███████▍  | 101/136 [00:00<00:00, 504.07it/s]100%|██████████| 136/136 [00:00<00:00, 509.55it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.46it/s] 70%|██████▉   | 95/136 [00:00<00:00, 473.93it/s]100%|██████████| 136/136 [00:00<00:00, 492.30it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.29it/s] 71%|███████▏  | 97/136 [00:00<00:00, 482.51it/s]100%|██████████| 136/136 [00:00<00:00, 495.33it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 407.02it/s] 78%|███████▊  | 106/136 [00:00<00:00, 481.24it/s]100%|██████████| 136/136 [00:00<00:00, 511.45it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.94it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.46it/s]100%|██████████| 136/136 [00:00<00:00, 508.70it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.68it/s] 74%|███████▎  | 100/136 [00:00<00:00, 503.85it/s]100%|██████████| 136/136 [00:00<00:00, 506.02it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.90it/s] 74%|███████▍  | 101/136 [00:00<00:00, 502.62it/s]100%|██████████| 136/136 [00:00<00:00, 507.04it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.76it/s] 72%|███████▏  | 98/136 [00:00<00:00, 493.24it/s]100%|██████████| 136/136 [00:00<00:00, 504.62it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.32it/s] 69%|██████▉   | 94/136 [00:00<00:00, 464.68it/s]100%|██████████| 136/136 [00:00<00:00, 491.40it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.98it/s] 71%|███████▏  | 97/136 [00:00<00:00, 485.44it/s]100%|██████████| 136/136 [00:00<00:00, 499.69it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.88it/s] 78%|███████▊  | 106/136 [00:00<00:00, 471.37it/s]100%|██████████| 136/136 [00:00<00:00, 504.16it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.47it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.46it/s]100%|██████████| 136/136 [00:00<00:00, 507.78it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 406.83it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.16it/s]100%|██████████| 136/136 [00:00<00:00, 509.35it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.09it/s] 71%|███████▏  | 97/136 [00:00<00:00, 482.78it/s]100%|██████████| 136/136 [00:00<00:00, 499.10it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 429.14it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.28it/s]100%|██████████| 136/136 [00:00<00:00, 498.98it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.06it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.08it/s]100%|██████████| 136/136 [00:00<00:00, 504.01it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.73it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.49it/s]100%|██████████| 136/136 [00:00<00:00, 498.75it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.87it/s] 78%|███████▊  | 106/136 [00:00<00:00, 476.44it/s]100%|██████████| 136/136 [00:00<00:00, 507.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.60it/s] 73%|███████▎  | 99/136 [00:00<00:00, 499.08it/s]100%|██████████| 136/136 [00:00<00:00, 505.47it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 423.79it/s] 66%|██████▌   | 90/136 [00:00<00:00, 441.49it/s]100%|██████████| 136/136 [00:00<00:00, 482.62it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.47it/s] 78%|███████▊  | 106/136 [00:00<00:00, 481.11it/s]100%|██████████| 136/136 [00:00<00:00, 511.20it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.64it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.61it/s]100%|██████████| 136/136 [00:00<00:00, 506.71it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.85it/s] 69%|██████▉   | 94/136 [00:00<00:00, 468.52it/s]100%|██████████| 136/136 [00:00<00:00, 494.94it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.45it/s] 71%|███████▏  | 97/136 [00:00<00:00, 481.69it/s]100%|██████████| 136/136 [00:00<00:00, 498.60it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.48it/s] 78%|███████▊  | 106/136 [00:00<00:00, 471.56it/s]100%|██████████| 136/136 [00:00<00:00, 503.76it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 436.89it/s] 69%|██████▉   | 94/136 [00:00<00:00, 470.48it/s]100%|██████████| 136/136 [00:00<00:00, 497.58it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 447.19it/s] 71%|███████▏  | 97/136 [00:00<00:00, 480.19it/s]100%|██████████| 136/136 [00:00<00:00, 487.44it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.44it/s] 69%|██████▉   | 94/136 [00:00<00:00, 461.30it/s]100%|██████████| 136/136 [00:00<00:00, 486.80it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.28it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.34it/s]100%|██████████| 136/136 [00:00<00:00, 500.09it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.16it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.35it/s]100%|██████████| 136/136 [00:00<00:00, 509.97it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.39it/s] 78%|███████▊  | 106/136 [00:00<00:00, 476.53it/s]100%|██████████| 136/136 [00:00<00:00, 506.71it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.49it/s] 74%|███████▎  | 100/136 [00:00<00:00, 502.23it/s]100%|██████████| 136/136 [00:00<00:00, 507.02it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.04it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.72it/s]100%|██████████| 136/136 [00:00<00:00, 504.42it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 43/136 [00:00<00:00, 421.38it/s] 66%|██████▌   | 90/136 [00:00<00:00, 438.63it/s]100%|██████████| 136/136 [00:00<00:00, 466.83it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 448.00it/s] 70%|██████▉   | 95/136 [00:00<00:00, 472.37it/s]100%|██████████| 136/136 [00:00<00:00, 491.63it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.30it/s] 78%|███████▊  | 106/136 [00:00<00:00, 461.87it/s]100%|██████████| 136/136 [00:00<00:00, 492.80it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.65it/s] 74%|███████▎  | 100/136 [00:00<00:00, 503.55it/s]100%|██████████| 136/136 [00:00<00:00, 503.13it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 409.61it/s] 78%|███████▊  | 106/136 [00:00<00:00, 482.12it/s]100%|██████████| 136/136 [00:00<00:00, 514.05it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.46it/s] 78%|███████▊  | 106/136 [00:00<00:00, 470.42it/s]100%|██████████| 136/136 [00:00<00:00, 500.85it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 411.05it/s] 78%|███████▊  | 106/136 [00:00<00:00, 484.12it/s]100%|██████████| 136/136 [00:00<00:00, 514.85it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.64it/s] 69%|██████▉   | 94/136 [00:00<00:00, 466.00it/s]100%|██████████| 136/136 [00:00<00:00, 493.18it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.99it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.14it/s]100%|██████████| 136/136 [00:00<00:00, 500.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 405.28it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.77it/s]100%|██████████| 136/136 [00:00<00:00, 501.80it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 431.60it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.23it/s]100%|██████████| 136/136 [00:00<00:00, 498.62it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.71it/s] 78%|███████▊  | 106/136 [00:00<00:00, 471.77it/s]100%|██████████| 136/136 [00:00<00:00, 500.99it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 450.56it/s] 74%|███████▎  | 100/136 [00:00<00:00, 500.52it/s]100%|██████████| 136/136 [00:00<00:00, 501.05it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 436.74it/s] 68%|██████▊   | 92/136 [00:00<00:00, 456.69it/s]100%|██████████| 136/136 [00:00<00:00, 488.04it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.41it/s] 73%|███████▎  | 99/136 [00:00<00:00, 499.68it/s]100%|██████████| 136/136 [00:00<00:00, 506.75it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.55it/s] 69%|██████▉   | 94/136 [00:00<00:00, 458.24it/s]100%|██████████| 136/136 [00:00<00:00, 486.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.93it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.22it/s]100%|██████████| 136/136 [00:00<00:00, 504.93it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 431.98it/s] 66%|██████▌   | 90/136 [00:00<00:00, 443.61it/s]100%|██████████| 136/136 [00:00<00:00, 475.15it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.08it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.78it/s]100%|██████████| 136/136 [00:00<00:00, 503.17it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 453.16it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.42it/s]100%|██████████| 136/136 [00:00<00:00, 500.79it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 404.47it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.40it/s]100%|██████████| 136/136 [00:00<00:00, 509.82it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 447.46it/s] 71%|███████▏  | 97/136 [00:00<00:00, 478.79it/s]100%|██████████| 136/136 [00:00<00:00, 497.40it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.15it/s] 71%|███████▏  | 97/136 [00:00<00:00, 485.18it/s]100%|██████████| 136/136 [00:00<00:00, 501.72it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.62it/s] 69%|██████▉   | 94/136 [00:00<00:00, 468.73it/s]100%|██████████| 136/136 [00:00<00:00, 498.70it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.77it/s] 72%|███████▏  | 98/136 [00:00<00:00, 491.41it/s]100%|██████████| 136/136 [00:00<00:00, 503.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.65it/s] 72%|███████▏  | 98/136 [00:00<00:00, 490.80it/s]100%|██████████| 136/136 [00:00<00:00, 504.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.99it/s] 69%|██████▉   | 94/136 [00:00<00:00, 467.19it/s]100%|██████████| 136/136 [00:00<00:00, 493.82it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 432.22it/s] 66%|██████▌   | 90/136 [00:00<00:00, 445.78it/s]100%|██████████| 136/136 [00:00<00:00, 478.34it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 437.00it/s] 69%|██████▉   | 94/136 [00:00<00:00, 473.09it/s]100%|██████████| 136/136 [00:00<00:00, 500.20it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.59it/s] 69%|██████▉   | 94/136 [00:00<00:00, 469.38it/s]100%|██████████| 136/136 [00:00<00:00, 496.67it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 447.28it/s] 71%|███████▏  | 97/136 [00:00<00:00, 480.97it/s]100%|██████████| 136/136 [00:00<00:00, 496.80it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 406.00it/s] 78%|███████▊  | 106/136 [00:00<00:00, 476.26it/s]100%|██████████| 136/136 [00:00<00:00, 508.63it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.87it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.14it/s]100%|██████████| 136/136 [00:00<00:00, 507.82it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 412.14it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.35it/s]100%|██████████| 136/136 [00:00<00:00, 510.69it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.50it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.03it/s]100%|██████████| 136/136 [00:00<00:00, 504.04it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.84it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.29it/s]100%|██████████| 136/136 [00:00<00:00, 506.53it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 415.27it/s] 78%|███████▊  | 106/136 [00:00<00:00, 482.69it/s]100%|██████████| 136/136 [00:00<00:00, 514.87it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.34it/s] 69%|██████▉   | 94/136 [00:00<00:00, 470.45it/s]100%|██████████| 136/136 [00:00<00:00, 498.56it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 412.56it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.54it/s]100%|██████████| 136/136 [00:00<00:00, 508.87it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.21it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.57it/s]100%|██████████| 136/136 [00:00<00:00, 505.90it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.58it/s] 71%|███████▏  | 97/136 [00:00<00:00, 489.11it/s]100%|██████████| 136/136 [00:00<00:00, 505.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.67it/s] 78%|███████▊  | 106/136 [00:00<00:00, 471.95it/s]100%|██████████| 136/136 [00:00<00:00, 504.14it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 436.51it/s] 68%|██████▊   | 92/136 [00:00<00:00, 458.78it/s]100%|██████████| 136/136 [00:00<00:00, 484.06it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 450.71it/s] 69%|██████▉   | 94/136 [00:00<00:00, 462.17it/s]100%|██████████| 136/136 [00:00<00:00, 489.99it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.28it/s] 69%|██████▉   | 94/136 [00:00<00:00, 466.33it/s]100%|██████████| 136/136 [00:00<00:00, 488.09it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.62it/s] 69%|██████▉   | 94/136 [00:00<00:00, 464.87it/s]100%|██████████| 136/136 [00:00<00:00, 494.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 408.87it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.61it/s]100%|██████████| 136/136 [00:00<00:00, 511.04it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 396.52it/s] 78%|███████▊  | 106/136 [00:00<00:00, 461.86it/s]100%|██████████| 136/136 [00:00<00:00, 494.60it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.99it/s] 71%|███████▏  | 97/136 [00:00<00:00, 488.69it/s]100%|██████████| 136/136 [00:00<00:00, 504.73it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 435.60it/s] 68%|██████▊   | 92/136 [00:00<00:00, 453.65it/s]100%|██████████| 136/136 [00:00<00:00, 482.53it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.28it/s] 71%|███████▏  | 97/136 [00:00<00:00, 481.85it/s]100%|██████████| 136/136 [00:00<00:00, 498.51it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 450.78it/s] 69%|██████▉   | 94/136 [00:00<00:00, 463.36it/s]100%|██████████| 136/136 [00:00<00:00, 492.81it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.59it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.79it/s]100%|██████████| 136/136 [00:00<00:00, 506.15it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.13it/s] 69%|██████▉   | 94/136 [00:00<00:00, 468.89it/s]100%|██████████| 136/136 [00:00<00:00, 493.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.02it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.88it/s]100%|██████████| 136/136 [00:00<00:00, 504.32it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 405.52it/s] 78%|███████▊  | 106/136 [00:00<00:00, 467.87it/s]100%|██████████| 136/136 [00:00<00:00, 499.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.89it/s] 78%|███████▊  | 106/136 [00:00<00:00, 460.98it/s]100%|██████████| 136/136 [00:00<00:00, 494.52it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 434.53it/s] 69%|██████▉   | 94/136 [00:00<00:00, 464.78it/s]100%|██████████| 136/136 [00:00<00:00, 493.76it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.57it/s] 78%|███████▊  | 106/136 [00:00<00:00, 467.86it/s]100%|██████████| 136/136 [00:00<00:00, 497.69it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 448.18it/s] 69%|██████▉   | 94/136 [00:00<00:00, 465.36it/s]100%|██████████| 136/136 [00:00<00:00, 493.97it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.90it/s] 71%|███████▏  | 97/136 [00:00<00:00, 487.40it/s]100%|██████████| 136/136 [00:00<00:00, 503.75it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 450.23it/s] 69%|██████▉   | 94/136 [00:00<00:00, 465.53it/s]100%|██████████| 136/136 [00:00<00:00, 494.96it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.31it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.51it/s]100%|██████████| 136/136 [00:00<00:00, 499.11it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 453.13it/s] 71%|███████▏  | 97/136 [00:00<00:00, 481.33it/s]100%|██████████| 136/136 [00:00<00:00, 498.70it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.38it/s] 78%|███████▊  | 106/136 [00:00<00:00, 470.07it/s]100%|██████████| 136/136 [00:00<00:00, 500.80it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.11it/s] 69%|██████▉   | 94/136 [00:00<00:00, 468.96it/s]100%|██████████| 136/136 [00:00<00:00, 495.00it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.97it/s] 69%|██████▉   | 94/136 [00:00<00:00, 467.85it/s]100%|██████████| 136/136 [00:00<00:00, 493.93it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 438.25it/s] 69%|██████▉   | 94/136 [00:00<00:00, 471.40it/s]100%|██████████| 136/136 [00:00<00:00, 497.63it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.04it/s] 71%|███████▏  | 97/136 [00:00<00:00, 486.97it/s]100%|██████████| 136/136 [00:00<00:00, 503.58it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.23it/s] 70%|██████▉   | 95/136 [00:00<00:00, 476.87it/s]100%|██████████| 136/136 [00:00<00:00, 498.46it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 411.30it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.46it/s]100%|██████████| 136/136 [00:00<00:00, 509.25it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.12it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.44it/s]100%|██████████| 136/136 [00:00<00:00, 506.08it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 411.02it/s] 78%|███████▊  | 106/136 [00:00<00:00, 480.48it/s]100%|██████████| 136/136 [00:00<00:00, 512.06it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.76it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.93it/s]100%|██████████| 136/136 [00:00<00:00, 500.75it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 438.61it/s] 69%|██████▉   | 94/136 [00:00<00:00, 471.21it/s]100%|██████████| 136/136 [00:00<00:00, 497.33it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 409.26it/s] 78%|███████▊  | 106/136 [00:00<00:00, 480.42it/s]100%|██████████| 136/136 [00:00<00:00, 512.41it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.46it/s] 72%|███████▏  | 98/136 [00:00<00:00, 493.22it/s]100%|██████████| 136/136 [00:00<00:00, 499.63it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 434.52it/s] 66%|██████▌   | 90/136 [00:00<00:00, 449.42it/s]100%|██████████| 136/136 [00:00<00:00, 481.14it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 412.32it/s] 78%|███████▊  | 106/136 [00:00<00:00, 481.57it/s]100%|██████████| 136/136 [00:00<00:00, 513.65it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.37it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.58it/s]100%|██████████| 136/136 [00:00<00:00, 503.41it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.28it/s] 71%|███████▏  | 97/136 [00:00<00:00, 485.57it/s]100%|██████████| 136/136 [00:00<00:00, 501.28it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.19it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.67it/s]100%|██████████| 136/136 [00:00<00:00, 507.02it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.35it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.48it/s]100%|██████████| 136/136 [00:00<00:00, 499.54it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 33%|███▎      | 45/136 [00:00<00:00, 449.86it/s] 68%|██████▊   | 92/136 [00:00<00:00, 459.20it/s]100%|██████████| 136/136 [00:00<00:00, 490.97it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.89it/s] 71%|███████▏  | 97/136 [00:00<00:00, 488.32it/s]100%|██████████| 136/136 [00:00<00:00, 503.72it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 407.37it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.99it/s]100%|██████████| 136/136 [00:00<00:00, 510.95it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.10it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.88it/s]100%|██████████| 136/136 [00:00<00:00, 501.07it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.81it/s] 78%|███████▊  | 106/136 [00:00<00:00, 467.13it/s]100%|██████████| 136/136 [00:00<00:00, 498.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 404.22it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.13it/s]100%|██████████| 136/136 [00:00<00:00, 508.37it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.99it/s] 78%|███████▊  | 106/136 [00:00<00:00, 464.87it/s]100%|██████████| 136/136 [00:00<00:00, 498.41it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.25it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.41it/s]100%|██████████| 136/136 [00:00<00:00, 504.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.34it/s] 78%|███████▊  | 106/136 [00:00<00:00, 471.07it/s]100%|██████████| 136/136 [00:00<00:00, 501.95it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 406.19it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.27it/s]100%|██████████| 136/136 [00:00<00:00, 510.28it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 33%|███▎      | 45/136 [00:00<00:00, 449.87it/s] 68%|██████▊   | 92/136 [00:00<00:00, 459.99it/s]100%|██████████| 136/136 [00:00<00:00, 491.06it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 448.04it/s] 71%|███████▏  | 97/136 [00:00<00:00, 481.57it/s]100%|██████████| 136/136 [00:00<00:00, 496.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.54it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.40it/s]100%|██████████| 136/136 [00:00<00:00, 506.83it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 404.87it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.96it/s]100%|██████████| 136/136 [00:00<00:00, 509.36it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.31it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.04it/s]100%|██████████| 136/136 [00:00<00:00, 504.47it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 448.90it/s] 69%|██████▉   | 94/136 [00:00<00:00, 460.67it/s]100%|██████████| 136/136 [00:00<00:00, 490.50it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.19it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.24it/s]100%|██████████| 136/136 [00:00<00:00, 505.06it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.26it/s] 69%|██████▉   | 94/136 [00:00<00:00, 467.07it/s]100%|██████████| 136/136 [00:00<00:00, 497.23it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.03it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.69it/s]100%|██████████| 136/136 [00:00<00:00, 501.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 423.81it/s] 65%|██████▍   | 88/136 [00:00<00:00, 431.49it/s]100%|██████████| 136/136 [00:00<00:00, 463.13it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.36it/s] 78%|███████▊  | 106/136 [00:00<00:00, 464.75it/s]100%|██████████| 136/136 [00:00<00:00, 498.07it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.21it/s] 71%|███████▏  | 97/136 [00:00<00:00, 487.19it/s]100%|██████████| 136/136 [00:00<00:00, 501.63it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 420.14it/s] 66%|██████▌   | 90/136 [00:00<00:00, 435.18it/s]100%|██████████| 136/136 [00:00<00:00, 475.56it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.44it/s] 69%|██████▉   | 94/136 [00:00<00:00, 466.43it/s]100%|██████████| 136/136 [00:00<00:00, 494.25it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.05it/s] 69%|██████▉   | 94/136 [00:00<00:00, 465.30it/s]100%|██████████| 136/136 [00:00<00:00, 491.79it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 450.25it/s] 71%|███████   | 96/136 [00:00<00:00, 479.19it/s]100%|██████████| 136/136 [00:00<00:00, 490.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 438.45it/s] 68%|██████▊   | 92/136 [00:00<00:00, 460.78it/s]100%|██████████| 136/136 [00:00<00:00, 489.92it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.75it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.86it/s]100%|██████████| 136/136 [00:00<00:00, 504.75it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.31it/s] 72%|███████▏  | 98/136 [00:00<00:00, 494.56it/s]100%|██████████| 136/136 [00:00<00:00, 506.24it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 409.20it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.51it/s]100%|██████████| 136/136 [00:00<00:00, 508.87it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.86it/s] 69%|██████▉   | 94/136 [00:00<00:00, 462.40it/s]100%|██████████| 136/136 [00:00<00:00, 489.06it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.31it/s] 78%|███████▊  | 106/136 [00:00<00:00, 470.02it/s]100%|██████████| 136/136 [00:00<00:00, 501.16it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 453.78it/s] 70%|██████▉   | 95/136 [00:00<00:00, 474.92it/s]100%|██████████| 136/136 [00:00<00:00, 496.02it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 396.87it/s] 78%|███████▊  | 106/136 [00:00<00:00, 466.04it/s]100%|██████████| 136/136 [00:00<00:00, 497.03it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 409.16it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.77it/s]100%|██████████| 136/136 [00:00<00:00, 504.09it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.39it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.88it/s]100%|██████████| 136/136 [00:00<00:00, 499.81it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 448.61it/s] 72%|███████▏  | 98/136 [00:00<00:00, 489.46it/s]100%|██████████| 136/136 [00:00<00:00, 501.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.93it/s] 72%|███████▏  | 98/136 [00:00<00:00, 491.67it/s]100%|██████████| 136/136 [00:00<00:00, 504.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.70it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.68it/s]100%|██████████| 136/136 [00:00<00:00, 509.44it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 448.54it/s] 71%|███████▏  | 97/136 [00:00<00:00, 482.52it/s]100%|██████████| 136/136 [00:00<00:00, 497.68it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 412.02it/s] 78%|███████▊  | 106/136 [00:00<00:00, 482.16it/s]100%|██████████| 136/136 [00:00<00:00, 513.52it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 406.70it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.41it/s]100%|██████████| 136/136 [00:00<00:00, 507.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.57it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.61it/s]100%|██████████| 136/136 [00:00<00:00, 504.86it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.95it/s] 71%|███████▏  | 97/136 [00:00<00:00, 489.01it/s]100%|██████████| 136/136 [00:00<00:00, 505.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.96it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.02it/s]100%|██████████| 136/136 [00:00<00:00, 509.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 433.48it/s] 68%|██████▊   | 92/136 [00:00<00:00, 454.38it/s]100%|██████████| 136/136 [00:00<00:00, 482.79it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.72it/s] 78%|███████▊  | 106/136 [00:00<00:00, 476.23it/s]100%|██████████| 136/136 [00:00<00:00, 506.78it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.12it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.10it/s]100%|██████████| 136/136 [00:00<00:00, 503.12it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.80it/s] 71%|███████   | 96/136 [00:00<00:00, 483.34it/s]100%|██████████| 136/136 [00:00<00:00, 499.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 424.45it/s] 68%|██████▊   | 92/136 [00:00<00:00, 456.27it/s]100%|██████████| 136/136 [00:00<00:00, 485.80it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.99it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.40it/s]100%|██████████| 136/136 [00:00<00:00, 498.65it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 411.46it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.14it/s]100%|██████████| 136/136 [00:00<00:00, 509.92it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.82it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.72it/s]100%|██████████| 136/136 [00:00<00:00, 499.83it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.78it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.30it/s]100%|██████████| 136/136 [00:00<00:00, 504.04it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 453.98it/s] 71%|███████▏  | 97/136 [00:00<00:00, 486.30it/s]100%|██████████| 136/136 [00:00<00:00, 502.25it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.38it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.50it/s]100%|██████████| 136/136 [00:00<00:00, 505.53it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 454.28it/s] 71%|███████▏  | 97/136 [00:00<00:00, 481.05it/s]100%|██████████| 136/136 [00:00<00:00, 492.55it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.60it/s] 71%|███████▏  | 97/136 [00:00<00:00, 487.38it/s]100%|██████████| 136/136 [00:00<00:00, 503.23it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.68it/s] 69%|██████▉   | 94/136 [00:00<00:00, 470.33it/s]100%|██████████| 136/136 [00:00<00:00, 495.67it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.56it/s] 71%|███████▏  | 97/136 [00:00<00:00, 487.79it/s]100%|██████████| 136/136 [00:00<00:00, 501.98it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 448.01it/s] 69%|██████▉   | 94/136 [00:00<00:00, 463.16it/s]100%|██████████| 136/136 [00:00<00:00, 492.62it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.29it/s] 71%|███████▏  | 97/136 [00:00<00:00, 484.59it/s]100%|██████████| 136/136 [00:00<00:00, 500.81it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 450.56it/s] 69%|██████▉   | 94/136 [00:00<00:00, 463.62it/s]100%|██████████| 136/136 [00:00<00:00, 489.02it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.84it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.47it/s]100%|██████████| 136/136 [00:00<00:00, 504.97it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 430.50it/s] 68%|██████▊   | 92/136 [00:00<00:00, 458.43it/s]100%|██████████| 136/136 [00:00<00:00, 484.20it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.65it/s] 69%|██████▉   | 94/136 [00:00<00:00, 461.52it/s]100%|██████████| 136/136 [00:00<00:00, 493.98it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.95it/s] 69%|██████▉   | 94/136 [00:00<00:00, 461.09it/s]100%|██████████| 136/136 [00:00<00:00, 490.68it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.75it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.45it/s]100%|██████████| 136/136 [00:00<00:00, 503.60it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.19it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.11it/s]100%|██████████| 136/136 [00:00<00:00, 505.59it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 436.35it/s] 69%|██████▉   | 94/136 [00:00<00:00, 464.86it/s]100%|██████████| 136/136 [00:00<00:00, 494.12it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.57it/s] 78%|███████▊  | 106/136 [00:00<00:00, 476.06it/s]100%|██████████| 136/136 [00:00<00:00, 505.53it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.29it/s] 71%|███████▏  | 97/136 [00:00<00:00, 487.31it/s]100%|██████████| 136/136 [00:00<00:00, 501.95it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.83it/s] 71%|███████▏  | 97/136 [00:00<00:00, 486.22it/s]100%|██████████| 136/136 [00:00<00:00, 502.23it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 446.80it/s] 68%|██████▊   | 92/136 [00:00<00:00, 452.36it/s]100%|██████████| 136/136 [00:00<00:00, 486.08it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.82it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.15it/s]100%|██████████| 136/136 [00:00<00:00, 505.03it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 408.89it/s] 78%|███████▊  | 106/136 [00:00<00:00, 478.95it/s]100%|██████████| 136/136 [00:00<00:00, 509.07it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.37it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.50it/s]100%|██████████| 136/136 [00:00<00:00, 507.14it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.55it/s] 78%|███████▊  | 106/136 [00:00<00:00, 477.05it/s]100%|██████████| 136/136 [00:00<00:00, 508.53it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 426.97it/s] 69%|██████▉   | 94/136 [00:00<00:00, 468.47it/s]100%|██████████| 136/136 [00:00<00:00, 493.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 438.85it/s] 68%|██████▊   | 92/136 [00:00<00:00, 460.23it/s]100%|██████████| 136/136 [00:00<00:00, 488.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 403.88it/s] 78%|███████▊  | 106/136 [00:00<00:00, 471.44it/s]100%|██████████| 136/136 [00:00<00:00, 502.26it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 447.46it/s] 69%|██████▉   | 94/136 [00:00<00:00, 465.17it/s]100%|██████████| 136/136 [00:00<00:00, 491.42it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 397.20it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.42it/s]100%|██████████| 136/136 [00:00<00:00, 504.17it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 405.56it/s] 78%|███████▊  | 106/136 [00:00<00:00, 479.52it/s]100%|██████████| 136/136 [00:00<00:00, 511.25it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 447.91it/s] 69%|██████▉   | 94/136 [00:00<00:00, 461.85it/s]100%|██████████| 136/136 [00:00<00:00, 489.45it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 434.05it/s] 68%|██████▊   | 92/136 [00:00<00:00, 457.66it/s]100%|██████████| 136/136 [00:00<00:00, 486.92it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.54it/s] 69%|██████▉   | 94/136 [00:00<00:00, 461.16it/s]100%|██████████| 136/136 [00:00<00:00, 490.36it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 439.47it/s] 69%|██████▉   | 94/136 [00:00<00:00, 466.95it/s]100%|██████████| 136/136 [00:00<00:00, 492.33it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.74it/s] 78%|███████▊  | 106/136 [00:00<00:00, 469.58it/s]100%|██████████| 136/136 [00:00<00:00, 500.85it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 451.07it/s] 71%|███████▏  | 97/136 [00:00<00:00, 480.31it/s]100%|██████████| 136/136 [00:00<00:00, 489.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 436.85it/s] 68%|██████▊   | 92/136 [00:00<00:00, 460.31it/s]100%|██████████| 136/136 [00:00<00:00, 489.02it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.29it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.30it/s]100%|██████████| 136/136 [00:00<00:00, 504.41it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.06it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.40it/s]100%|██████████| 136/136 [00:00<00:00, 505.94it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.73it/s] 71%|███████▏  | 97/136 [00:00<00:00, 487.39it/s]100%|██████████| 136/136 [00:00<00:00, 502.23it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.44it/s] 72%|███████▏  | 98/136 [00:00<00:00, 493.86it/s]100%|██████████| 136/136 [00:00<00:00, 505.78it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 435.09it/s] 69%|██████▉   | 94/136 [00:00<00:00, 468.73it/s]100%|██████████| 136/136 [00:00<00:00, 490.06it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.86it/s] 78%|███████▊  | 106/136 [00:00<00:00, 471.64it/s]100%|██████████| 136/136 [00:00<00:00, 503.97it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.03it/s] 72%|███████▏  | 98/136 [00:00<00:00, 491.91it/s]100%|██████████| 136/136 [00:00<00:00, 501.32it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 452.54it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.33it/s]100%|██████████| 136/136 [00:00<00:00, 499.48it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 459.69it/s] 72%|███████▏  | 98/136 [00:00<00:00, 493.98it/s]100%|██████████| 136/136 [00:00<00:00, 504.49it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.91it/s] 71%|███████▏  | 97/136 [00:00<00:00, 480.67it/s]100%|██████████| 136/136 [00:00<00:00, 497.09it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 437.80it/s] 68%|██████▊   | 92/136 [00:00<00:00, 454.05it/s]100%|██████████| 136/136 [00:00<00:00, 481.06it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 432.83it/s] 68%|██████▊   | 92/136 [00:00<00:00, 452.67it/s]100%|██████████| 136/136 [00:00<00:00, 481.08it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 453.42it/s] 71%|███████▏  | 97/136 [00:00<00:00, 486.42it/s]100%|██████████| 136/136 [00:00<00:00, 500.87it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 404.24it/s] 78%|███████▊  | 106/136 [00:00<00:00, 476.13it/s]100%|██████████| 136/136 [00:00<00:00, 507.61it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 409.93it/s] 78%|███████▊  | 106/136 [00:00<00:00, 480.52it/s]100%|██████████| 136/136 [00:00<00:00, 512.12it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 399.37it/s] 78%|███████▊  | 106/136 [00:00<00:00, 472.73it/s]100%|██████████| 136/136 [00:00<00:00, 504.04it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 437.85it/s] 69%|██████▉   | 94/136 [00:00<00:00, 469.47it/s]100%|██████████| 136/136 [00:00<00:00, 497.47it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 398.12it/s] 78%|███████▊  | 106/136 [00:00<00:00, 466.69it/s]100%|██████████| 136/136 [00:00<00:00, 496.95it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 400.76it/s] 78%|███████▊  | 106/136 [00:00<00:00, 475.10it/s]100%|██████████| 136/136 [00:00<00:00, 506.29it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 430.34it/s] 68%|██████▊   | 92/136 [00:00<00:00, 455.93it/s]100%|██████████| 136/136 [00:00<00:00, 484.55it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 449.99it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.42it/s]100%|██████████| 136/136 [00:00<00:00, 500.96it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 450.43it/s] 69%|██████▉   | 94/136 [00:00<00:00, 467.01it/s]100%|██████████| 136/136 [00:00<00:00, 493.67it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 457.98it/s] 71%|███████▏  | 97/136 [00:00<00:00, 488.18it/s]100%|██████████| 136/136 [00:00<00:00, 504.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 456.84it/s] 71%|███████▏  | 97/136 [00:00<00:00, 487.27it/s]100%|██████████| 136/136 [00:00<00:00, 502.52it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 401.74it/s] 78%|███████▊  | 106/136 [00:00<00:00, 476.65it/s]100%|██████████| 136/136 [00:00<00:00, 508.12it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 455.76it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.99it/s]100%|██████████| 136/136 [00:00<00:00, 499.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 406.67it/s] 78%|███████▊  | 106/136 [00:00<00:00, 462.33it/s]100%|██████████| 136/136 [00:00<00:00, 497.74it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.25it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.42it/s]100%|██████████| 136/136 [00:00<00:00, 505.55it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 402.26it/s] 78%|███████▊  | 106/136 [00:00<00:00, 474.36it/s]100%|██████████| 136/136 [00:00<00:00, 505.75it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 35%|███▍      | 47/136 [00:00<00:00, 410.14it/s] 78%|███████▊  | 106/136 [00:00<00:00, 473.41it/s]100%|██████████| 136/136 [00:00<00:00, 504.64it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 32%|███▏      | 44/136 [00:00<00:00, 439.99it/s] 69%|██████▉   | 94/136 [00:00<00:00, 470.43it/s]100%|██████████| 136/136 [00:00<00:00, 497.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 453.07it/s] 72%|███████▏  | 98/136 [00:00<00:00, 491.15it/s]100%|██████████| 136/136 [00:00<00:00, 502.90it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/136 [00:00<?, ?it/s] 34%|███▍      | 46/136 [00:00<00:00, 458.66it/s] 71%|███████▏  | 97/136 [00:00<00:00, 483.53it/s]100%|██████████| 136/136 [00:00<00:00, 498.11it/s]
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 136
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+2026-12-14 05:00:26,153 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-14 05:00:26,165 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-14 05:00:26,176 - [modelopt][onnx] - INFO - Converting float tensors to fp16
+2026-12-14 05:00:26,215 - [modelopt][onnx] - WARNING - Found QuantizeLinear/DequantizeLinear nodes. Updating minimum opset from 13 to 19.
+2026-12-14 05:00:26,219 - [modelopt][onnx] - WARNING - Shared constants were detected and duplicated accordingly.
+2026-12-14 05:00:26,273 - [modelopt][onnx] - WARNING - Did not find  in value info map! Assuming not castable
+2026-12-14 05:00:26,301 - [modelopt][onnx] - WARNING - Some initializers contain values smaller than smallest fp16 value, values will be replaced with 6.0e-08.
+2026-12-14 05:00:26,958 - [modelopt][onnx] - INFO - Quantization completed successfully in 104.80691146850586 seconds
+2026-12-14 05:00:26,974 - [modelopt][onnx] - INFO - Total number of nodes: 468
+2026-12-14 05:00:26,974 - [modelopt][onnx] - INFO - Total number of quantized nodes: 107
+2026-12-14 05:00:26,981 - [modelopt][onnx] - INFO - Quantized onnx model is saved as artifacts/lraspp_mnv3.int8_headfp16.onnx
+2026-12-14 05:00:26,981 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-14 05:00:26,983 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-14 05:00:27,027 - [modelopt][onnx] - INFO - Quantization process completed

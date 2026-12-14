@@ -1,0 +1,16 @@
+{
+ "model": "lraspp_mnv3",
+ "backend": "ort_cuda",
+ "backend_version": "1.32.0",
+ "precision": "int8",
+ "variant": "entropy",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "RTX 4070",
+ "eval_n": 1449,
+ "split": "voc2012_val",
+ "timestamp": "2026-12-14T04:10:09+0000",
+ "notes": "cpu_ep_fallback_needed: [ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled b",
+ "metric": "mIoU",
+ "metric_value": 0.5887510250253473
+}
