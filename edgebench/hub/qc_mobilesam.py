@@ -5,6 +5,8 @@ The encoder's TinyViT blocks do the window partition and reverse on rank-6 tenso
 time goes to two RESHAPEs that flatten the 3x3 depthwise `local_conv` output and to the MLP's
 FULLY_CONNECTED layers on rank-3 input; `patch_tinyvit(windows=False, mlp_on_map=True)` runs the
 MLP on the (B, H, W, C) map and flattens after it ("mlpmap"). Outputs are identical to stock.
+"c2dlinear" applies qai_hub_models' own `Conv2DInplaceLinear` to the TinyViT MLPs instead, the
+patch the package already uses for the MobileSAM decoder.
 
     submit   check equivalence and op ranks, upload, compile and profile x3 for every cell
     infer    run stock and mlpmap on the bundled image on Galaxy S25 (TFLite, QNN DLC)
@@ -28,9 +30,11 @@ import qai_hub as hub
 import qai_hub_models
 import torch
 import yaml
+from mobile_sam.modeling.tiny_vit_sam import TinyViTBlock
 from onnx import shape_inference
 from qai_hub_models import Precision, TargetRuntime
 from qai_hub_models.models.mobilesam import Model
+from qai_hub_models.models.templates.sam.model_patches import Conv2DInplaceLinear
 
 from edgebench.hub.tinyvit_rank4 import patch_tinyvit
 
@@ -48,7 +52,10 @@ PUBLISHED_DEVICES = {
     "S24": "Samsung Galaxy S24",
     "S22": "Samsung Galaxy S22 5G",
 }
-VARIANTS = ("stock", "rank4", "mlpmap")
+VARIANTS = ("stock", "rank4", "mlpmap", "c2dlinear")
+# Variants whose PyTorch output must equal stock exactly; c2dlinear swaps Linear for a 1x1 Conv2d.
+EXACT = ("rank4", "mlpmap")
+C2D_TOLERANCE = 1e-3
 # (variant, runtime, device)
 CELLS = (
     [(v, rt, "S25") for v in VARIANTS for rt in ("TFLITE", "QNN_DLC")]
@@ -70,6 +77,12 @@ def build(variant: str) -> Any:
         patch_tinyvit(encoder)
     elif variant == "mlpmap":
         patch_tinyvit(encoder, windows=False, mlp_on_map=True)
+    elif variant == "c2dlinear":
+        # qai_hub_models' own Linear -> 1x1 Conv2d patch, applied to the TinyViT MLPs.
+        for block in encoder.modules():
+            if isinstance(block, TinyViTBlock):
+                block.mlp.fc1 = Conv2DInplaceLinear.from_linear(block.mlp.fc1)
+                block.mlp.fc2 = Conv2DInplaceLinear.from_linear(block.mlp.fc2)
     return encoder
 
 
@@ -133,7 +146,9 @@ def submit() -> None:
             reference = output
         else:
             entry["max_abs_diff_vs_stock"] = float((output - reference).abs().max())
-            if entry["max_abs_diff_vs_stock"] != 0.0:
+            if entry["max_abs_diff_vs_stock"] > (
+                0.0 if variant in EXACT else C2D_TOLERANCE
+            ):
                 raise RuntimeError(
                     f"{variant} encoder differs from stock: {entry['max_abs_diff_vs_stock']}"
                 )

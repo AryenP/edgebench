@@ -180,5 +180,30 @@
   },
   "inference.float.TFLITE.S25": "j5mjz8075",
   "inference.float.QNN_DLC.S25": "jprzywlk5"
+ },
+ "c2dlinear": {
+  "max_abs_diff_vs_stock": 5.960464477539062e-07,
+  "ops_by_rank": {
+   "rank<=4": 1058,
+   "Reshape@6": 40,
+   "Transpose@6": 20
+  },
+  "model_id": "mqkkdr55w",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
+  },
+  "compile.float.TFLITE.S25": "jprzywrv5",
+  "compile.float.QNN_DLC.S25": "jp0nr6w25",
+  "profile.float.TFLITE.S25": [
+   "j5qj2vn7g",
+   "j56k1wxvg",
+   "jp3ym6dxg"
+  ],
+  "profile.float.QNN_DLC.S25": [
+   "jpvjw787p",
+   "jgjjlq97g",
+   "jgz17n6zp"
+  ]
  }
 }
