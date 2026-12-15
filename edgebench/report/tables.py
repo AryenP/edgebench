@@ -692,7 +692,7 @@ def table10():
 
 
 def table11():
-    """MobileSAM image encoder: stock TinyViT vs the two `patch_tinyvit` options."""
+    """MobileSAM image encoder: stock TinyViT vs the `patch_tinyvit` options and the package's own MLP patch."""
     d = _load_raw("qc_mobilesam.json")
     if d is None:
         return "_not run_"
@@ -704,49 +704,43 @@ def table11():
         "S23": "Galaxy S23",
         "S22": "Galaxy S22",
     }
+    variants = ("stock", "rank4", "c2dlinear", "mlpmap")
     out = [
-        "| Device | Runtime | Published (perf.yaml) | Stock | Windows in rank 4 | MLP on the map | MLP on the map vs stock |",
-        "|---|---|---|---|---|---|---|",
+        "| Device | Runtime | Published (perf.yaml) | Stock | Windows in rank 4 | `Conv2DInplaceLinear` on the MLP "
+        "| MLP on the map | MLP on the map vs stock |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for dev, dlabel in devices.items():
         for rt in ("TFLITE", "QNN_DLC", "ONNX"):
-            cells = {
-                v: _qc_cell(d["runs"], variant=v, runtime=rt, device=dev)
-                for v in ("stock", "rank4", "mlpmap")
-            }
-            expected = any(r["runtime"] == rt and r["device"] == dev for r in d["runs"])
-            if not expected:
+            if not any(r["runtime"] == rt and r["device"] == dev for r in d["runs"]):
                 continue
+            cells = {v: _qc_cell(d["runs"], variant=v, runtime=rt, device=dev) for v in variants}
             p_ms = pub.get(dev.removesuffix("-base"), {}).get(rt)
             out.append(
-                f"| {dlabel} | {QC_RUNTIMES[rt]} | {p_ms if p_ms is not None else DASH} | {f_lat(cells['stock'])} | "
-                f"{f_lat(cells['rank4'])} | {f_lat(cells['mlpmap'])} | {_change(cells['stock'], cells['mlpmap'])} |"
+                f"| {dlabel} | {QC_RUNTIMES[rt]} | {p_ms if p_ms is not None else DASH} | "
+                + " | ".join(f_lat(cells[v]) for v in variants)
+                + f" | {_change(cells['stock'], cells['mlpmap'])} |"
             )
-    eq = d.get("state", {}).get("mlpmap", {}).get("max_abs_diff_vs_stock")
-    outputs = d.get("outputs", {})
+    state = d.get("state", {})
+    eq = state.get("mlpmap", {}).get("max_abs_diff_vs_stock")
+    c2d_eq = state.get("c2dlinear", {}).get("max_abs_diff_vs_stock")
     ondev = "; ".join(
-        f"{QC_RUNTIMES[k.split('.')[0]]} on {devices[k.split('.')[1]]}: cosine similarity of the image embeddings "
-        f"{v['cosine_stock_vs_mlpmap']:.6f}, largest difference {v['max_abs_diff_stock_vs_mlpmap']:.2g}"
-        for k, v in outputs.items()
+        f"{QC_RUNTIMES[k.split('.')[0]]} on {devices[k.split('.')[1]]}: largest difference between the image embeddings "
+        f"{v['max_abs_diff_stock_vs_mlpmap']:.2g}, cosine similarity to float32 PyTorch {v['cosine_vs_float32_pytorch']['stock']:.5f} "
+        f"(stock) and {v['cosine_vs_float32_pytorch']['mlpmap']:.5f} (MLP on the map)"
+        for k, v in d.get("outputs", {}).items()
     )
-    return "\n".join(out) + (
-        "\n\nFloat, 1024×1024 input, qai_hub_models 0.68.0 recipe; the variants apply "
-        "[`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py)"
-        + (
-            f", whose PyTorch output differs from stock by at most {eq}"
-            if eq is not None
-            else ""
-        )
-        + "."
-        + (
-            f" On-device stock vs MLP on the map, bundled image: {ondev}."
-            if ondev
-            else ""
-        )
-        + " "
-        + QC_FOOT
-        + " [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)"
-    )
+    notes = [
+        "Float, 1024×1024 input, qai_hub_models 0.68.0 recipe.",
+        "`Conv2DInplaceLinear` is the package's own Linear-to-1x1-Conv2d patch, which it applies to the MobileSAM decoder, "
+        "here applied to the TinyViT MLPs" + (f" (PyTorch output within {c2d_eq:.0e} of stock)." if c2d_eq is not None else "."),
+        "The other variants apply [`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py)"
+        + (f"; PyTorch output differs from stock by at most {eq}." if eq is not None else "."),
+    ]
+    if ondev:
+        notes.append(f"On-device, bundled image, stock vs MLP on the map: {ondev}.")
+    notes.append(QC_FOOT + " [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)")
+    return "\n".join(out) + "\n\n" + " ".join(notes)
 
 
 def qc_finding():

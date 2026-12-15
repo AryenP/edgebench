@@ -3,7 +3,8 @@
   "S25": "Samsung Galaxy S25 (Family)",
   "S24": "Samsung Galaxy S24 (Family)",
   "S23": "Samsung Galaxy S23 (Family)",
-  "S22": "Samsung Galaxy S22 (Family)"
+  "S22": "Samsung Galaxy S22 (Family)",
+  "S25-base": "Samsung Galaxy S25"
  },
  "published_ms": {
   "S25": {
@@ -99,7 +100,13 @@
     }
    },
    "inference.float.TFLITE.S25": "jgdjv2d6g",
-   "inference.float.QNN_DLC.S25": "jp4zw3y2g"
+   "inference.float.QNN_DLC.S25": "jp4zw3y2g",
+   "compile.float.TFLITE.S25-base": "j56k18r6g",
+   "profile.float.TFLITE.S25-base": [
+    "jgojvloq5",
+    "jpvjwl9kp",
+    "jgjjlrwvg"
+   ]
   },
   "rank4": {
    "max_abs_diff_vs_stock": 0.0,
@@ -202,7 +209,13 @@
     }
    },
    "inference.float.TFLITE.S25": "j5mjz8075",
-   "inference.float.QNN_DLC.S25": "jprzywlk5"
+   "inference.float.QNN_DLC.S25": "jprzywlk5",
+   "compile.float.TFLITE.S25-base": "jp3ymzx3g",
+   "profile.float.TFLITE.S25-base": [
+    "jpejv7lo5",
+    "jgz17l4op",
+    "j5wj9l13g"
+   ]
   },
   "c2dlinear": {
    "max_abs_diff_vs_stock": 5.960464477539062e-07,
@@ -921,7 +934,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "j5qj2vn7g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 88.208,
+   "layers": {
+    "NPU": 638
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.43
+    ],
+    [
+     "CONV_2D",
+     0.132
+    ],
+    [
+     "BATCH_MATMUL",
+     0.13
+    ],
+    [
+     "SOFTMAX",
+     0.067
+    ],
+    [
+     "ADD",
+     0.062
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
   },
   {
    "variant": "c2dlinear",
@@ -929,7 +972,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "j56k1wxvg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 88.213,
+   "layers": {
+    "NPU": 638
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.43
+    ],
+    [
+     "CONV_2D",
+     0.132
+    ],
+    [
+     "BATCH_MATMUL",
+     0.13
+    ],
+    [
+     "SOFTMAX",
+     0.067
+    ],
+    [
+     "ADD",
+     0.062
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
   },
   {
    "variant": "c2dlinear",
@@ -937,7 +1010,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jp3ym6dxg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 87.889,
+   "layers": {
+    "NPU": 638
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.43
+    ],
+    [
+     "CONV_2D",
+     0.132
+    ],
+    [
+     "BATCH_MATMUL",
+     0.13
+    ],
+    [
+     "SOFTMAX",
+     0.067
+    ],
+    [
+     "ADD",
+     0.062
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
   },
   {
    "variant": "c2dlinear",
@@ -945,7 +1048,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jpvjw787p",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 140.609,
+   "layers": {
+    "NPU": 511
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "c2dlinear",
@@ -953,7 +1086,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jgjjlq97g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 141.424,
+   "layers": {
+    "NPU": 511
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "c2dlinear",
@@ -961,7 +1124,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jgz17n6zp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 140.62,
+   "layers": {
+    "NPU": 511
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -2564,7 +2757,100 @@
      0.0
     ]
    ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "device": "S25-base",
+   "repeat": 0,
+   "job_id": "jgojvloq5",
+   "status": "CREATED"
+  },
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "device": "S25-base",
+   "repeat": 1,
+   "job_id": "jpvjwl9kp",
+   "status": "PROVISIONING_DEVICE"
+  },
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "device": "S25-base",
+   "repeat": 2,
+   "job_id": "jgjjlrwvg",
+   "status": "CREATED"
+  },
+  {
+   "variant": "mlpmap",
+   "runtime": "TFLITE",
+   "device": "S25-base",
+   "repeat": 0,
+   "job_id": "jpejv7lo5",
+   "status": "CREATED"
+  },
+  {
+   "variant": "mlpmap",
+   "runtime": "TFLITE",
+   "device": "S25-base",
+   "repeat": 1,
+   "job_id": "jgz17l4op",
+   "status": "CREATED"
+  },
+  {
+   "variant": "mlpmap",
+   "runtime": "TFLITE",
+   "device": "S25-base",
+   "repeat": 2,
+   "job_id": "j5wj9l13g",
+   "status": "CREATED"
   }
  ],
- "outputs": {}
+ "outputs": {
+  "QNN_DLC.S25": {
+   "jobs": {
+    "stock": "jp4zw3y2g",
+    "mlpmap": "jprzywlk5"
+   },
+   "output_shape": [
+    1,
+    64,
+    64,
+    256
+   ],
+   "max_abs_diff_stock_vs_mlpmap": 0.0,
+   "cosine_stock_vs_mlpmap": 1.0,
+   "cosine_vs_float32_pytorch": {
+    "stock": 0.9997416138648987,
+    "mlpmap": 0.9997416138648987
+   },
+   "max_abs_diff_vs_float32_pytorch": {
+    "stock": 0.016159355640411377,
+    "mlpmap": 0.016159355640411377
+   }
+  },
+  "TFLITE.S25": {
+   "jobs": {
+    "stock": "jgdjv2d6g",
+    "mlpmap": "j5mjz8075"
+   },
+   "output_shape": [
+    1,
+    64,
+    64,
+    256
+   ],
+   "max_abs_diff_stock_vs_mlpmap": 0.0,
+   "cosine_stock_vs_mlpmap": 1.0000001192092896,
+   "cosine_vs_float32_pytorch": {
+    "stock": 0.9997454881668091,
+    "mlpmap": 0.9997454881668091
+   },
+   "max_abs_diff_vs_float32_pytorch": {
+    "stock": 0.016144096851348877,
+    "mlpmap": 0.016144096851348877
+   }
+  }
+ }
 }
