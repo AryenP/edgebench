@@ -8,20 +8,75 @@
   "model_id": "mq8k229vp",
   "options": {
    "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
-   "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
+   "ONNX": "--target_runtime onnx --output_names image_embeddings"
   },
-  "compile.float.TFLITE": "j5qj3434g",
-  "compile.float.QNN_DLC": "jglj3w385",
-  "profile.float.TFLITE": [
+  "compile.float.TFLITE.S25": "j5qj3434g",
+  "compile.float.QNN_DLC.S25": "jglj3w385",
+  "profile.float.TFLITE.S25": [
    "jpvjv2vjp",
    "jgjje3exg",
    "jpejk6k15"
   ],
-  "profile.float.QNN_DLC": [
+  "profile.float.QNN_DLC.S25": [
    "jgz1rzrkp",
    "j5wjqy96g",
    "jg96wo4lg"
-  ]
+  ],
+  "compile.float.ONNX.S25": "j56k1wryg",
+  "compile.float.TFLITE.S24": "jp3ym6xng",
+  "compile.float.QNN_DLC.S24": "jgojv8ok5",
+  "compile.float.TFLITE.S23": "jpvjw7erp",
+  "compile.float.QNN_DLC.S23": "jgjjlqoeg",
+  "compile.float.TFLITE.S22": "jpejvy8v5",
+  "compile.float.QNN_DLC.S22": "jgz17n8xp",
+  "profile.float.ONNX.S25": [
+   "jgjjlqweg",
+   "jpejvylv5",
+   "jgz17n4xp"
+  ],
+  "profile.float.TFLITE.S24": [
+   "jgdjv2zzg",
+   "j57qd979p",
+   "jp4zw391g"
+  ],
+  "profile.float.QNN_DLC.S24": [
+   "jpxw1xdl5",
+   "j5mjz8d95",
+   "jgnjek7qp"
+  ],
+  "profile.float.TFLITE.S23": [
+   "jgljkllm5",
+   "j56k1wwyg",
+   "jp3ym66ng"
+  ],
+  "profile.float.QNN_DLC.S23": [
+   "jgojv88k5",
+   "jpvjw77rp",
+   "jgjjlqqeg"
+  ],
+  "profile.float.TFLITE.S22": [
+   "jp4zw331g",
+   "jpxw1xxl5",
+   "j5mjz8895"
+  ],
+  "profile.float.QNN_DLC.S22": [
+   "jgnjekkqp",
+   "jprzyww75",
+   "jp22meeqp"
+  ],
+  "superseded": {
+   "inference.float.TFLITE.S25": {
+    "job": "jp3ym69ng",
+    "reason": "input transposed twice: (1, 1024, 3, 1024) instead of (1, 1024, 1024, 3)"
+   },
+   "inference.float.QNN_DLC.S25": {
+    "job": "jpvjw7drp",
+    "reason": "input transposed twice: (1, 1024, 3, 1024) instead of (1, 1024, 1024, 3)"
+   }
+  },
+  "inference.float.TFLITE.S25": "jgdjv2d6g",
+  "inference.float.QNN_DLC.S25": "jp4zw3y2g"
  },
  "rank4": {
   "max_abs_diff_vs_stock": 0.0,
@@ -33,14 +88,14 @@
    "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
    "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
   },
-  "compile.float.TFLITE": "jp3yeoelg",
-  "compile.float.QNN_DLC": "jgoj3d3x5",
-  "profile.float.TFLITE": [
+  "compile.float.TFLITE.S25": "jp3yeoelg",
+  "compile.float.QNN_DLC.S25": "jgoj3d3x5",
+  "profile.float.TFLITE.S25": [
    "jp1reo825",
    "jgdjo6veg",
    "j57qxodlp"
   ],
-  "profile.float.QNN_DLC": [
+  "profile.float.QNN_DLC.S25": [
    "jp4zvewvg",
    "jpxwy0115",
    "j5mj39zw5"
@@ -56,19 +111,74 @@
   "model_id": "mmx7y6wwr",
   "options": {
    "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
-   "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
+   "ONNX": "--target_runtime onnx --output_names image_embeddings"
   },
-  "compile.float.TFLITE": "jgojvm815",
-  "compile.float.QNN_DLC": "jpvjw47zp",
-  "profile.float.TFLITE": [
+  "compile.float.TFLITE.S25": "jgojvm815",
+  "compile.float.QNN_DLC.S25": "jpvjw47zp",
+  "profile.float.TFLITE.S25": [
    "jgjjl1q1g",
    "jpejv2y85",
    "jgz17wn4p"
   ],
-  "profile.float.QNN_DLC": [
+  "profile.float.QNN_DLC.S25": [
    "j5wj9x44g",
    "jg9648dmg",
    "jp1r836n5"
-  ]
+  ],
+  "compile.float.ONNX.S25": "jpy9dmql5",
+  "compile.float.TFLITE.S24": "jp8l716og",
+  "compile.float.QNN_DLC.S24": "j5qj2vzog",
+  "compile.float.TFLITE.S23": "jgljkl1m5",
+  "compile.float.QNN_DLC.S23": "j56k1wdyg",
+  "compile.float.TFLITE.S22": "jgojv84k5",
+  "compile.float.QNN_DLC.S22": "jpvjw79rp",
+  "profile.float.ONNX.S25": [
+   "j5wj941mg",
+   "jg964dx8g",
+   "jp1r86v75"
+  ],
+  "profile.float.TFLITE.S24": [
+   "jprzywn75",
+   "jpy9dm7l5",
+   "jp0nr6vn5"
+  ],
+  "profile.float.QNN_DLC.S24": [
+   "jp8l714og",
+   "jgkjy89np",
+   "j5qj2vmog"
+  ],
+  "profile.float.TFLITE.S23": [
+   "jpejvyyv5",
+   "jgz17nnxp",
+   "j5wj944mg"
+  ],
+  "profile.float.QNN_DLC.S23": [
+   "jg964dd8g",
+   "jp1r86675",
+   "j57qd999p"
+  ],
+  "profile.float.TFLITE.S22": [
+   "jpy9dmml5",
+   "jp0nr66n5",
+   "jp8l711og"
+  ],
+  "profile.float.QNN_DLC.S22": [
+   "jgkjy88np",
+   "j5qj2vvog",
+   "jgljklxm5"
+  ],
+  "superseded": {
+   "inference.float.TFLITE.S25": {
+    "job": "jgz17nmxp",
+    "reason": "input transposed twice: (1, 1024, 3, 1024) instead of (1, 1024, 1024, 3)"
+   },
+   "inference.float.QNN_DLC.S25": {
+    "job": "jg964dm8g",
+    "reason": "input transposed twice: (1, 1024, 3, 1024) instead of (1, 1024, 1024, 3)"
+   }
+  },
+  "inference.float.TFLITE.S25": "j5mjz8075",
+  "inference.float.QNN_DLC.S25": "jprzywlk5"
  }
 }

@@ -61,7 +61,7 @@ def submit() -> None:
                 compile_job = hub.get_job(
                     matrix[f"{model_id}.{variant}"][f"compile.float.TFLITE.{dev}"]
                 )
-                ((name, (shape, _)),) = compile_job.target_shapes.items()
+                ((name, (shape, _)),) = compile_job.get_target_shapes().items()
                 # --force_channel_last_input: the compiled model takes (N, T, H, W, C).
                 inputs = (
                     [np.ascontiguousarray(x.transpose(0, 2, 3, 4, 1)) for x in data]
