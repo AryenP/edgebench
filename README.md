@@ -204,7 +204,7 @@ linked under each table.
 | ResNet-(2+1)D | w8a8 | TFLite | Galaxy S25 | 496.83 (492.62–497.32) | 2.75 (2.75–2.76) | 180× faster |
 | ResNet-(2+1)D | float | QNN DLC | Galaxy S25 | 7.08 (7.08–7.09) | 11.82 (11.64–11.84) | 1.67× slower |
 | ResNet-(2+1)D | w8a8 | QNN DLC | Galaxy S25 | 2.20 (2.19–2.23) | 6.02 (6.01–6.05) | 2.74× slower |
-| ResNet-(2+1)D | float | ONNX | Galaxy S25 | 7.02 (7.01–7.03) | — | — |
+| ResNet-(2+1)D | float | ONNX | Galaxy S25 | 7.02 (7.01–7.03) | 11.58 (11.41–11.60) | 1.65× slower |
 | ResNet-(2+1)D | w8a8 | ONNX | Galaxy S25 | 2.15 (2.14–2.19) | 3.30 (3.30–3.33) | 1.54× slower |
 | ResNet-Mixed | float | TFLite | Galaxy S25 | 177.70 (172.21–177.71) | 8.42 (8.41–8.43) | 21× faster |
 | ResNet-Mixed | float | TFLite | Galaxy S24 | 201.79 (200.04–203.91) | 9.82 (9.82–9.82) | 21× faster |
@@ -213,15 +213,15 @@ linked under each table.
 | ResNet-Mixed | float | QNN DLC | Galaxy S25 | 7.47 (7.47–7.48) | 7.67 (7.66–7.68) | 2.6% slower |
 | ResNet-Mixed | w8a8 | QNN DLC | Galaxy S25 | 2.18 (2.18–2.19) | 3.51 (3.49–3.51) | 1.61× slower |
 | ResNet-Mixed | float | ONNX | Galaxy S25 | 7.68 (7.68–7.68) | 7.52 (7.52–7.53) | 2.1% faster |
-| ResNet-Mixed | w8a8 | ONNX | Galaxy S25 | 2.24 (2.23–2.24) | — | — |
+| ResNet-Mixed | w8a8 | ONNX | Galaxy S25 | 2.24 (2.23–2.24) | 2.53 (2.52–2.55) | 12.9% slower |
 | ResNet-3D | float | TFLite | Galaxy S25 | 163.74 (162.51–164.85) | 10.75 (10.75–10.75) | 15× faster |
 | ResNet-3D | float | TFLite | Galaxy S24 | 170.82 (162.25–171.10) | 13.90 (13.60–14.05) | 12× faster |
 | ResNet-3D | float | TFLite | Galaxy S23 | 230.10 (227.53–231.73) | 19.34 (19.18–19.48) | 12× faster |
 | ResNet-3D | w8a8 | TFLite | Galaxy S25 | 134.83 (134.17–135.63) | 2.78 (2.77–2.79) | 48× faster |
 | ResNet-3D | float | QNN DLC | Galaxy S25 | 7.61 (7.61–7.61) | 10.48 (10.47–10.49) | 37.8% slower |
 | ResNet-3D | w8a8 | QNN DLC | Galaxy S25 | 2.34 (2.34–2.34) | 4.87 (4.86–4.88) | 2.08× slower |
-| ResNet-3D | float | ONNX | Galaxy S25 | — | — | — |
-| ResNet-3D | w8a8 | ONNX | Galaxy S25 | — | — | — |
+| ResNet-3D | float | ONNX | Galaxy S25 | 7.66 (7.64–7.69) | 10.00 (9.95–10.13) | 30.6% slower |
+| ResNet-3D | w8a8 | ONNX | Galaxy S25 | 2.31 (2.30–2.31) | 3.22 (3.21–3.23) | 39.7% slower |
 
 Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten variant wraps the network in `VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)
 <!-- END:table8 -->

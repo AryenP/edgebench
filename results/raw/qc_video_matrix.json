@@ -1566,7 +1566,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jgz1rlq4p",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 11.604,
+   "layers": {
+    "NPU": 186
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.412
+    ],
+    [
+     "Concat",
+     0.25
+    ],
+    [
+     "Slice",
+     0.221
+    ],
+    [
+     "Conv",
+     0.045
+    ],
+    [
+     "Transpose",
+     0.028
+    ],
+    [
+     "Sub",
+     0.014
+    ]
+   ]
   },
   {
    "model": "resnet_2plus1d",
@@ -1576,7 +1606,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "j5wjql04g",
-   "status": "PROVISIONING_DEVICE"
+   "status": "SUCCESS",
+   "min_ms": 11.411,
+   "layers": {
+    "NPU": 186
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.415
+    ],
+    [
+     "Concat",
+     0.261
+    ],
+    [
+     "Slice",
+     0.2
+    ],
+    [
+     "Conv",
+     0.045
+    ],
+    [
+     "Transpose",
+     0.034
+    ],
+    [
+     "Input",
+     0.015
+    ]
+   ]
   },
   {
    "model": "resnet_2plus1d",
@@ -3746,7 +3806,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jgoj3lx15",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.521,
+   "layers": {
+    "NPU": 66
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.467
+    ],
+    [
+     "Transpose",
+     0.304
+    ],
+    [
+     "node",
+     0.06
+    ],
+    [
+     "Add",
+     0.054
+    ],
+    [
+     "Div",
+     0.051
+    ],
+    [
+     "Sub",
+     0.035
+    ]
+   ]
   },
   {
    "model": "resnet_mixed",
@@ -3756,7 +3846,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jpvjvl8zp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.527,
+   "layers": {
+    "NPU": 66
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.47
+    ],
+    [
+     "Transpose",
+     0.302
+    ],
+    [
+     "node",
+     0.06
+    ],
+    [
+     "Add",
+     0.054
+    ],
+    [
+     "Div",
+     0.05
+    ],
+    [
+     "Sub",
+     0.035
+    ]
+   ]
   },
   {
    "model": "resnet_mixed",
@@ -3766,7 +3886,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jgjjer91g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.547,
+   "layers": {
+    "NPU": 66
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.466
+    ],
+    [
+     "Transpose",
+     0.307
+    ],
+    [
+     "node",
+     0.06
+    ],
+    [
+     "Add",
+     0.054
+    ],
+    [
+     "Div",
+     0.05
+    ],
+    [
+     "Sub",
+     0.035
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4256,7 +4406,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jpejk7q85",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 7.656,
+   "layers": {
+    "NPU": 55
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.821
+    ],
+    [
+     "Relu",
+     0.075
+    ],
+    [
+     "Transpose",
+     0.04
+    ],
+    [
+     "Sub",
+     0.022
+    ],
+    [
+     "Div",
+     0.022
+    ],
+    [
+     "Add",
+     0.011
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4266,7 +4446,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jgz1rl64p",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 7.69,
+   "layers": {
+    "NPU": 55
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.821
+    ],
+    [
+     "Relu",
+     0.075
+    ],
+    [
+     "Transpose",
+     0.039
+    ],
+    [
+     "Sub",
+     0.022
+    ],
+    [
+     "Div",
+     0.021
+    ],
+    [
+     "Add",
+     0.011
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4276,7 +4486,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "j5wjqlk4g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 7.639,
+   "layers": {
+    "NPU": 55
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.822
+    ],
+    [
+     "Relu",
+     0.075
+    ],
+    [
+     "Transpose",
+     0.039
+    ],
+    [
+     "Sub",
+     0.022
+    ],
+    [
+     "Div",
+     0.021
+    ],
+    [
+     "Add",
+     0.011
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4526,7 +4766,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jg96wzrmg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.305,
+   "layers": {
+    "NPU": 47
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.469
+    ],
+    [
+     "Conv",
+     0.194
+    ],
+    [
+     "Div",
+     0.099
+    ],
+    [
+     "Sub",
+     0.083
+    ],
+    [
+     "Add",
+     0.079
+    ],
+    [
+     "Transpose",
+     0.058
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4536,7 +4806,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jp1ren9n5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.303,
+   "layers": {
+    "NPU": 47
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.465
+    ],
+    [
+     "Conv",
+     0.202
+    ],
+    [
+     "Div",
+     0.099
+    ],
+    [
+     "Add",
+     0.081
+    ],
+    [
+     "Sub",
+     0.077
+    ],
+    [
+     "Transpose",
+     0.059
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4546,7 +4846,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jgdjodk6g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.31,
+   "layers": {
+    "NPU": 47
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.473
+    ],
+    [
+     "Conv",
+     0.192
+    ],
+    [
+     "Div",
+     0.1
+    ],
+    [
+     "Sub",
+     0.082
+    ],
+    [
+     "Add",
+     0.081
+    ],
+    [
+     "Transpose",
+     0.055
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -5036,7 +5366,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "j57qxemnp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 10.134,
+   "layers": {
+    "NPU": 148
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.356
+    ],
+    [
+     "Conv",
+     0.236
+    ],
+    [
+     "Slice",
+     0.165
+    ],
+    [
+     "Transpose",
+     0.162
+    ],
+    [
+     "Concat",
+     0.04
+    ],
+    [
+     "Input",
+     0.013
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -5046,7 +5406,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jp4zvy72g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 9.95,
+   "layers": {
+    "NPU": 148
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.356
+    ],
+    [
+     "Conv",
+     0.239
+    ],
+    [
+     "Slice",
+     0.166
+    ],
+    [
+     "Transpose",
+     0.162
+    ],
+    [
+     "Concat",
+     0.036
+    ],
+    [
+     "Input",
+     0.014
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -5056,7 +5446,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jpxwylq85",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 9.998,
+   "layers": {
+    "NPU": 148
+   },
+   "time_share_by_type": [
+    [
+     "Relu",
+     0.365
+    ],
+    [
+     "Conv",
+     0.245
+    ],
+    [
+     "Transpose",
+     0.166
+    ],
+    [
+     "Slice",
+     0.15
+    ],
+    [
+     "Concat",
+     0.035
+    ],
+    [
+     "Sub",
+     0.012
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -5306,7 +5726,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "j5mj30775",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 3.221,
+   "layers": {
+    "NPU": 141
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.412
+    ],
+    [
+     "Transpose",
+     0.292
+    ],
+    [
+     "Slice",
+     0.101
+    ],
+    [
+     "Div",
+     0.048
+    ],
+    [
+     "Add",
+     0.043
+    ],
+    [
+     "node",
+     0.039
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -5316,7 +5766,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jgnj3z4jp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 3.213,
+   "layers": {
+    "NPU": 141
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.415
+    ],
+    [
+     "Transpose",
+     0.292
+    ],
+    [
+     "Slice",
+     0.1
+    ],
+    [
+     "Div",
+     0.048
+    ],
+    [
+     "Add",
+     0.043
+    ],
+    [
+     "node",
+     0.039
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -5326,7 +5806,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jprzelrk5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 3.225,
+   "layers": {
+    "NPU": 141
+   },
+   "time_share_by_type": [
+    [
+     "Conv",
+     0.417
+    ],
+    [
+     "Transpose",
+     0.292
+    ],
+    [
+     "Slice",
+     0.1
+    ],
+    [
+     "Div",
+     0.048
+    ],
+    [
+     "Add",
+     0.044
+    ],
+    [
+     "node",
+     0.039
+    ]
+   ]
   }
  ]
 }
