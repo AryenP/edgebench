@@ -1,11 +1,15 @@
-"""TinyViT window attention (MobileSAM's image encoder) with rank-4 tensors only.
+"""TinyViT blocks (MobileSAM's image encoder) rearranged for rank-4 execution. Two independent options:
 
-`TinyViTBlock` partitions a (B, H, W, C) map into windows through a rank-6 view and transpose.
-Merging (B, nH) and (ws, C) gives the same partition with rank-4 tensors:
+windows      `TinyViTBlock` partitions a (B, H, W, C) map into windows through a rank-6 view and
+             transpose. Merging (B, nH) and (ws, C) gives the same partition with rank-4 tensors:
 
-    (B, pH, pW, C) -> (B*nH, ws, nW, ws*C) -transpose(1, 2)-> (B*nH, nW, ws, ws*C) -> (B*nH*nW, ws*ws, C)
+             (B, pH, pW, C) -> (B*nH, ws, nW, ws*C) -transpose(1, 2)-> (B*nH, nW, ws, ws*C) -> (B*nH*nW, ws*ws, C)
 
-and the reverse is the same steps backwards. Only data movement changes; values are identical.
+mlp_on_map   The block flattens the output of its depthwise `local_conv` to (B, L, C) and then runs
+             the MLP. LayerNorm and both Linear layers act on the last axis only, so the MLP and its
+             residual add can run on the (B, H, W, C) map, with the flatten moved after them.
+
+Only data movement changes; values are the same.
 """
 
 from __future__ import annotations
@@ -37,25 +41,34 @@ def window_reverse(
 
 
 def tinyvit_block_forward(self: TinyViTBlock, x: torch.Tensor) -> torch.Tensor:
-    """`TinyViTBlock.forward` with the window partition and reverse done in rank 4.
+    """`TinyViTBlock.forward` with the options set by `patch_tinyvit`.
 
     Source: https://github.com/ChaoningZhang/MobileSAM/blob/34bbbfd/mobile_sam/modeling/tiny_vit_sam.py#L335
     """
     H, W = self.input_resolution
     B, L, C = x.shape
+    ws = self.window_size
     res_x = x
-    if self.window_size == H and self.window_size == W:
+    if ws == H and ws == W:
         x = self.attn(x)
     else:
         x = x.view(B, H, W, C)
-        pad_b = (self.window_size - H % self.window_size) % self.window_size
-        pad_r = (self.window_size - W % self.window_size) % self.window_size
+        pad_b = (ws - H % ws) % ws
+        pad_r = (ws - W % ws) % ws
         if pad_b > 0 or pad_r > 0:
             x = F.pad(x, (0, 0, 0, pad_r, 0, pad_b))
         pH, pW = H + pad_b, W + pad_r
-        x = window_partition(x, self.window_size)
-        x = self.attn(x)
-        x = window_reverse(x, self.window_size, B, pH, pW)
+        nH, nW = pH // ws, pW // ws
+        if self.edgebench_windows_rank4:
+            x = window_reverse(self.attn(window_partition(x, ws)), ws, B, pH, pW)
+        else:
+            x = (
+                x.view(B, nH, ws, nW, ws, C)
+                .transpose(2, 3)
+                .reshape(B * nH * nW, ws * ws, C)
+            )
+            x = self.attn(x)
+            x = x.view(B, nH, nW, ws, ws, C).transpose(2, 3).reshape(B, pH, pW, C)
         if pad_b > 0 or pad_r > 0:
             x = x[:, :H, :W].contiguous()
         x = x.view(B, L, C)
@@ -63,13 +76,20 @@ def tinyvit_block_forward(self: TinyViTBlock, x: torch.Tensor) -> torch.Tensor:
     x = res_x + self.drop_path(x)
     x = x.transpose(1, 2).reshape(B, C, H, W)
     x = self.local_conv(x)
+    if self.edgebench_mlp_on_map:
+        x = x.permute(0, 2, 3, 1)
+        return (x + self.drop_path(self.mlp(x))).reshape(B, L, C)
     x = x.view(B, C, L).transpose(1, 2)
     return x + self.drop_path(self.mlp(x))
 
 
-def patch_tinyvit(module: nn.Module) -> nn.Module:
+def patch_tinyvit(
+    module: nn.Module, *, windows: bool = True, mlp_on_map: bool = False
+) -> nn.Module:
     """Route every `TinyViTBlock` below `module` through `tinyvit_block_forward`, in place."""
     for block in module.modules():
         if isinstance(block, TinyViTBlock):
+            block.edgebench_windows_rank4 = windows
+            block.edgebench_mlp_on_map = mlp_on_map
             block.forward = types.MethodType(tinyvit_block_forward, block)
     return module

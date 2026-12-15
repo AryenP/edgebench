@@ -29,7 +29,13 @@ def test_partition_matches_rank6_view(height: int, width: int, window: int) -> N
     ("resolution", "window"),
     [((14, 14), 7), ((16, 16), 7), ((7, 7), 7), ((32, 24), 14)],
 )
-def test_block_matches_source(resolution: tuple[int, int], window: int) -> None:
+@pytest.mark.parametrize(
+    ("windows", "mlp_on_map"),
+    [(True, False), (False, True), (True, True), (False, False)],
+)
+def test_block_matches_source(
+    resolution: tuple[int, int], window: int, windows: bool, mlp_on_map: bool
+) -> None:
     torch.manual_seed(0)
     block = tiny_vit_sam.TinyViTBlock(
         dim=40, input_resolution=resolution, num_heads=2, window_size=window
@@ -37,7 +43,7 @@ def test_block_matches_source(resolution: tuple[int, int], window: int) -> None:
     x = torch.randn(2, resolution[0] * resolution[1], 40)
     with torch.no_grad():
         expected = block(x)
-        actual = patch_tinyvit(block)(x)
+        actual = patch_tinyvit(block, windows=windows, mlp_on_map=mlp_on_map)(x)
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
 
 

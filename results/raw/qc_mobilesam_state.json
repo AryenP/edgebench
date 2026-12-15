@@ -45,5 +45,30 @@
    "jpxwy0115",
    "j5mj39zw5"
   ]
+ },
+ "mlpmap": {
+  "max_abs_diff_vs_stock": 0.0,
+  "ops_by_rank": {
+   "rank<=4": 958,
+   "Reshape@6": 40,
+   "Transpose@6": 20
+  },
+  "model_id": "mmx7y6wwr",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
+  },
+  "compile.float.TFLITE": "jgojvm815",
+  "compile.float.QNN_DLC": "jpvjw47zp",
+  "profile.float.TFLITE": [
+   "jgjjl1q1g",
+   "jpejv2y85",
+   "jgz17wn4p"
+  ],
+  "profile.float.QNN_DLC": [
+   "j5wj9x44g",
+   "jg9648dmg",
+   "jp1r836n5"
+  ]
  }
 }

@@ -1,8 +1,10 @@
-"""Profile qai_hub_models' MobileSAM image encoder with and without `patch_tinyvit`.
+"""Profile qai_hub_models' MobileSAM image encoder with and without `patch_tinyvit` options.
 
 The published Galaxy S25 float latency of the encoder is 428.9 ms on TFLite and 48.9 ms on
 QNN DLC with every layer on the NPU (perf.yaml, qai-hub-models 0.68.0). Its TinyViT blocks do
-the window partition and reverse on rank-6 tensors; `patch_tinyvit` does the same in rank 4.
+the window partition and reverse on rank-6 tensors; `patch_tinyvit` does the same in rank 4
+("rank4"). In the stock TFLite profile two RESHAPEs that flatten the 3x3 depthwise `local_conv`
+output take about 140 ms each; "mlpmap" runs the MLP on the map and flattens after it instead.
 
     submit   check equivalence and op ranks, upload, compile (TFLite, QNN DLC) and profile x3
     collect  write results/raw/qc_mobilesam.json
@@ -32,7 +34,7 @@ STATE = Path("results/raw/qc_mobilesam_state.json")
 OUT = Path("results/raw/qc_mobilesam.json")
 DEVICE = "Samsung Galaxy S25 (Family)"
 RUNTIMES = ("TFLITE", "QNN_DLC")
-VARIANTS = ("stock", "rank4")
+VARIANTS = ("stock", "rank4", "mlpmap")
 N_PROFILE = 3
 
 
@@ -40,6 +42,8 @@ def build(variant: str) -> Any:
     encoder = Model.from_pretrained().encoder.eval()
     if variant == "rank4":
         patch_tinyvit(encoder)
+    elif variant == "mlpmap":
+        patch_tinyvit(encoder, windows=False, mlp_on_map=True)
     return encoder
 
 
@@ -95,7 +99,7 @@ def submit() -> None:
             entry["max_abs_diff_vs_stock"] = float((output - reference).abs().max())
             if entry["max_abs_diff_vs_stock"] != 0.0:
                 raise RuntimeError(
-                    f"rank4 encoder differs from stock: {entry['max_abs_diff_vs_stock']}"
+                    f"{variant} encoder differs from stock: {entry['max_abs_diff_vs_stock']}"
                 )
         entry["ops_by_rank"] = ops_by_rank(encoder, example, name)
         print(variant, entry["ops_by_rank"], entry.get("max_abs_diff_vs_stock", ""))
