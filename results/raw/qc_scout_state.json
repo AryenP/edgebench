@@ -1,0 +1,7 @@
+{
+ "dfine.S25": {
+  "compile": "jg964mx8g",
+  "profile": "jp1r8jv75",
+  "options": "--target_runtime tflite --output_names boxes,scores,classes --force_channel_last_input image"
+ }
+}

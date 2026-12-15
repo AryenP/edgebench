@@ -17,3 +17,4 @@ results/raw/logs/chain.log
 results/raw/trtexec/times_*.json
 results/raw/seg/
 results/raw/hub_ref_*.json
+.venv-dfine/
