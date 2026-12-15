@@ -1,0 +1,14 @@
+{
+ "resnet_2plus1d.stock.S25": "jp0nloze5",
+ "resnet_2plus1d.conv2d.S25": "jp8lzjq8g",
+ "resnet_mixed.stock.S25": "jgkj36eop",
+ "resnet_mixed.conv2d.S25": "j5qj346mg",
+ "resnet_3d.stock.S25": "jglj3wvl5",
+ "resnet_3d.conv2d.S25": "j56knoy7g",
+ "resnet_2plus1d.stock.S24": "j5wjqy3jg",
+ "resnet_2plus1d.conv2d.S24": "jg96woyvg",
+ "resnet_mixed.stock.S24": "jp1reowl5",
+ "resnet_mixed.conv2d.S24": "jgdjo6qlg",
+ "resnet_3d.stock.S24": "j5wjqyq6g",
+ "resnet_3d.conv2d.S24": "jg96wowlg"
+}

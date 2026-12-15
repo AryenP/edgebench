@@ -7,7 +7,9 @@
    "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
    "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
    "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
-   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
   },
   "compile.float.TFLITE.S25": "jp4zv1rlg",
   "compile.float.TFLITE.S24": "jpxwy4o95",
@@ -44,6 +46,18 @@
    "jpejkzo05",
    "jgz1rm26p",
    "j5wjq7wjg"
+  ],
+  "compile.float.ONNX.S25": "jgdjodm6g",
+  "compile.w8a8.ONNX.S25": "j57qxe8np",
+  "profile.float.ONNX.S25": [
+   "jglj3y925",
+   "j56kn89ng",
+   "jp3yezlmg"
+  ],
+  "profile.w8a8.ONNX.S25": [
+   "jgoj3l715",
+   "jpvjvlyzp",
+   "jgjjer61g"
   ]
  },
  "resnet_2plus1d.conv2d": {
@@ -56,7 +70,9 @@
    "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
    "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
    "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
-   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
   },
   "compile.float.TFLITE.S25": "jp8lzxy8g",
   "compile.float.TFLITE.S24": "jgkj34xop",
@@ -93,6 +109,18 @@
    "jgkj3472p",
    "j5qj3ye4g",
    "jglj3x685"
+  ],
+  "compile.float.ONNX.S25": "jp4zvy22g",
+  "compile.w8a8.ONNX.S25": "jpxwylz85",
+  "profile.float.ONNX.S25": [
+   "jpejk7085",
+   "jgz1rlq4p",
+   "j5wjql04g"
+  ],
+  "profile.w8a8.ONNX.S25": [
+   "jg96wz7mg",
+   "j57qxe1np",
+   "jpxwyl885"
   ]
  },
  "resnet_mixed.stock": {
@@ -103,7 +131,9 @@
    "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
    "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
    "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
-   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
   },
   "compile.float.TFLITE.S25": "jpejkzm05",
   "compile.float.TFLITE.S24": "jgz1rmd6p",
@@ -140,6 +170,18 @@
    "jprze0295",
    "jp22lw94p",
    "jpy96xj75"
+  ],
+  "compile.float.ONNX.S25": "j5mj30l75",
+  "compile.w8a8.ONNX.S25": "jgnj3zwjp",
+  "profile.float.ONNX.S25": [
+   "jprzelmk5",
+   "jpy96ok05",
+   "jp0nlmw05"
+  ],
+  "profile.w8a8.ONNX.S25": [
+   "jp8lzenqg",
+   "jgkj321vp",
+   "j5qj3lneg"
   ]
  },
  "resnet_mixed.conv2d": {
@@ -152,7 +194,9 @@
    "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
    "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
    "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
-   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
   },
   "compile.float.TFLITE.S25": "jpxwy4k95",
   "compile.float.TFLITE.S24": "j5mj3mnq5",
@@ -189,6 +233,18 @@
    "jp4zv1vvg",
    "jpxwy4y15",
    "j5mj3m3w5"
+  ],
+  "compile.float.ONNX.S25": "jprzel7k5",
+  "compile.w8a8.ONNX.S25": "jp22lrz6p",
+  "profile.float.ONNX.S25": [
+   "jglj3yd25",
+   "j56kn8xng",
+   "jp3yezdmg"
+  ],
+  "profile.w8a8.ONNX.S25": [
+   "jgoj3lx15",
+   "jpvjvl8zp",
+   "jgjjer91g"
   ]
  },
  "resnet_3d.stock": {
@@ -199,7 +255,9 @@
    "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
    "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
    "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
-   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
   },
   "compile.float.TFLITE.S25": "j56kn7y7g",
   "compile.float.TFLITE.S24": "jp3ye9jzg",
@@ -236,6 +294,18 @@
    "jgz1rmrkp",
    "j5wjq796g",
    "jg96wm4lg"
+  ],
+  "compile.float.ONNX.S25": "jpy96oy05",
+  "compile.w8a8.ONNX.S25": "jp0nlm805",
+  "profile.float.ONNX.S25": [
+   "jpejk7q85",
+   "jgz1rl64p",
+   "j5wjqlk4g"
+  ],
+  "profile.w8a8.ONNX.S25": [
+   "jg96wzrmg",
+   "jp1ren9n5",
+   "jgdjodk6g"
   ]
  },
  "resnet_3d.conv2d": {
@@ -248,7 +318,9 @@
    "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
    "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
    "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
-   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
   },
   "compile.float.TFLITE.S25": "jg96wmlvg",
   "compile.float.TFLITE.S24": "jp1rej4l5",
@@ -285,6 +357,18 @@
    "j56kn710g",
    "jp3ye9mlg",
    "jgoj3rvx5"
+  ],
+  "compile.float.ONNX.S25": "jgkj32wvp",
+  "compile.w8a8.ONNX.S25": "j5qj3lxeg",
+  "profile.float.ONNX.S25": [
+   "j57qxemnp",
+   "jp4zvy72g",
+   "jpxwylq85"
+  ],
+  "profile.w8a8.ONNX.S25": [
+   "j5mj30775",
+   "jgnj3z4jp",
+   "jprzelrk5"
   ]
  }
 }

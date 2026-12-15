@@ -1,0 +1,110 @@
+{
+ "pad5d": {
+  "model_id": "mmx7yy8wk",
+  "compile.tflite.S25": "jpxwyl0l5",
+  "compile.qnn_dlc.S25": "j5mj30995",
+  "profile.tflite.S25": [
+   "jp3yez7ng",
+   "jgoj3lwk5",
+   "jgjjeryeg"
+  ],
+  "profile.qnn_dlc.S25": [
+   "jpejk7xv5",
+   "jgz1rlyxp",
+   "jg96wz28g"
+  ],
+  "compile.tflite.S24": "j5qj34emg",
+  "compile.qnn_dlc.S24": "jglj3w6l5",
+  "profile.tflite.S24": [
+   "jgz1rzo6p",
+   "j5wjqy2jg",
+   "jg96wojvg"
+  ],
+  "profile.qnn_dlc.S24": [
+   "jp1reoyl5",
+   "jgdjo6elg",
+   "j57qxolrp"
+  ]
+ },
+ "pad4d": {
+  "model_id": "mq3ekk083",
+  "compile.tflite.S25": "jgnj3z1qp",
+  "compile.qnn_dlc.S25": "jprzelx75",
+  "profile.tflite.S25": [
+   "jp1ren175",
+   "j5wjqlz4g",
+   "jg96wz2mg"
+  ],
+  "profile.qnn_dlc.S25": [
+   "jp1ren1n5",
+   "jgdjod46g",
+   "jp4zvy42g"
+  ],
+  "compile.tflite.S24": "j56knoe7g",
+  "compile.qnn_dlc.S24": "jp3yeovzg",
+  "profile.tflite.S24": [
+   "jp4zvedlg",
+   "jpxwy0695",
+   "j5mj396q5"
+  ],
+  "profile.qnn_dlc.S24": [
+   "jgnj31mmp",
+   "jprzex2e5",
+   "jp22lo9mp"
+  ]
+ },
+ "add5d": {
+  "model_id": "mqexvvl57",
+  "compile.tflite.S25": "jpy96o8l5",
+  "compile.qnn_dlc.S25": "jp8lzejog",
+  "profile.tflite.S25": [
+   "jpxwylr85",
+   "j5mj30k75",
+   "jgnj3zqjp"
+  ],
+  "profile.qnn_dlc.S25": [
+   "jprzeldk5",
+   "jpy96o205",
+   "jp0nlmx05"
+  ],
+  "compile.tflite.S24": "jgoj3dkd5",
+  "compile.qnn_dlc.S24": "jpvjv20mp",
+  "profile.tflite.S24": [
+   "jpy968j45",
+   "jp0nlo2e5",
+   "jp8lzjm8g"
+  ],
+  "profile.qnn_dlc.S24": [
+   "jgkj36qop",
+   "j5qj34rmg",
+   "jglj3w2l5"
+  ]
+ },
+ "add4d": {
+  "model_id": "mmr6yy0k0",
+  "compile.tflite.S25": "j5qj3l4og",
+  "compile.qnn_dlc.S25": "j56kn8myg",
+  "profile.tflite.S25": [
+   "jgkj32kvp",
+   "j5qj3ldeg",
+   "jglj3yq25"
+  ],
+  "profile.qnn_dlc.S25": [
+   "jp3yezrmg",
+   "jgoj3l915",
+   "jpvjvlnzp"
+  ],
+  "compile.tflite.S24": "jgjje3z8g",
+  "compile.qnn_dlc.S24": "jpejk6e05",
+  "profile.tflite.S24": [
+   "j56knoz7g",
+   "jp3yeo1zg",
+   "jgoj3dnd5"
+  ],
+  "profile.qnn_dlc.S24": [
+   "jpvjv2rmp",
+   "jgjje328g",
+   "jpejk6w05"
+  ]
+ }
+}

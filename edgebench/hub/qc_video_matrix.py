@@ -4,8 +4,8 @@ Each model is exported with qai_hub_models' own recipe (`Model.get_hub_compile_o
 only difference between the two variants is that `model.model` is wrapped in `VideoResNetAs2d`.
 
     models      resnet_2plus1d, resnet_mixed, resnet_3d   (torchvision Kinetics-400 weights)
-    float       TFLite on Galaxy S25 / S24 / S23, QNN DLC on S25
-    w8a8        TFLite and QNN DLC on S25
+    float       TFLite on Galaxy S25 / S24 / S23, QNN DLC and ONNX on S25
+    w8a8        TFLite, QNN DLC and ONNX on S25
     repeats     3 profile jobs per cell
 
 w8a8 calibration uses eight clips cut from the one video bundled with the models. That is
@@ -49,8 +49,10 @@ CELLS = (
     ("float", "TFLITE", "S24"),
     ("float", "TFLITE", "S23"),
     ("float", "QNN_DLC", "S25"),
+    ("float", "ONNX", "S25"),
     ("w8a8", "TFLITE", "S25"),
     ("w8a8", "QNN_DLC", "S25"),
+    ("w8a8", "ONNX", "S25"),
 )
 N_PROFILE = 3
 N_CALIBRATION = 8
