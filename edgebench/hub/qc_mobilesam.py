@@ -23,7 +23,9 @@ from typing import Any
 
 import onnx
 import qai_hub as hub
+import qai_hub_models
 import torch
+import yaml
 from onnx import shape_inference
 from qai_hub_models import Precision, TargetRuntime
 from qai_hub_models.models.mobilesam import Model
@@ -160,6 +162,24 @@ def submit() -> None:
     print("SUBMIT_DONE")
 
 
+def published() -> dict[str, float]:
+    """The encoder's float Galaxy S25 latencies in the installed package's perf.yaml, by runtime."""
+    perf = yaml.safe_load(
+        (
+            Path(qai_hub_models.__file__).parent / "models" / "mobilesam" / "perf.yaml"
+        ).read_text()
+    )
+    return {
+        r["runtime"].removeprefix("RUNTIME_"): r["metrics"][
+            "inference_time_milliseconds"
+        ]
+        for r in perf["performance_metrics"]
+        if r.get("component") == "encoder"
+        and r["device"] == "Samsung Galaxy S25"
+        and r["precision"] == "PRECISION_FLOAT"
+    }
+
+
 def collect(wait: bool) -> None:
     state = load_state()
     runs = []
@@ -195,7 +215,15 @@ def collect(wait: bool) -> None:
                     )[:6]
                 runs.append(row)
     OUT.write_text(
-        json.dumps({"device": DEVICE, "state": state, "runs": runs}, indent=1)
+        json.dumps(
+            {
+                "device": DEVICE,
+                "published_ms": published(),
+                "state": state,
+                "runs": runs,
+            },
+            indent=1,
+        )
     )
     for runtime in RUNTIMES:
         for variant in VARIANTS:

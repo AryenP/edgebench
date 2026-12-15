@@ -242,9 +242,9 @@ neighbouring frames stacked on channels. Equivalence: float64 unit tests against
 | PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | 0.248 (0.248–0.271) GPU | 3.034 (2.933–3.107) | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
 | PAD | 4-D, D in C (1, 1024, 56, 56) | Galaxy S25 | — | — | — | — |
 | ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | 2.005 (1.998–2.009) NPU | 2.151 (2.143–2.175) | — | 2.164 (2.142–2.170) |
-| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | 1.828 (1.824–1.872) NPU | 2.340 (2.271–2.402) | — | — |
+| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | 1.828 (1.824–1.872) NPU | 2.340 (2.271–2.402) | — | 2.413 (2.376–2.433) |
 | ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | 1.441 (1.441–1.448) NPU | 2.094 (2.089–2.182) | — | 2.097 (2.093–2.110) |
-| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | — | — | — | — |
+| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | 1.444 (1.443–1.448) NPU | 2.198 (2.193–2.231) | — | 2.298 (2.212–2.332) |
 
 Same number of elements in every layout. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). The op-layer columns give the compute unit the op ran on. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)
 <!-- END:table9 -->
@@ -271,7 +271,13 @@ TFLite, channel-last input, as in `Model.get_hub_compile_options`. AI Hub statis
 
 ### Table 11 — MobileSAM image encoder, TinyViT windows in rank 4
 <!-- BEGIN:table11 -->
-_not run_
+| Variant | TFLite | Change | QNN DLC | Change |
+|---|---|---|---|---|
+| Stock | 544.62 (541.61–545.25) | — | — | — |
+| Window partition in rank 4 (`windows`) | 543.88 (536.35–549.57) | 0.1% faster | 47.70 (46.82–47.92) | — |
+| MLP on the map, flatten after it (`mlp_on_map`) | — | — | — | — |
+
+Galaxy S25, float, 1024×1024 input, qai_hub_models 0.68.0 recipe; every variant's output is identical to stock ([`tinyvit_rank4.py`](edgebench/hub/tinyvit_rank4.py)). Published in perf.yaml for this device: TFLite 428.939 ms, QNN DLC 48.886 ms. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)
 <!-- END:table11 -->
 
 ## Qualcomm AI Hub jobs

@@ -352,17 +352,27 @@ def table10():
 
 
 def table11():
-    """MobileSAM image encoder: stock TinyViT vs window partition in rank 4."""
+    """MobileSAM image encoder: stock TinyViT vs the two `patch_tinyvit` options."""
     d = _load_raw("qc_mobilesam.json")
     if d is None:
         return "_not run_"
-    out = ["| Runtime | Stock | Rank-4 windows | Change |", "|---|---|---|---|"]
-    for rt in ("TFLITE", "QNN_DLC"):
-        a, b = (_qc_cell(d["runs"], variant=v, runtime=rt) for v in ("stock", "rank4"))
-        out.append(f"| {QC_RUNTIMES[rt]} | {f_lat(a)} | {f_lat(b)} | {_change(a, b)} |")
-    return "\n".join(out) + ("\n\nGalaxy S25, float, 1024×1024 input, qai_hub_models 0.68.0 recipe; the rank-4 variant applies "
-                             "[`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py), output identical to stock. " + QC_FOOT +
-                             " [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)")
+    labels = {"stock": "Stock", "rank4": "Window partition in rank 4 (`windows`)",
+              "mlpmap": "MLP on the map, flatten after it (`mlp_on_map`)"}
+    out = ["| Variant | TFLite | Change | QNN DLC | Change |", "|---|---|---|---|---|"]
+    base = {rt: _qc_cell(d["runs"], variant="stock", runtime=rt) for rt in ("TFLITE", "QNN_DLC")}
+    pm = d.get("published_ms", {})
+    pub = (" Published in perf.yaml for this device: " + ", ".join(f"{QC_RUNTIMES[k]} {pm[k]} ms" for k in ("TFLITE", "QNN_DLC") if k in pm)
+           + ".") if pm else ""
+    for v, label in labels.items():
+        if v not in d.get("state", {}):
+            continue
+        cells = []
+        for rt in ("TFLITE", "QNN_DLC"):
+            x = _qc_cell(d["runs"], variant=v, runtime=rt)
+            cells += [f_lat(x), DASH if v == "stock" else _change(base[rt], x)]
+        out.append(f"| {label} | " + " | ".join(cells) + " |")
+    return "\n".join(out) + ("\n\nGalaxy S25, float, 1024×1024 input, qai_hub_models 0.68.0 recipe; every variant's output is identical to stock "
+                             "([`tinyvit_rank4.py`](edgebench/hub/tinyvit_rank4.py))." + pub + " " + QC_FOOT + " [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)")
 
 
 def qc_finding():
