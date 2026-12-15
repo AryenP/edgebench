@@ -147,7 +147,7 @@ Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten var
 | Op | Layout | Device | Runtime | Op layer (ran on) | Whole model |
 |---|---|---|---|---|---|
 | PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | TFLite | 99.035 (96.539–100.552) (NPU) | 85.749 (84.546–86.863) |
-| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | TFLite, `--compute_unit cpu` | — | — |
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | TFLite, `--compute_unit cpu` | 0.414 (0.372–0.435) (CPU) | 0.364 (0.361–0.430) |
 | PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | QNN DLC | — | 91.293 (89.005–91.446) |
 | PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | TFLite | 97.328 (96.329–98.046) (NPU) | 93.046 (91.768–93.824) |
 | PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | QNN DLC | — | 93.475 (93.033–94.453) |
@@ -191,10 +191,16 @@ TFLite, channel-last input, as in `Model.get_hub_compile_options`. AI Hub statis
 
 ## Table 11: qai_hub_models MobileSAM encoder, rank-4 windows, Snapdragon via AI Hub
 
-| Variant | TFLite | Change | QNN DLC | Change |
-|---|---|---|---|---|
-| Stock | 544.62 (541.61–545.25) | — | 48.29 (47.82–49.34) | — |
-| Window partition in rank 4 (`windows`) | 543.88 (536.35–549.57) | 0.1% faster | 47.70 (46.82–47.92) | 1.2% faster |
-| MLP on the map, flatten after it (`mlp_on_map`) | — | — | — | — |
+| Device | Runtime | Published (perf.yaml) | Stock | Windows in rank 4 | MLP on the map | MLP on the map vs stock |
+|---|---|---|---|---|---|---|
+| Galaxy S25 | TFLite | 428.939 | 544.62 (541.61–545.25) | 543.88 (536.35–549.57) | 41.40 (41.22–41.57) | 13× faster |
+| Galaxy S25 | QNN DLC | 48.886 | 48.29 (47.82–49.34) | 47.70 (46.82–47.92) | 41.49 (41.40–42.23) | 14.1% faster |
+| Galaxy S25 | ONNX | 380.233 | — | — | — | — |
+| Galaxy S24 | TFLite | 490.256 | — | — | — | — |
+| Galaxy S24 | QNN DLC | 79.943 | — | — | — | — |
+| Galaxy S23 | TFLite | — | — | — | — | — |
+| Galaxy S23 | QNN DLC | — | — | — | — | — |
+| Galaxy S22 | TFLite | 195.122 | — | — | — | — |
+| Galaxy S22 | QNN DLC | 301.859 | — | — | — | — |
 
-Galaxy S25, float, 1024×1024 input, qai_hub_models 0.68.0 recipe; every variant's output is identical to stock ([`tinyvit_rank4.py`](edgebench/hub/tinyvit_rank4.py)). Published in perf.yaml for this device: TFLite 428.939 ms, QNN DLC 48.886 ms. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)
+Float, 1024×1024 input, qai_hub_models 0.68.0 recipe; the variants apply [`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py), whose PyTorch output differs from stock by at most 0.0. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)

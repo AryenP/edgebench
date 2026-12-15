@@ -353,23 +353,29 @@ def table11():
     d = _load_raw("qc_mobilesam.json")
     if d is None:
         return "_not run_"
-    labels = {"stock": "Stock", "rank4": "Window partition in rank 4 (`windows`)",
-              "mlpmap": "MLP on the map, flatten after it (`mlp_on_map`)"}
-    out = ["| Variant | TFLite | Change | QNN DLC | Change |", "|---|---|---|---|---|"]
-    base = {rt: _qc_cell(d["runs"], variant="stock", runtime=rt) for rt in ("TFLITE", "QNN_DLC")}
-    pm = d.get("published_ms", {})
-    pub = (" Published in perf.yaml for this device: " + ", ".join(f"{QC_RUNTIMES[k]} {pm[k]} ms" for k in ("TFLITE", "QNN_DLC") if k in pm)
-           + ".") if pm else ""
-    for v, label in labels.items():
-        if v not in d.get("state", {}):
-            continue
-        cells = []
-        for rt in ("TFLITE", "QNN_DLC"):
-            x = _qc_cell(d["runs"], variant=v, runtime=rt)
-            cells += [f_lat(x), DASH if v == "stock" else _change(base[rt], x)]
-        out.append(f"| {label} | " + " | ".join(cells) + " |")
-    return "\n".join(out) + ("\n\nGalaxy S25, float, 1024×1024 input, qai_hub_models 0.68.0 recipe; every variant's output is identical to stock "
-                             "([`tinyvit_rank4.py`](edgebench/hub/tinyvit_rank4.py))." + pub + " " + QC_FOOT + " [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)")
+    pub = d.get("published_ms", {})
+    devices = {"S25": "Galaxy S25", "S24": "Galaxy S24", "S23": "Galaxy S23", "S22": "Galaxy S22"}
+    out = ["| Device | Runtime | Published (perf.yaml) | Stock | Windows in rank 4 | MLP on the map | MLP on the map vs stock |",
+           "|---|---|---|---|---|---|---|"]
+    for dev, dlabel in devices.items():
+        for rt in ("TFLITE", "QNN_DLC", "ONNX"):
+            cells = {v: _qc_cell(d["runs"], variant=v, runtime=rt, device=dev) for v in ("stock", "rank4", "mlpmap")}
+            expected = any(r["runtime"] == rt and r["device"] == dev for r in d["runs"])
+            if not expected:
+                continue
+            p_ms = pub.get(dev, {}).get(rt)
+            out.append(f"| {dlabel} | {QC_RUNTIMES[rt]} | {p_ms if p_ms is not None else DASH} | {f_lat(cells['stock'])} | "
+                       f"{f_lat(cells['rank4'])} | {f_lat(cells['mlpmap'])} | {_change(cells['stock'], cells['mlpmap'])} |")
+    eq = d.get("state", {}).get("mlpmap", {}).get("max_abs_diff_vs_stock")
+    outputs = d.get("outputs", {})
+    ondev = "; ".join(f"{QC_RUNTIMES[k.split('.')[0]]} on {devices[k.split('.')[1]]}: cosine similarity of the image embeddings "
+                      f"{v['cosine_stock_vs_mlpmap']:.6f}, largest difference {v['max_abs_diff_stock_vs_mlpmap']:.2g}"
+                      for k, v in outputs.items())
+    return "\n".join(out) + ("\n\nFloat, 1024×1024 input, qai_hub_models 0.68.0 recipe; the variants apply "
+                             "[`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py)"
+                             + (f", whose PyTorch output differs from stock by at most {eq}" if eq is not None else "") + "."
+                             + (f" On-device stock vs MLP on the map, bundled image: {ondev}." if ondev else "")
+                             + " " + QC_FOOT + " [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)")
 
 
 def qc_finding():
@@ -411,7 +417,31 @@ def qc_finding():
                  for k, v in focus["summary_min_ms"].items() if ".stock." in k]
         text += (f" The same check on Qualcomm's YOLOX recipe found a smaller {min(gains):.1f}–{max(gains):.1f}% gain from "
                  "running the Focus stem as a conv (Table 10).")
-    return text
+    return text + mobilesam_finding()
+
+
+def mobilesam_finding():
+    """Item 8 of 'What it found', from qc_mobilesam.json and the two Galaxy S25 TFLite profiles."""
+    d = _load_raw("qc_mobilesam.json")
+    profiles = {v: _load_raw(f"qc_mobilesam_{v}_tflite_s25_profile.json") for v in ("stock", "mlpmap")}
+    if d is None or None in profiles.values():
+        return ""
+    cell = {(v, rt): _qc_cell(d["runs"], variant=v, runtime=rt, device="S25") for v in ("stock", "mlpmap") for rt in ("TFLITE", "QNN_DLC")}
+    if None in cell.values():
+        return ""
+
+    def ms(v, kind):
+        return sum(x["execution_time"] for x in profiles[v]["execution_detail"] if x["type"] == kind) / 1000
+
+    total = sum(x["execution_time"] for x in profiles["stock"]["execution_detail"]) / 1000
+    hot = ms("stock", "RESHAPE") + ms("stock", "FULLY_CONNECTED")
+    speedup = cell["stock", "TFLITE"]["med"] / cell["mlpmap", "TFLITE"]["med"]
+    return (f"\n8. **Qualcomm's Segment Anything encoder runs {speedup:.0f}× faster on TFLite, and faster on QNN DLC too, after an exact rewrite.** "
+            f"In qai_hub_models' MobileSAM encoder on TFLite, RESHAPE and FULLY_CONNECTED layers take {hot:.0f} of {total:.0f} ms of "
+            "layer time: two reshapes that flatten a depthwise conv output, and MLP Linear layers fed rank-3 input. Running each "
+            "TinyViT block's MLP on the (B, H, W, C) map and flattening after it (same outputs) takes Galaxy S25 TFLite from "
+            f"{cell['stock', 'TFLITE']['med']:.0f} to {cell['mlpmap', 'TFLITE']['med']:.1f} ms and QNN DLC from "
+            f"{cell['stock', 'QNN_DLC']['med']:.1f} to {cell['mlpmap', 'QNN_DLC']['med']:.1f} ms (Table 11).")
 
 
 def table0(df):
