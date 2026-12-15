@@ -234,6 +234,148 @@ def table7(df, model="lraspp_mnv3"):
                     f"optimization disabled (S1 p50 {f_lat(lat(df, model, 'ort_trt', 'int8', 'entropy_noopt'))} ms); see Known issues.")
     return "\n".join(out) + "\n\n" + " ".join(foot)
 
+QC_MODELS = {"resnet_2plus1d": "ResNet-(2+1)D", "resnet_mixed": "ResNet-Mixed", "resnet_3d": "ResNet-3D"}
+QC_RUNTIMES = {"TFLITE": "TFLite", "QNN_DLC": "QNN DLC", "ONNX": "ONNX", "tflite": "TFLite", "qnn_dlc": "QNN DLC"}
+QC_DEVICES = {"S25": "Galaxy S25", "S24": "Galaxy S24", "S23": "Galaxy S23"}
+QC_FOOT = ("AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. "
+           "Job IDs are in the linked JSON.")
+
+
+def _load_raw(name):
+    p = Path("results/raw") / name
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def _qc_cell(runs, value=lambda r: r["min_ms"], **match):
+    v = sorted(value(r) for r in runs if "min_ms" in r and all(r.get(k) == x for k, x in match.items()))
+    return {"med": float(np.median(v)), "lo": v[0], "hi": v[-1], "dropped": 0} if len(v) >= 3 else None
+
+
+def _change(a, b):
+    """Stock time a, changed time b: '22× faster', '8.9% faster', '3.0% slower' or '2.74× slower'."""
+    if a is None or b is None:
+        return DASH
+    r = a["med"] / b["med"]
+    if r >= 10:
+        return f"{r:.0f}× faster"
+    if r >= 1.5:
+        return f"{r:.1f}× faster"
+    if r >= 1:
+        return f"{(1 - 1 / r) * 100:.1f}% faster"
+    return f"{(1 / r - 1) * 100:.1f}% slower" if 1 / r < 1.5 else f"{1 / r:.2f}× slower"
+
+
+QC_VIDEO_CELLS = [("float", "TFLITE", "S25"), ("float", "TFLITE", "S24"), ("float", "TFLITE", "S23"), ("w8a8", "TFLITE", "S25"),
+                  ("float", "QNN_DLC", "S25"), ("w8a8", "QNN_DLC", "S25"), ("float", "ONNX", "S25"), ("w8a8", "ONNX", "S25")]
+
+
+def table8():
+    """qai_hub_models video classifiers: stock vs every Conv3d run as a Conv2d on (T, C, H, W)."""
+    d = _load_raw("qc_video_matrix.json")
+    if d is None:
+        return "_not run_"
+    out = ["| Model | Precision | Runtime | Device | Stock | Conv3d as Conv2d | Change |", "|---|---|---|---|---|---|---|"]
+    for m, label in QC_MODELS.items():
+        for prec, rt, dev in QC_VIDEO_CELLS:
+            a = _qc_cell(d["runs"], model=m, variant="stock", precision=prec, runtime=rt, device=dev)
+            b = _qc_cell(d["runs"], model=m, variant="conv2d", precision=prec, runtime=rt, device=dev)
+            out.append(f"| {label} | {prec} | {QC_RUNTIMES[rt]} | {QC_DEVICES[dev]} | {f_lat(a)} | {f_lat(b)} | {_change(a, b)} |")
+    return "\n".join(out) + ("\n\nEach model exported with its own qai_hub_models 0.68.0 recipe; the rewritten variant wraps the network in "
+                             "`VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights. " + QC_FOOT +
+                             " [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)")
+
+
+def table9():
+    """One PAD / ADD on the same data as a rank-5 or a rank-4 tensor."""
+    d = _load_raw("qc_rank5_ops.json")
+    if d is None:
+        return "_not run_"
+    devs = ["S25", "S24"]
+    hdr = ["Op", "Rank"] + [f"TFLite op layer, {QC_DEVICES[k]}" for k in devs] + [f"QNN DLC whole model, {QC_DEVICES[k]}" for k in devs]
+    out = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
+    for op in ("pad", "add"):
+        for rank in (5, 4):
+            cellname = f"{op}{rank}d"
+            layer = [_qc_cell(d["runs"], value=lambda r, o=op.upper(): max(t for typ, _, t in r["layers"] if typ == o),
+                              cell=cellname, runtime="tflite", device=k) for k in devs]
+            whole = [_qc_cell(d["runs"], cell=cellname, runtime="qnn_dlc", device=k) for k in devs]
+            out.append(f"| {op.upper()} | {rank} | " + " | ".join(f_lat(x, 3) for x in layer + whole) + " |")
+    return "\n".join(out) + ("\n\nRank 5: (1, 64, 16, 56, 56); rank 4: (16, 64, 56, 56), the same bytes. Channel-last input and output, so the "
+                             "compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). " + QC_FOOT +
+                             " [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)")
+
+
+def table10():
+    """Focus stem vs equivalent 2x2 stride-2 conv, with qai_hub_models' own YOLOX recipe (TFLite)."""
+    d = _load_raw("qc_focus_matrix.json")
+    if d is None:
+        return "_not run_"
+    sm = d["summary_min_ms"]
+    out = ["| Model | Precision | Device | Stock Focus | Focus as conv | Change |", "|---|---|---|---|---|---|"]
+    for m in ("yolox_s", "yolox_m"):
+        for prec in ("float", "w8a8"):
+            for dev in ("S25", "S24", "S23"):
+                a, b = (sm.get(f"{m}.{v}.{prec}.{dev}") for v in ("stock", "focusconv"))
+                a, b = ({"med": x["median_of_runs"], "lo": x["min"], "hi": x["max"], "dropped": 0} if x else None for x in (a, b))
+                out.append(f"| {m} | {prec} | {QC_DEVICES[dev]} | {f_lat(a)} | {f_lat(b)} | {_change(a, b)} |")
+    return "\n".join(out) + ("\n\nTFLite, channel-last input, as in `Model.get_hub_compile_options`. " + QC_FOOT +
+                             " [`qc_focus_matrix.json`](results/raw/qc_focus_matrix.json); reported as "
+                             "[qualcomm/ai-hub-models#386](https://github.com/qualcomm/ai-hub-models/issues/386).")
+
+
+def table11():
+    """MobileSAM image encoder: stock TinyViT vs window partition in rank 4."""
+    d = _load_raw("qc_mobilesam.json")
+    if d is None:
+        return "_not run_"
+    out = ["| Runtime | Stock | Rank-4 windows | Change |", "|---|---|---|---|"]
+    for rt in ("TFLITE", "QNN_DLC"):
+        a, b = (_qc_cell(d["runs"], variant=v, runtime=rt) for v in ("stock", "rank4"))
+        out.append(f"| {QC_RUNTIMES[rt]} | {f_lat(a)} | {f_lat(b)} | {_change(a, b)} |")
+    return "\n".join(out) + ("\n\nGalaxy S25, float, 1024×1024 input, qai_hub_models 0.68.0 recipe; the rank-4 variant applies "
+                             "[`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py), output identical to stock. " + QC_FOOT +
+                             " [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)")
+
+
+def qc_finding():
+    """'What it found' item for the qai_hub_models work, built from the same JSON files as Tables 8 and 10."""
+    d, audit, focus = (_load_raw(n) for n in ("qc_video_matrix.json", "qc_video_matrix_r2p1d_stock_tflite_s25_pads.json",
+                                              "qc_focus_matrix.json"))
+    if d is None or audit is None:
+        return ""
+
+    def speedups(prec, rt, devs):
+        out = []
+        for m in QC_MODELS:
+            for dev in devs:
+                a = _qc_cell(d["runs"], model=m, variant="stock", precision=prec, runtime=rt, device=dev)
+                b = _qc_cell(d["runs"], model=m, variant="conv2d", precision=prec, runtime=rt, device=dev)
+                if a and b:
+                    out.append(a["med"] / b["med"])
+        return out
+
+    fl, q8 = speedups("float", "TFLITE", ["S25", "S24", "S23"]), speedups("w8a8", "TFLITE", ["S25"])
+    if not fl:
+        return ""
+    ops = audit["ops_by_type_and_rank"]
+    rank5 = sum(v for k, v in ops.items() if k.endswith("@5"))
+    ns = [x["ns_per_output_element"] for x in audit["pads"]]
+    w8 = f", and {min(q8):.0f}–{max(q8):.0f}× faster in w8a8 on Galaxy S25" if q8 else ""
+    text = ("7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** "
+            f"In qai_hub_models' ResNet-(2+1)D compiled for TFLite, {rank5} of {sum(ops.values())} ops run on rank-5 tensors, "
+            f"and each rank-5 `PAD` costs {min(ns):.0f}–{max(ns):.0f} ns per output element "
+            "([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json)). Running each `Conv3d` as one `Conv2d` "
+            "over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite "
+            f"{min(fl):.0f}–{max(fl):.0f}× faster in float on Galaxy S25 / S24 / S23{w8} (Table 8). QNN DLC gets slower "
+            "with the rewritten graph, so it is a TFLite-only change.")
+    if focus:
+        gains = [(1 - focus["summary_min_ms"][k.replace(".stock.", ".focusconv.")]["median_of_runs"] / v["median_of_runs"]) * 100
+                 for k, v in focus["summary_min_ms"].items() if ".stock." in k]
+        text += (f" The same check on Qualcomm's YOLOX recipe found a smaller {min(gains):.1f}–{max(gains):.1f}% gain from "
+                 "running the Focus stem as a conv (Table 10).")
+    return text
+
+
 def table0(df):
     """Headline: one row per step of the optimisation path."""
     base = lat(df, "yolox_s", "torch_eager", "fp32")
@@ -275,7 +417,11 @@ def main():
              "\n## Table 5: LRASPP-MobileNetV3-Large (fallback segmentation model), RTX 4070, batch 1, 520×520\n",
              table1(df, "lraspp_mnv3", ("mIoU", "mF1"), None, head=False),
              "\n## Table 6: measurement scopes, YOLOX-s, TensorRT 10, batch 1\n", table6(df),
-             "\n## Table 7: INT8 ablations, LRASPP-MobileNetV3-Large, TensorRT 10, batch 1\n", table7(df)]
+             "\n## Table 7: INT8 ablations, LRASPP-MobileNetV3-Large, TensorRT 10, batch 1\n", table7(df),
+             "\n## Table 8: qai_hub_models video classifiers, Conv3d as Conv2d, Snapdragon via AI Hub\n", table8(),
+             "\n## Table 9: one rank-5 op vs the same data as rank 4, Snapdragon via AI Hub\n", table9(),
+             "\n## Table 10: qai_hub_models YOLOX, Focus stem as a conv, Snapdragon via AI Hub\n", table10(),
+             "\n## Table 11: qai_hub_models MobileSAM encoder, rank-4 windows, Snapdragon via AI Hub\n", table11()]
     Path("results/tables.md").write_text("\n".join(parts) + "\n")
     print("\n".join(parts))
 

@@ -110,3 +110,68 @@ All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (fro
 | INT8, QAT graph as trained, squeeze-excite unquantized | 68.46 | 79.92 | -0.64 | 1.42 (1.42–1.42) | 32.5% | 74 / 0 / 150 |
 
 QAT = 3 epochs of self-distillation from the FP32 model on VOC JPEGs outside the validation set (no labels used); validation mIoU was only used for reporting. ORT TensorRT EP on the INT8 entropy file: mIoU 0.04 with ORT defaults, 64.99 with ORT graph optimization disabled (S1 p50 1.41 (0.98–1.43) ms); see Known issues.
+
+## Table 8: qai_hub_models video classifiers, Conv3d as Conv2d, Snapdragon via AI Hub
+
+| Model | Precision | Runtime | Device | Stock | Conv3d as Conv2d | Change |
+|---|---|---|---|---|---|---|
+| ResNet-(2+1)D | float | TFLite | Galaxy S25 | 249.19 (245.13–249.87) | 11.56 (11.45–11.66) | 22× faster |
+| ResNet-(2+1)D | float | TFLite | Galaxy S24 | 235.28 (234.08–247.98) | 15.32 (15.27–15.59) | 15× faster |
+| ResNet-(2+1)D | float | TFLite | Galaxy S23 | 338.38 (335.67–339.86) | 20.79 (20.33–20.87) | 16× faster |
+| ResNet-(2+1)D | w8a8 | TFLite | Galaxy S25 | 496.83 (492.62–497.32) | 2.75 (2.75–2.76) | 180× faster |
+| ResNet-(2+1)D | float | QNN DLC | Galaxy S25 | 7.08 (7.08–7.09) | 11.82 (11.64–11.84) | 1.67× slower |
+| ResNet-(2+1)D | w8a8 | QNN DLC | Galaxy S25 | 2.20 (2.19–2.23) | 6.02 (6.01–6.05) | 2.74× slower |
+| ResNet-(2+1)D | float | ONNX | Galaxy S25 | — | — | — |
+| ResNet-(2+1)D | w8a8 | ONNX | Galaxy S25 | — | — | — |
+| ResNet-Mixed | float | TFLite | Galaxy S25 | 177.70 (172.21–177.71) | 8.42 (8.41–8.43) | 21× faster |
+| ResNet-Mixed | float | TFLite | Galaxy S24 | 201.79 (200.04–203.91) | 9.82 (9.82–9.82) | 21× faster |
+| ResNet-Mixed | float | TFLite | Galaxy S23 | 247.05 (246.74–256.94) | 13.19 (13.15–13.26) | 19× faster |
+| ResNet-Mixed | w8a8 | TFLite | Galaxy S25 | 327.93 (327.87–328.65) | 2.19 (2.19–2.19) | 150× faster |
+| ResNet-Mixed | float | QNN DLC | Galaxy S25 | 7.47 (7.47–7.48) | 7.67 (7.66–7.68) | 2.6% slower |
+| ResNet-Mixed | w8a8 | QNN DLC | Galaxy S25 | 2.18 (2.18–2.19) | 3.51 (3.49–3.51) | 1.61× slower |
+| ResNet-Mixed | float | ONNX | Galaxy S25 | — | — | — |
+| ResNet-Mixed | w8a8 | ONNX | Galaxy S25 | — | — | — |
+| ResNet-3D | float | TFLite | Galaxy S25 | 163.74 (162.51–164.85) | 10.75 (10.75–10.75) | 15× faster |
+| ResNet-3D | float | TFLite | Galaxy S24 | 170.82 (162.25–171.10) | 13.90 (13.60–14.05) | 12× faster |
+| ResNet-3D | float | TFLite | Galaxy S23 | 230.10 (227.53–231.73) | 19.34 (19.18–19.48) | 12× faster |
+| ResNet-3D | w8a8 | TFLite | Galaxy S25 | 134.83 (134.17–135.63) | 2.78 (2.77–2.79) | 48× faster |
+| ResNet-3D | float | QNN DLC | Galaxy S25 | 7.61 (7.61–7.61) | 10.48 (10.47–10.49) | 37.8% slower |
+| ResNet-3D | w8a8 | QNN DLC | Galaxy S25 | 2.34 (2.34–2.34) | — | — |
+| ResNet-3D | float | ONNX | Galaxy S25 | — | — | — |
+| ResNet-3D | w8a8 | ONNX | Galaxy S25 | — | — | — |
+
+Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten variant wraps the network in `VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)
+
+## Table 9: one rank-5 op vs the same data as rank 4, Snapdragon via AI Hub
+
+| Op | Rank | TFLite op layer, Galaxy S25 | TFLite op layer, Galaxy S24 | QNN DLC whole model, Galaxy S25 | QNN DLC whole model, Galaxy S24 |
+|---|---|---|---|---|---|
+| PAD | 5 | — | — | — | — |
+| PAD | 4 | — | — | — | — |
+| ADD | 5 | — | — | — | — |
+| ADD | 4 | — | — | — | — |
+
+Rank 5: (1, 64, 16, 56, 56); rank 4: (16, 64, 56, 56), the same bytes. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)
+
+## Table 10: qai_hub_models YOLOX, Focus stem as a conv, Snapdragon via AI Hub
+
+| Model | Precision | Device | Stock Focus | Focus as conv | Change |
+|---|---|---|---|---|---|
+| yolox_s | float | Galaxy S25 | 3.78 (3.78–3.80) | 3.45 (3.44–3.45) | 8.9% faster |
+| yolox_s | float | Galaxy S24 | 4.92 (4.90–4.92) | 4.44 (4.43–4.45) | 9.7% faster |
+| yolox_s | float | Galaxy S23 | 6.11 (6.10–6.11) | 6.01 (6.01–6.02) | 1.5% faster |
+| yolox_s | w8a8 | Galaxy S25 | 1.15 (1.15–1.15) | 1.11 (1.11–1.11) | 3.0% faster |
+| yolox_s | w8a8 | Galaxy S24 | 1.58 (1.58–1.58) | 1.54 (1.53–1.55) | 2.3% faster |
+| yolox_s | w8a8 | Galaxy S23 | 2.35 (2.34–2.35) | 2.30 (2.29–2.30) | 2.1% faster |
+| yolox_m | float | Galaxy S25 | 7.51 (7.51–7.53) | 7.33 (7.32–7.35) | 2.4% faster |
+| yolox_m | float | Galaxy S24 | 9.81 (9.79–9.81) | 9.50 (9.48–9.50) | 3.2% faster |
+| yolox_m | float | Galaxy S23 | 13.09 (13.08–13.17) | 12.61 (12.57–12.66) | 3.7% faster |
+| yolox_m | w8a8 | Galaxy S25 | 2.28 (2.26–2.28) | 2.25 (2.24–2.25) | 1.6% faster |
+| yolox_m | w8a8 | Galaxy S24 | 2.96 (2.95–2.96) | 2.92 (2.91–2.92) | 1.4% faster |
+| yolox_m | w8a8 | Galaxy S23 | 4.23 (4.23–4.28) | 4.17 (4.17–4.18) | 1.4% faster |
+
+TFLite, channel-last input, as in `Model.get_hub_compile_options`. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_focus_matrix.json`](results/raw/qc_focus_matrix.json); reported as [qualcomm/ai-hub-models#386](https://github.com/qualcomm/ai-hub-models/issues/386).
+
+## Table 11: qai_hub_models MobileSAM encoder, rank-4 windows, Snapdragon via AI Hub
+
+_not run_

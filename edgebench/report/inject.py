@@ -3,6 +3,8 @@ markers, so no number in the docs is typed by hand."""
 import re
 from pathlib import Path
 
+from edgebench.report.tables import qc_finding
+
 
 def sections():
     txt = Path("results/tables.md").read_text()
@@ -10,6 +12,7 @@ def sections():
     for m in re.finditer(r"## Table (\d+)[^\n]*\n(.*?)(?=\n## Table |\Z)", txt, re.S):
         out[f"table{m.group(1)}"] = m.group(2).strip()
     out["hubjobs"] = hub_jobs()
+    out["qcfinding"] = qc_finding()
     return out
 
 
