@@ -1,0 +1,5818 @@
+{
+ "qai_hub": "0.56.0",
+ "device": "Samsung Galaxy S25 (Family)",
+ "equivalence": {
+  "conv2d": {
+   "max_abs_diff_probs": 4.172325134277344e-07,
+   "max_abs_diff_logits": 6.67572021484375e-06,
+   "logit_abs_max": 13.94835376739502,
+   "top1_same": true
+  },
+  "pad4d": {
+   "max_abs_diff_probs": 0.0,
+   "max_abs_diff_logits": 0.0,
+   "logit_abs_max": 13.94835376739502,
+   "top1_same": true
+  },
+  "shiftcat": {
+   "max_abs_diff_probs": 8.046627044677734e-07,
+   "max_abs_diff_logits": 3.814697265625e-06,
+   "logit_abs_max": 13.94835376739502,
+   "top1_same": true
+  },
+  "shiftsum": {
+   "max_abs_diff_probs": 3.725290298461914e-07,
+   "max_abs_diff_logits": 2.86102294921875e-06,
+   "logit_abs_max": 13.94835376739502,
+   "top1_same": true
+  },
+  "cat_n4": {
+   "max_abs_diff_probs": 8.046627044677734e-07,
+   "max_abs_diff_logits": 3.814697265625e-06,
+   "logit_abs_max": 13.94835376739502,
+   "top1_same": true
+  },
+  "padslice_n4": {
+   "max_abs_diff_probs": 3.725290298461914e-07,
+   "max_abs_diff_logits": 2.86102294921875e-06,
+   "logit_abs_max": 13.94835376739502,
+   "top1_same": true
+  },
+  "dilated_n4": {
+   "max_abs_diff_probs": 4.172325134277344e-07,
+   "max_abs_diff_logits": 6.67572021484375e-06,
+   "logit_abs_max": 13.94835376739502,
+   "top1_same": true
+  }
+ },
+ "options": {
+  "stock": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "conv2d": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "pad4d": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "shiftcat": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "shiftsum": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "cat_n4": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "padslice_n4": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "dilated_n4": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  }
+ },
+ "compile_failed": {
+  "stock": {},
+  "conv2d": {},
+  "pad4d": {},
+  "shiftcat": {},
+  "shiftsum": {},
+  "cat_n4": {},
+  "padslice_n4": {},
+  "dilated_n4": {}
+ },
+ "runs": [
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jgjjewx7g",
+   "status": "SUCCESS",
+   "min_ms": 242.648,
+   "p50_ms": 249.8945,
+   "peak_mem_mb": 189.743104,
+   "layers": {
+    "NPU": 95
+   },
+   "time_by_type": [
+    [
+     "PAD",
+     0.828
+    ],
+    [
+     "ADD",
+     0.108
+    ],
+    [
+     "CONV_3D",
+     0.05
+    ],
+    [
+     "SUB",
+     0.014
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ],
+    [
+     "MEAN",
+     0.0
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "PAD": 7,
+    "CONV_3D": 37,
+    "ADD": 45,
+    "RESHAPE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "jpejkl975",
+   "status": "SUCCESS",
+   "min_ms": 244.922,
+   "p50_ms": 251.2495,
+   "peak_mem_mb": 177.659904,
+   "layers": {
+    "NPU": 95
+   },
+   "time_by_type": [
+    [
+     "PAD",
+     0.83
+    ],
+    [
+     "ADD",
+     0.106
+    ],
+    [
+     "CONV_3D",
+     0.049
+    ],
+    [
+     "SUB",
+     0.013
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ],
+    [
+     "MEAN",
+     0.0
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "PAD": 7,
+    "CONV_3D": 37,
+    "ADD": 45,
+    "RESHAPE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jgz1r4ezp",
+   "status": "SUCCESS",
+   "min_ms": 244.293,
+   "p50_ms": 255.1435,
+   "peak_mem_mb": 251.387904,
+   "layers": {
+    "NPU": 95
+   },
+   "time_by_type": [
+    [
+     "PAD",
+     0.831
+    ],
+    [
+     "ADD",
+     0.106
+    ],
+    [
+     "CONV_3D",
+     0.049
+    ],
+    [
+     "SUB",
+     0.013
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ],
+    [
+     "MEAN",
+     0.0
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "PAD": 7,
+    "CONV_3D": 37,
+    "ADD": 45,
+    "RESHAPE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "stock",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "j5wjq1ozg",
+   "status": "SUCCESS",
+   "min_ms": 7.089,
+   "p50_ms": 7.2125,
+   "peak_mem_mb": 140.906496,
+   "layers": {
+    "NPU": 88
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/5/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/0/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 1,
+    "/model/stem/0/Conv": 1,
+    "/model/stem/2/Relu": 1,
+    "/model/stem/3/Conv": 1,
+    "/model/stem/5/Relu": 1,
+    "/model/layer1/0/conv1/0/0/Conv": 1,
+    "/model/layer1/0/conv1/0/2/Relu": 1,
+    "/model/layer1/0/conv1/0/3/Conv": 1,
+    "/model/layer1/0/conv1/2/Relu": 1,
+    "/model/layer1/0/conv2/0/0/Conv": 1,
+    "/model/layer1/0/conv2/0/2/Relu": 1,
+    "/model/layer1/0/conv2/0/3/Conv": 1,
+    "/model/layer1/0/Add": 1,
+    "/model/layer1/0/relu/Relu": 1,
+    "/model/layer1/1/conv1/0/0/Conv": 1,
+    "/model/layer1/1/conv1/0/2/Relu": 1,
+    "/model/layer1/1/conv1/0/3/Conv": 1,
+    "/model/layer1/1/conv1/2/Relu": 1,
+    "/model/layer1/1/conv2/0/0/Conv": 1,
+    "/model/layer1/1/conv2/0/2/Relu": 1,
+    "/model/layer1/1/conv2/0/3/Conv": 1,
+    "/model/layer1/1/Add": 1,
+    "/model/layer1/1/relu/Relu": 1,
+    "/model/layer2/0/downsample/0/Conv": 1,
+    "/model/layer2/0/conv1/0/0/Conv": 1,
+    "/model/layer2/0/conv1/0/2/Relu": 1,
+    "/model/layer2/0/conv1/0/3/Conv": 1,
+    "/model/layer2/0/conv1/2/Relu": 1,
+    "/model/layer2/0/conv2/0/0/Conv": 1,
+    "/model/layer2/0/conv2/0/2/Relu": 1,
+    "/model/layer2/0/conv2/0/3/Conv": 1,
+    "/model/layer2/0/Add": 1,
+    "/model/layer2/0/relu/Relu": 1,
+    "/model/layer2/1/conv1/0/0/Conv": 1,
+    "/model/layer2/1/conv1/0/2/Relu": 1,
+    "/model/layer2/1/conv1/0/3/Conv": 1,
+    "/model/layer2/1/conv1/2/Relu": 1,
+    "/model/layer2/1/conv2/0/0/Conv": 1,
+    "/model/layer2/1/conv2/0/2/Relu": 1,
+    "/model/layer2/1/conv2/0/3/Conv": 1,
+    "/model/layer2/1/Add": 1,
+    "/model/layer2/1/relu/Relu": 1,
+    "/model/layer3/0/downsample/0/Conv": 1,
+    "/model/layer3/0/conv1/0/0/Conv": 1,
+    "/model/layer3/0/conv1/0/2/Relu": 1,
+    "/model/layer3/0/conv1/0/3/Conv": 1,
+    "/model/layer3/0/conv1/2/Relu": 1,
+    "/model/layer3/0/conv2/0/0/Conv": 1,
+    "/model/layer3/0/conv2/0/2/Relu": 1,
+    "/model/layer3/0/conv2/0/3/Conv": 1,
+    "/model/layer3/0/Add": 1,
+    "/model/layer3/0/relu/Relu": 1,
+    "/model/layer3/1/conv1/0/0/Conv": 1,
+    "/model/layer3/1/conv1/0/2/Relu": 1,
+    "/model/layer3/1/conv1/0/3/Conv": 1,
+    "/model/layer3/1/conv1/2/Relu": 1,
+    "/model/layer3/1/conv2/0/0/Conv": 1,
+    "/model/layer3/1/conv2/0/2/Relu": 1,
+    "/model/layer3/1/conv2/0/3/Conv": 1,
+    "/model/layer3/1/Add": 1,
+    "/model/layer3/1/relu/Relu": 1,
+    "/model/layer4/0/downsample/0/Conv": 1,
+    "/model/layer4/0/conv1/0/0/Conv": 1,
+    "/model/layer4/0/conv1/0/2/Relu": 1,
+    "/model/layer4/0/conv1/0/3/Conv": 1,
+    "/model/layer4/0/conv1/2/Relu": 1,
+    "/model/layer4/0/conv2/0/0/Conv": 1,
+    "/model/layer4/0/conv2/0/2/Relu": 1,
+    "/model/layer4/0/conv2/0/3/Conv": 1,
+    "/model/layer4/0/Add": 1,
+    "/model/layer4/0/relu/Relu": 1,
+    "/model/layer4/1/conv1/0/0/Conv": 1,
+    "/model/layer4/1/conv1/0/2/Relu": 1,
+    "/model/layer4/1/conv1/0/3/Conv": 1,
+    "/model/layer4/1/conv1/2/Relu": 1,
+    "/model/layer4/1/conv2/0/0/Conv": 1,
+    "/model/layer4/1/conv2/0/2/Relu": 1,
+    "/model/layer4/1/conv2/0/3/Conv": 1,
+    "/model/layer4/1/Add": 1,
+    "/model/layer4/1/relu/Relu": 1,
+    "Transpose": 1,
+    "/model/avgpool/Reshape": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "stock",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "jg96wxvqg",
+   "status": "SUCCESS",
+   "min_ms": 7.104,
+   "p50_ms": 7.287,
+   "peak_mem_mb": 152.031232,
+   "layers": {
+    "NPU": 88
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/5/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/0/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 1,
+    "/model/stem/0/Conv": 1,
+    "/model/stem/2/Relu": 1,
+    "/model/stem/3/Conv": 1,
+    "/model/stem/5/Relu": 1,
+    "/model/layer1/0/conv1/0/0/Conv": 1,
+    "/model/layer1/0/conv1/0/2/Relu": 1,
+    "/model/layer1/0/conv1/0/3/Conv": 1,
+    "/model/layer1/0/conv1/2/Relu": 1,
+    "/model/layer1/0/conv2/0/0/Conv": 1,
+    "/model/layer1/0/conv2/0/2/Relu": 1,
+    "/model/layer1/0/conv2/0/3/Conv": 1,
+    "/model/layer1/0/Add": 1,
+    "/model/layer1/0/relu/Relu": 1,
+    "/model/layer1/1/conv1/0/0/Conv": 1,
+    "/model/layer1/1/conv1/0/2/Relu": 1,
+    "/model/layer1/1/conv1/0/3/Conv": 1,
+    "/model/layer1/1/conv1/2/Relu": 1,
+    "/model/layer1/1/conv2/0/0/Conv": 1,
+    "/model/layer1/1/conv2/0/2/Relu": 1,
+    "/model/layer1/1/conv2/0/3/Conv": 1,
+    "/model/layer1/1/Add": 1,
+    "/model/layer1/1/relu/Relu": 1,
+    "/model/layer2/0/downsample/0/Conv": 1,
+    "/model/layer2/0/conv1/0/0/Conv": 1,
+    "/model/layer2/0/conv1/0/2/Relu": 1,
+    "/model/layer2/0/conv1/0/3/Conv": 1,
+    "/model/layer2/0/conv1/2/Relu": 1,
+    "/model/layer2/0/conv2/0/0/Conv": 1,
+    "/model/layer2/0/conv2/0/2/Relu": 1,
+    "/model/layer2/0/conv2/0/3/Conv": 1,
+    "/model/layer2/0/Add": 1,
+    "/model/layer2/0/relu/Relu": 1,
+    "/model/layer2/1/conv1/0/0/Conv": 1,
+    "/model/layer2/1/conv1/0/2/Relu": 1,
+    "/model/layer2/1/conv1/0/3/Conv": 1,
+    "/model/layer2/1/conv1/2/Relu": 1,
+    "/model/layer2/1/conv2/0/0/Conv": 1,
+    "/model/layer2/1/conv2/0/2/Relu": 1,
+    "/model/layer2/1/conv2/0/3/Conv": 1,
+    "/model/layer2/1/Add": 1,
+    "/model/layer2/1/relu/Relu": 1,
+    "/model/layer3/0/downsample/0/Conv": 1,
+    "/model/layer3/0/conv1/0/0/Conv": 1,
+    "/model/layer3/0/conv1/0/2/Relu": 1,
+    "/model/layer3/0/conv1/0/3/Conv": 1,
+    "/model/layer3/0/conv1/2/Relu": 1,
+    "/model/layer3/0/conv2/0/0/Conv": 1,
+    "/model/layer3/0/conv2/0/2/Relu": 1,
+    "/model/layer3/0/conv2/0/3/Conv": 1,
+    "/model/layer3/0/Add": 1,
+    "/model/layer3/0/relu/Relu": 1,
+    "/model/layer3/1/conv1/0/0/Conv": 1,
+    "/model/layer3/1/conv1/0/2/Relu": 1,
+    "/model/layer3/1/conv1/0/3/Conv": 1,
+    "/model/layer3/1/conv1/2/Relu": 1,
+    "/model/layer3/1/conv2/0/0/Conv": 1,
+    "/model/layer3/1/conv2/0/2/Relu": 1,
+    "/model/layer3/1/conv2/0/3/Conv": 1,
+    "/model/layer3/1/Add": 1,
+    "/model/layer3/1/relu/Relu": 1,
+    "/model/layer4/0/downsample/0/Conv": 1,
+    "/model/layer4/0/conv1/0/0/Conv": 1,
+    "/model/layer4/0/conv1/0/2/Relu": 1,
+    "/model/layer4/0/conv1/0/3/Conv": 1,
+    "/model/layer4/0/conv1/2/Relu": 1,
+    "/model/layer4/0/conv2/0/0/Conv": 1,
+    "/model/layer4/0/conv2/0/2/Relu": 1,
+    "/model/layer4/0/conv2/0/3/Conv": 1,
+    "/model/layer4/0/Add": 1,
+    "/model/layer4/0/relu/Relu": 1,
+    "/model/layer4/1/conv1/0/0/Conv": 1,
+    "/model/layer4/1/conv1/0/2/Relu": 1,
+    "/model/layer4/1/conv1/0/3/Conv": 1,
+    "/model/layer4/1/conv1/2/Relu": 1,
+    "/model/layer4/1/conv2/0/0/Conv": 1,
+    "/model/layer4/1/conv2/0/2/Relu": 1,
+    "/model/layer4/1/conv2/0/3/Conv": 1,
+    "/model/layer4/1/Add": 1,
+    "/model/layer4/1/relu/Relu": 1,
+    "Transpose": 1,
+    "/model/avgpool/Reshape": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "stock",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "jp1rev0k5",
+   "status": "SUCCESS",
+   "min_ms": 7.092,
+   "p50_ms": 7.134,
+   "peak_mem_mb": 164.339712,
+   "layers": {
+    "NPU": 88
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/5/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/0/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 1,
+    "/model/stem/0/Conv": 1,
+    "/model/stem/2/Relu": 1,
+    "/model/stem/3/Conv": 1,
+    "/model/stem/5/Relu": 1,
+    "/model/layer1/0/conv1/0/0/Conv": 1,
+    "/model/layer1/0/conv1/0/2/Relu": 1,
+    "/model/layer1/0/conv1/0/3/Conv": 1,
+    "/model/layer1/0/conv1/2/Relu": 1,
+    "/model/layer1/0/conv2/0/0/Conv": 1,
+    "/model/layer1/0/conv2/0/2/Relu": 1,
+    "/model/layer1/0/conv2/0/3/Conv": 1,
+    "/model/layer1/0/Add": 1,
+    "/model/layer1/0/relu/Relu": 1,
+    "/model/layer1/1/conv1/0/0/Conv": 1,
+    "/model/layer1/1/conv1/0/2/Relu": 1,
+    "/model/layer1/1/conv1/0/3/Conv": 1,
+    "/model/layer1/1/conv1/2/Relu": 1,
+    "/model/layer1/1/conv2/0/0/Conv": 1,
+    "/model/layer1/1/conv2/0/2/Relu": 1,
+    "/model/layer1/1/conv2/0/3/Conv": 1,
+    "/model/layer1/1/Add": 1,
+    "/model/layer1/1/relu/Relu": 1,
+    "/model/layer2/0/downsample/0/Conv": 1,
+    "/model/layer2/0/conv1/0/0/Conv": 1,
+    "/model/layer2/0/conv1/0/2/Relu": 1,
+    "/model/layer2/0/conv1/0/3/Conv": 1,
+    "/model/layer2/0/conv1/2/Relu": 1,
+    "/model/layer2/0/conv2/0/0/Conv": 1,
+    "/model/layer2/0/conv2/0/2/Relu": 1,
+    "/model/layer2/0/conv2/0/3/Conv": 1,
+    "/model/layer2/0/Add": 1,
+    "/model/layer2/0/relu/Relu": 1,
+    "/model/layer2/1/conv1/0/0/Conv": 1,
+    "/model/layer2/1/conv1/0/2/Relu": 1,
+    "/model/layer2/1/conv1/0/3/Conv": 1,
+    "/model/layer2/1/conv1/2/Relu": 1,
+    "/model/layer2/1/conv2/0/0/Conv": 1,
+    "/model/layer2/1/conv2/0/2/Relu": 1,
+    "/model/layer2/1/conv2/0/3/Conv": 1,
+    "/model/layer2/1/Add": 1,
+    "/model/layer2/1/relu/Relu": 1,
+    "/model/layer3/0/downsample/0/Conv": 1,
+    "/model/layer3/0/conv1/0/0/Conv": 1,
+    "/model/layer3/0/conv1/0/2/Relu": 1,
+    "/model/layer3/0/conv1/0/3/Conv": 1,
+    "/model/layer3/0/conv1/2/Relu": 1,
+    "/model/layer3/0/conv2/0/0/Conv": 1,
+    "/model/layer3/0/conv2/0/2/Relu": 1,
+    "/model/layer3/0/conv2/0/3/Conv": 1,
+    "/model/layer3/0/Add": 1,
+    "/model/layer3/0/relu/Relu": 1,
+    "/model/layer3/1/conv1/0/0/Conv": 1,
+    "/model/layer3/1/conv1/0/2/Relu": 1,
+    "/model/layer3/1/conv1/0/3/Conv": 1,
+    "/model/layer3/1/conv1/2/Relu": 1,
+    "/model/layer3/1/conv2/0/0/Conv": 1,
+    "/model/layer3/1/conv2/0/2/Relu": 1,
+    "/model/layer3/1/conv2/0/3/Conv": 1,
+    "/model/layer3/1/Add": 1,
+    "/model/layer3/1/relu/Relu": 1,
+    "/model/layer4/0/downsample/0/Conv": 1,
+    "/model/layer4/0/conv1/0/0/Conv": 1,
+    "/model/layer4/0/conv1/0/2/Relu": 1,
+    "/model/layer4/0/conv1/0/3/Conv": 1,
+    "/model/layer4/0/conv1/2/Relu": 1,
+    "/model/layer4/0/conv2/0/0/Conv": 1,
+    "/model/layer4/0/conv2/0/2/Relu": 1,
+    "/model/layer4/0/conv2/0/3/Conv": 1,
+    "/model/layer4/0/Add": 1,
+    "/model/layer4/0/relu/Relu": 1,
+    "/model/layer4/1/conv1/0/0/Conv": 1,
+    "/model/layer4/1/conv1/0/2/Relu": 1,
+    "/model/layer4/1/conv1/0/3/Conv": 1,
+    "/model/layer4/1/conv1/2/Relu": 1,
+    "/model/layer4/1/conv2/0/0/Conv": 1,
+    "/model/layer4/1/conv2/0/2/Relu": 1,
+    "/model/layer4/1/conv2/0/3/Conv": 1,
+    "/model/layer4/1/Add": 1,
+    "/model/layer4/1/relu/Relu": 1,
+    "Transpose": 1,
+    "/model/avgpool/Reshape": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "conv2d",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jgdjozwkg",
+   "status": "SUCCESS",
+   "min_ms": 27.061,
+   "p50_ms": 27.7875,
+   "peak_mem_mb": 197.484544,
+   "layers": {
+    "NPU": 216
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.475
+    ],
+    [
+     "CONV_2D",
+     0.134
+    ],
+    [
+     "ADD",
+     0.134
+    ],
+    [
+     "MUL",
+     0.118
+    ],
+    [
+     "RESHAPE",
+     0.091
+    ],
+    [
+     "SUB",
+     0.037
+    ],
+    [
+     "STRIDED_SLICE",
+     0.011
+    ],
+    [
+     "PAD",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 18,
+    "RESHAPE": 36,
+    "PAD": 7,
+    "CONV_2D": 37,
+    "TRANSPOSE": 86,
+    "ADD": 25,
+    "STRIDED_SLICE": 3,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "conv2d",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "j5wjq1ojg",
+   "status": "SUCCESS",
+   "min_ms": 26.986,
+   "p50_ms": 27.866,
+   "peak_mem_mb": 198.692864,
+   "layers": {
+    "NPU": 216
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.475
+    ],
+    [
+     "ADD",
+     0.135
+    ],
+    [
+     "CONV_2D",
+     0.134
+    ],
+    [
+     "MUL",
+     0.119
+    ],
+    [
+     "RESHAPE",
+     0.09
+    ],
+    [
+     "SUB",
+     0.037
+    ],
+    [
+     "STRIDED_SLICE",
+     0.011
+    ],
+    [
+     "PAD",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 18,
+    "RESHAPE": 36,
+    "PAD": 7,
+    "CONV_2D": 37,
+    "TRANSPOSE": 86,
+    "ADD": 25,
+    "STRIDED_SLICE": 3,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "conv2d",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jg96wxvvg",
+   "status": "SUCCESS",
+   "min_ms": 26.978,
+   "p50_ms": 27.822,
+   "peak_mem_mb": 281.878528,
+   "layers": {
+    "NPU": 216
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.474
+    ],
+    [
+     "CONV_2D",
+     0.134
+    ],
+    [
+     "ADD",
+     0.134
+    ],
+    [
+     "MUL",
+     0.118
+    ],
+    [
+     "RESHAPE",
+     0.092
+    ],
+    [
+     "SUB",
+     0.037
+    ],
+    [
+     "STRIDED_SLICE",
+     0.011
+    ],
+    [
+     "PAD",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 18,
+    "RESHAPE": 36,
+    "PAD": 7,
+    "CONV_2D": 37,
+    "TRANSPOSE": 86,
+    "ADD": 25,
+    "STRIDED_SLICE": 3,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "conv2d",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "jp1rev0l5",
+   "status": "SUCCESS",
+   "min_ms": 23.881,
+   "p50_ms": 24.138,
+   "peak_mem_mb": 128.024576,
+   "layers": {
+    "NPU": 211
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Transpose",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Reshape",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 20,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Transpose": 1,
+    "/model/body/0/3/Reshape": 2,
+    "Transpose": 51,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Transpose": 1,
+    "/model/body/1/0/conv1/0/3/Reshape": 2,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Transpose": 1,
+    "/model/body/1/0/conv2/0/3/Reshape": 2,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Transpose": 1,
+    "/model/body/1/1/conv1/0/3/Reshape": 2,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Transpose": 1,
+    "/model/body/1/1/conv2/0/3/Reshape": 2,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Transpose": 1,
+    "/model/body/2/0/conv1/0/3/Reshape": 2,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Transpose": 1,
+    "/model/body/2/0/conv2/0/3/Reshape": 2,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Transpose": 1,
+    "/model/body/2/1/conv1/0/3/Reshape": 2,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Transpose": 1,
+    "/model/body/2/1/conv2/0/3/Reshape": 2,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Transpose": 1,
+    "/model/body/3/0/conv1/0/3/Reshape": 2,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Transpose": 1,
+    "/model/body/3/0/conv2/0/3/Reshape": 2,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Transpose": 1,
+    "/model/body/3/1/conv1/0/3/Reshape": 2,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Transpose": 1,
+    "/model/body/3/1/conv2/0/3/Reshape": 2,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Transpose": 1,
+    "/model/body/4/0/conv1/0/3/Reshape": 2,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Transpose": 1,
+    "/model/body/4/0/conv2/0/3/Reshape": 2,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Transpose": 1,
+    "/model/body/4/1/conv1/0/3/Reshape": 2,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Transpose": 1,
+    "/model/body/4/1/conv2/0/3/Reshape": 2,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "conv2d",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "jgdjozwlg",
+   "status": "SUCCESS",
+   "min_ms": 23.857,
+   "p50_ms": 24.211,
+   "peak_mem_mb": 170.881024,
+   "layers": {
+    "NPU": 211
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Transpose",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Reshape",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 20,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Transpose": 1,
+    "/model/body/0/3/Reshape": 2,
+    "Transpose": 51,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Transpose": 1,
+    "/model/body/1/0/conv1/0/3/Reshape": 2,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Transpose": 1,
+    "/model/body/1/0/conv2/0/3/Reshape": 2,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Transpose": 1,
+    "/model/body/1/1/conv1/0/3/Reshape": 2,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Transpose": 1,
+    "/model/body/1/1/conv2/0/3/Reshape": 2,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Transpose": 1,
+    "/model/body/2/0/conv1/0/3/Reshape": 2,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Transpose": 1,
+    "/model/body/2/0/conv2/0/3/Reshape": 2,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Transpose": 1,
+    "/model/body/2/1/conv1/0/3/Reshape": 2,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Transpose": 1,
+    "/model/body/2/1/conv2/0/3/Reshape": 2,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Transpose": 1,
+    "/model/body/3/0/conv1/0/3/Reshape": 2,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Transpose": 1,
+    "/model/body/3/0/conv2/0/3/Reshape": 2,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Transpose": 1,
+    "/model/body/3/1/conv1/0/3/Reshape": 2,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Transpose": 1,
+    "/model/body/3/1/conv2/0/3/Reshape": 2,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Transpose": 1,
+    "/model/body/4/0/conv1/0/3/Reshape": 2,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Transpose": 1,
+    "/model/body/4/0/conv2/0/3/Reshape": 2,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Transpose": 1,
+    "/model/body/4/1/conv1/0/3/Reshape": 2,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Transpose": 1,
+    "/model/body/4/1/conv2/0/3/Reshape": 2,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "conv2d",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "j57qx7wrp",
+   "status": "SUCCESS",
+   "min_ms": 23.964,
+   "p50_ms": 24.383,
+   "peak_mem_mb": 132.104192,
+   "layers": {
+    "NPU": 211
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Transpose",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Reshape",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 20,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Transpose": 1,
+    "/model/body/0/3/Reshape": 2,
+    "Transpose": 51,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Transpose": 1,
+    "/model/body/1/0/conv1/0/3/Reshape": 2,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Transpose": 1,
+    "/model/body/1/0/conv2/0/3/Reshape": 2,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Transpose": 1,
+    "/model/body/1/1/conv1/0/3/Reshape": 2,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Transpose": 1,
+    "/model/body/1/1/conv2/0/3/Reshape": 2,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Transpose": 1,
+    "/model/body/2/0/conv1/0/3/Reshape": 2,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Transpose": 1,
+    "/model/body/2/0/conv2/0/3/Reshape": 2,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Transpose": 1,
+    "/model/body/2/1/conv1/0/3/Reshape": 2,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Transpose": 1,
+    "/model/body/2/1/conv2/0/3/Reshape": 2,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Transpose": 1,
+    "/model/body/3/0/conv1/0/3/Reshape": 2,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Transpose": 1,
+    "/model/body/3/0/conv2/0/3/Reshape": 2,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Transpose": 1,
+    "/model/body/3/1/conv1/0/3/Reshape": 2,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Transpose": 1,
+    "/model/body/3/1/conv2/0/3/Reshape": 2,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Transpose": 1,
+    "/model/body/4/0/conv1/0/3/Reshape": 2,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Transpose": 1,
+    "/model/body/4/0/conv2/0/3/Reshape": 2,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Transpose": 1,
+    "/model/body/4/1/conv1/0/3/Reshape": 2,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Transpose": 1,
+    "/model/body/4/1/conv2/0/3/Reshape": 2,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "pad4d",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jgkj38xop",
+   "status": "SUCCESS",
+   "min_ms": 16.305,
+   "p50_ms": 16.6015,
+   "peak_mem_mb": 197.349376,
+   "layers": {
+    "NPU": 117
+   },
+   "time_by_type": [
+    [
+     "ADD",
+     0.466
+    ],
+    [
+     "PAD",
+     0.195
+    ],
+    [
+     "TRANSPOSE",
+     0.135
+    ],
+    [
+     "CONV_3D",
+     0.123
+    ],
+    [
+     "SUB",
+     0.063
+    ],
+    [
+     "RESHAPE",
+     0.017
+    ],
+    [
+     "MUL",
+     0.002
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "TRANSPOSE": 8,
+    "RESHAPE": 15,
+    "PAD": 7,
+    "CONV_3D": 37,
+    "ADD": 45,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "pad4d",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "j5qj3vqmg",
+   "status": "SUCCESS",
+   "min_ms": 16.456,
+   "p50_ms": 16.791,
+   "peak_mem_mb": 199.315456,
+   "layers": {
+    "NPU": 117
+   },
+   "time_by_type": [
+    [
+     "ADD",
+     0.473
+    ],
+    [
+     "PAD",
+     0.188
+    ],
+    [
+     "TRANSPOSE",
+     0.133
+    ],
+    [
+     "CONV_3D",
+     0.124
+    ],
+    [
+     "SUB",
+     0.063
+    ],
+    [
+     "RESHAPE",
+     0.017
+    ],
+    [
+     "MUL",
+     0.002
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "TRANSPOSE": 8,
+    "RESHAPE": 15,
+    "PAD": 7,
+    "CONV_3D": 37,
+    "ADD": 45,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "pad4d",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jglj3lml5",
+   "status": "SUCCESS",
+   "min_ms": 16.307,
+   "p50_ms": 16.661,
+   "peak_mem_mb": 179.273728,
+   "layers": {
+    "NPU": 117
+   },
+   "time_by_type": [
+    [
+     "ADD",
+     0.468
+    ],
+    [
+     "PAD",
+     0.196
+    ],
+    [
+     "TRANSPOSE",
+     0.132
+    ],
+    [
+     "CONV_3D",
+     0.122
+    ],
+    [
+     "SUB",
+     0.063
+    ],
+    [
+     "RESHAPE",
+     0.017
+    ],
+    [
+     "MUL",
+     0.002
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "TRANSPOSE": 8,
+    "RESHAPE": 15,
+    "PAD": 7,
+    "CONV_3D": 37,
+    "ADD": 45,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "pad4d",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "j56knw47g",
+   "status": "SUCCESS",
+   "min_ms": 18.903,
+   "p50_ms": 19.1015,
+   "peak_mem_mb": 157.9008,
+   "layers": {
+    "NPU": 123
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "/model/stem/0/Reshape",
+     0.0
+    ],
+    [
+     "/model/stem/0/Pad",
+     0.0
+    ],
+    [
+     "/model/stem/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 1,
+    "Transpose": 15,
+    "/model/stem/0/Reshape": 2,
+    "/model/stem/0/Pad": 1,
+    "/model/stem/0/conv/Conv": 1,
+    "/model/stem/2/Relu": 1,
+    "/model/stem/3/Conv": 1,
+    "/model/stem/5/Relu": 1,
+    "/model/layer1/0/conv1/0/0/Conv": 1,
+    "/model/layer1/0/conv1/0/2/Relu": 1,
+    "/model/layer1/0/conv1/0/3/Conv": 1,
+    "/model/layer1/0/conv1/2/Relu": 1,
+    "/model/layer1/0/conv2/0/0/Conv": 1,
+    "/model/layer1/0/conv2/0/2/Relu": 1,
+    "/model/layer1/0/conv2/0/3/Conv": 1,
+    "/model/layer1/0/Add": 1,
+    "/model/layer1/0/relu/Relu": 1,
+    "/model/layer1/1/conv1/0/0/Conv": 1,
+    "/model/layer1/1/conv1/0/2/Relu": 1,
+    "/model/layer1/1/conv1/0/3/Conv": 1,
+    "/model/layer1/1/conv1/2/Relu": 1,
+    "/model/layer1/1/conv2/0/0/Conv": 1,
+    "/model/layer1/1/conv2/0/2/Relu": 1,
+    "/model/layer1/1/conv2/0/3/Conv": 1,
+    "/model/layer1/1/Add": 1,
+    "/model/layer1/1/relu/Relu": 1,
+    "/model/layer2/0/downsample/0/Conv": 1,
+    "/model/layer2/0/conv1/0/0/Reshape": 2,
+    "/model/layer2/0/conv1/0/0/Pad": 1,
+    "/model/layer2/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer2/0/conv1/0/2/Relu": 1,
+    "/model/layer2/0/conv1/0/3/Reshape": 2,
+    "/model/layer2/0/conv1/0/3/Pad": 1,
+    "/model/layer2/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer2/0/conv1/2/Relu": 1,
+    "/model/layer2/0/conv2/0/0/Conv": 1,
+    "/model/layer2/0/conv2/0/2/Relu": 1,
+    "/model/layer2/0/conv2/0/3/Conv": 1,
+    "/model/layer2/0/Add": 1,
+    "/model/layer2/0/relu/Relu": 1,
+    "/model/layer2/1/conv1/0/0/Conv": 1,
+    "/model/layer2/1/conv1/0/2/Relu": 1,
+    "/model/layer2/1/conv1/0/3/Conv": 1,
+    "/model/layer2/1/conv1/2/Relu": 1,
+    "/model/layer2/1/conv2/0/0/Conv": 1,
+    "/model/layer2/1/conv2/0/2/Relu": 1,
+    "/model/layer2/1/conv2/0/3/Conv": 1,
+    "/model/layer2/1/Add": 1,
+    "/model/layer2/1/relu/Relu": 1,
+    "/model/layer3/0/downsample/0/Conv": 1,
+    "/model/layer3/0/conv1/0/0/Reshape": 2,
+    "/model/layer3/0/conv1/0/0/Pad": 1,
+    "/model/layer3/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer3/0/conv1/0/2/Relu": 1,
+    "/model/layer3/0/conv1/0/3/Reshape": 2,
+    "/model/layer3/0/conv1/0/3/Pad": 1,
+    "/model/layer3/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer3/0/conv1/2/Relu": 1,
+    "/model/layer3/0/conv2/0/0/Conv": 1,
+    "/model/layer3/0/conv2/0/2/Relu": 1,
+    "/model/layer3/0/conv2/0/3/Conv": 1,
+    "/model/layer3/0/Add": 1,
+    "/model/layer3/0/relu/Relu": 1,
+    "/model/layer3/1/conv1/0/0/Conv": 1,
+    "/model/layer3/1/conv1/0/2/Relu": 1,
+    "/model/layer3/1/conv1/0/3/Conv": 1,
+    "/model/layer3/1/conv1/2/Relu": 1,
+    "/model/layer3/1/conv2/0/0/Conv": 1,
+    "/model/layer3/1/conv2/0/2/Relu": 1,
+    "/model/layer3/1/conv2/0/3/Conv": 1,
+    "/model/layer3/1/Add": 1,
+    "/model/layer3/1/relu/Relu": 1,
+    "/model/layer4/0/downsample/0/Conv": 1,
+    "/model/layer4/0/conv1/0/0/Reshape": 2,
+    "/model/layer4/0/conv1/0/0/Pad": 1,
+    "/model/layer4/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer4/0/conv1/0/2/Relu": 1,
+    "/model/layer4/0/conv1/0/3/Reshape": 2,
+    "/model/layer4/0/conv1/0/3/Pad": 1,
+    "/model/layer4/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer4/0/conv1/2/Relu": 1,
+    "/model/layer4/0/conv2/0/0/Conv": 1,
+    "/model/layer4/0/conv2/0/2/Relu": 1,
+    "/model/layer4/0/conv2/0/3/Conv": 1,
+    "/model/layer4/0/Add": 1,
+    "/model/layer4/0/relu/Relu": 1,
+    "/model/layer4/1/conv1/0/0/Conv": 1,
+    "/model/layer4/1/conv1/0/2/Relu": 1,
+    "/model/layer4/1/conv1/0/3/Conv": 1,
+    "/model/layer4/1/conv1/2/Relu": 1,
+    "/model/layer4/1/conv2/0/0/Conv": 1,
+    "/model/layer4/1/conv2/0/2/Relu": 1,
+    "/model/layer4/1/conv2/0/3/Conv": 1,
+    "/model/layer4/1/Add": 1,
+    "/model/layer4/1/relu/Relu": 1,
+    "/model/avgpool/Reshape": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "pad4d",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "jp3ye60zg",
+   "status": "SUCCESS",
+   "min_ms": 18.211,
+   "p50_ms": 19.0425,
+   "peak_mem_mb": 171.339776,
+   "layers": {
+    "NPU": 123
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "/model/stem/0/Reshape",
+     0.0
+    ],
+    [
+     "/model/stem/0/Pad",
+     0.0
+    ],
+    [
+     "/model/stem/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 1,
+    "Transpose": 15,
+    "/model/stem/0/Reshape": 2,
+    "/model/stem/0/Pad": 1,
+    "/model/stem/0/conv/Conv": 1,
+    "/model/stem/2/Relu": 1,
+    "/model/stem/3/Conv": 1,
+    "/model/stem/5/Relu": 1,
+    "/model/layer1/0/conv1/0/0/Conv": 1,
+    "/model/layer1/0/conv1/0/2/Relu": 1,
+    "/model/layer1/0/conv1/0/3/Conv": 1,
+    "/model/layer1/0/conv1/2/Relu": 1,
+    "/model/layer1/0/conv2/0/0/Conv": 1,
+    "/model/layer1/0/conv2/0/2/Relu": 1,
+    "/model/layer1/0/conv2/0/3/Conv": 1,
+    "/model/layer1/0/Add": 1,
+    "/model/layer1/0/relu/Relu": 1,
+    "/model/layer1/1/conv1/0/0/Conv": 1,
+    "/model/layer1/1/conv1/0/2/Relu": 1,
+    "/model/layer1/1/conv1/0/3/Conv": 1,
+    "/model/layer1/1/conv1/2/Relu": 1,
+    "/model/layer1/1/conv2/0/0/Conv": 1,
+    "/model/layer1/1/conv2/0/2/Relu": 1,
+    "/model/layer1/1/conv2/0/3/Conv": 1,
+    "/model/layer1/1/Add": 1,
+    "/model/layer1/1/relu/Relu": 1,
+    "/model/layer2/0/downsample/0/Conv": 1,
+    "/model/layer2/0/conv1/0/0/Reshape": 2,
+    "/model/layer2/0/conv1/0/0/Pad": 1,
+    "/model/layer2/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer2/0/conv1/0/2/Relu": 1,
+    "/model/layer2/0/conv1/0/3/Reshape": 2,
+    "/model/layer2/0/conv1/0/3/Pad": 1,
+    "/model/layer2/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer2/0/conv1/2/Relu": 1,
+    "/model/layer2/0/conv2/0/0/Conv": 1,
+    "/model/layer2/0/conv2/0/2/Relu": 1,
+    "/model/layer2/0/conv2/0/3/Conv": 1,
+    "/model/layer2/0/Add": 1,
+    "/model/layer2/0/relu/Relu": 1,
+    "/model/layer2/1/conv1/0/0/Conv": 1,
+    "/model/layer2/1/conv1/0/2/Relu": 1,
+    "/model/layer2/1/conv1/0/3/Conv": 1,
+    "/model/layer2/1/conv1/2/Relu": 1,
+    "/model/layer2/1/conv2/0/0/Conv": 1,
+    "/model/layer2/1/conv2/0/2/Relu": 1,
+    "/model/layer2/1/conv2/0/3/Conv": 1,
+    "/model/layer2/1/Add": 1,
+    "/model/layer2/1/relu/Relu": 1,
+    "/model/layer3/0/downsample/0/Conv": 1,
+    "/model/layer3/0/conv1/0/0/Reshape": 2,
+    "/model/layer3/0/conv1/0/0/Pad": 1,
+    "/model/layer3/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer3/0/conv1/0/2/Relu": 1,
+    "/model/layer3/0/conv1/0/3/Reshape": 2,
+    "/model/layer3/0/conv1/0/3/Pad": 1,
+    "/model/layer3/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer3/0/conv1/2/Relu": 1,
+    "/model/layer3/0/conv2/0/0/Conv": 1,
+    "/model/layer3/0/conv2/0/2/Relu": 1,
+    "/model/layer3/0/conv2/0/3/Conv": 1,
+    "/model/layer3/0/Add": 1,
+    "/model/layer3/0/relu/Relu": 1,
+    "/model/layer3/1/conv1/0/0/Conv": 1,
+    "/model/layer3/1/conv1/0/2/Relu": 1,
+    "/model/layer3/1/conv1/0/3/Conv": 1,
+    "/model/layer3/1/conv1/2/Relu": 1,
+    "/model/layer3/1/conv2/0/0/Conv": 1,
+    "/model/layer3/1/conv2/0/2/Relu": 1,
+    "/model/layer3/1/conv2/0/3/Conv": 1,
+    "/model/layer3/1/Add": 1,
+    "/model/layer3/1/relu/Relu": 1,
+    "/model/layer4/0/downsample/0/Conv": 1,
+    "/model/layer4/0/conv1/0/0/Reshape": 2,
+    "/model/layer4/0/conv1/0/0/Pad": 1,
+    "/model/layer4/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer4/0/conv1/0/2/Relu": 1,
+    "/model/layer4/0/conv1/0/3/Reshape": 2,
+    "/model/layer4/0/conv1/0/3/Pad": 1,
+    "/model/layer4/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer4/0/conv1/2/Relu": 1,
+    "/model/layer4/0/conv2/0/0/Conv": 1,
+    "/model/layer4/0/conv2/0/2/Relu": 1,
+    "/model/layer4/0/conv2/0/3/Conv": 1,
+    "/model/layer4/0/Add": 1,
+    "/model/layer4/0/relu/Relu": 1,
+    "/model/layer4/1/conv1/0/0/Conv": 1,
+    "/model/layer4/1/conv1/0/2/Relu": 1,
+    "/model/layer4/1/conv1/0/3/Conv": 1,
+    "/model/layer4/1/conv1/2/Relu": 1,
+    "/model/layer4/1/conv2/0/0/Conv": 1,
+    "/model/layer4/1/conv2/0/2/Relu": 1,
+    "/model/layer4/1/conv2/0/3/Conv": 1,
+    "/model/layer4/1/Add": 1,
+    "/model/layer4/1/relu/Relu": 1,
+    "/model/avgpool/Reshape": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "pad4d",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "jgoj386d5",
+   "status": "SUCCESS",
+   "min_ms": 18.861,
+   "p50_ms": 19.0985,
+   "peak_mem_mb": 177.2544,
+   "layers": {
+    "NPU": 123
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "/model/stem/0/Reshape",
+     0.0
+    ],
+    [
+     "/model/stem/0/Pad",
+     0.0
+    ],
+    [
+     "/model/stem/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 1,
+    "Transpose": 15,
+    "/model/stem/0/Reshape": 2,
+    "/model/stem/0/Pad": 1,
+    "/model/stem/0/conv/Conv": 1,
+    "/model/stem/2/Relu": 1,
+    "/model/stem/3/Conv": 1,
+    "/model/stem/5/Relu": 1,
+    "/model/layer1/0/conv1/0/0/Conv": 1,
+    "/model/layer1/0/conv1/0/2/Relu": 1,
+    "/model/layer1/0/conv1/0/3/Conv": 1,
+    "/model/layer1/0/conv1/2/Relu": 1,
+    "/model/layer1/0/conv2/0/0/Conv": 1,
+    "/model/layer1/0/conv2/0/2/Relu": 1,
+    "/model/layer1/0/conv2/0/3/Conv": 1,
+    "/model/layer1/0/Add": 1,
+    "/model/layer1/0/relu/Relu": 1,
+    "/model/layer1/1/conv1/0/0/Conv": 1,
+    "/model/layer1/1/conv1/0/2/Relu": 1,
+    "/model/layer1/1/conv1/0/3/Conv": 1,
+    "/model/layer1/1/conv1/2/Relu": 1,
+    "/model/layer1/1/conv2/0/0/Conv": 1,
+    "/model/layer1/1/conv2/0/2/Relu": 1,
+    "/model/layer1/1/conv2/0/3/Conv": 1,
+    "/model/layer1/1/Add": 1,
+    "/model/layer1/1/relu/Relu": 1,
+    "/model/layer2/0/downsample/0/Conv": 1,
+    "/model/layer2/0/conv1/0/0/Reshape": 2,
+    "/model/layer2/0/conv1/0/0/Pad": 1,
+    "/model/layer2/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer2/0/conv1/0/2/Relu": 1,
+    "/model/layer2/0/conv1/0/3/Reshape": 2,
+    "/model/layer2/0/conv1/0/3/Pad": 1,
+    "/model/layer2/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer2/0/conv1/2/Relu": 1,
+    "/model/layer2/0/conv2/0/0/Conv": 1,
+    "/model/layer2/0/conv2/0/2/Relu": 1,
+    "/model/layer2/0/conv2/0/3/Conv": 1,
+    "/model/layer2/0/Add": 1,
+    "/model/layer2/0/relu/Relu": 1,
+    "/model/layer2/1/conv1/0/0/Conv": 1,
+    "/model/layer2/1/conv1/0/2/Relu": 1,
+    "/model/layer2/1/conv1/0/3/Conv": 1,
+    "/model/layer2/1/conv1/2/Relu": 1,
+    "/model/layer2/1/conv2/0/0/Conv": 1,
+    "/model/layer2/1/conv2/0/2/Relu": 1,
+    "/model/layer2/1/conv2/0/3/Conv": 1,
+    "/model/layer2/1/Add": 1,
+    "/model/layer2/1/relu/Relu": 1,
+    "/model/layer3/0/downsample/0/Conv": 1,
+    "/model/layer3/0/conv1/0/0/Reshape": 2,
+    "/model/layer3/0/conv1/0/0/Pad": 1,
+    "/model/layer3/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer3/0/conv1/0/2/Relu": 1,
+    "/model/layer3/0/conv1/0/3/Reshape": 2,
+    "/model/layer3/0/conv1/0/3/Pad": 1,
+    "/model/layer3/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer3/0/conv1/2/Relu": 1,
+    "/model/layer3/0/conv2/0/0/Conv": 1,
+    "/model/layer3/0/conv2/0/2/Relu": 1,
+    "/model/layer3/0/conv2/0/3/Conv": 1,
+    "/model/layer3/0/Add": 1,
+    "/model/layer3/0/relu/Relu": 1,
+    "/model/layer3/1/conv1/0/0/Conv": 1,
+    "/model/layer3/1/conv1/0/2/Relu": 1,
+    "/model/layer3/1/conv1/0/3/Conv": 1,
+    "/model/layer3/1/conv1/2/Relu": 1,
+    "/model/layer3/1/conv2/0/0/Conv": 1,
+    "/model/layer3/1/conv2/0/2/Relu": 1,
+    "/model/layer3/1/conv2/0/3/Conv": 1,
+    "/model/layer3/1/Add": 1,
+    "/model/layer3/1/relu/Relu": 1,
+    "/model/layer4/0/downsample/0/Conv": 1,
+    "/model/layer4/0/conv1/0/0/Reshape": 2,
+    "/model/layer4/0/conv1/0/0/Pad": 1,
+    "/model/layer4/0/conv1/0/0/conv/Conv": 1,
+    "/model/layer4/0/conv1/0/2/Relu": 1,
+    "/model/layer4/0/conv1/0/3/Reshape": 2,
+    "/model/layer4/0/conv1/0/3/Pad": 1,
+    "/model/layer4/0/conv1/0/3/conv/Conv": 1,
+    "/model/layer4/0/conv1/2/Relu": 1,
+    "/model/layer4/0/conv2/0/0/Conv": 1,
+    "/model/layer4/0/conv2/0/2/Relu": 1,
+    "/model/layer4/0/conv2/0/3/Conv": 1,
+    "/model/layer4/0/Add": 1,
+    "/model/layer4/0/relu/Relu": 1,
+    "/model/layer4/1/conv1/0/0/Conv": 1,
+    "/model/layer4/1/conv1/0/2/Relu": 1,
+    "/model/layer4/1/conv1/0/3/Conv": 1,
+    "/model/layer4/1/conv1/2/Relu": 1,
+    "/model/layer4/1/conv2/0/0/Conv": 1,
+    "/model/layer4/1/conv2/0/2/Relu": 1,
+    "/model/layer4/1/conv2/0/3/Conv": 1,
+    "/model/layer4/1/Add": 1,
+    "/model/layer4/1/relu/Relu": 1,
+    "/model/avgpool/Reshape": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "shiftcat",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jpvjv7kmp",
+   "status": "SUCCESS",
+   "min_ms": 11.378,
+   "p50_ms": 12.2355,
+   "peak_mem_mb": 195.985408,
+   "layers": {
+    "NPU": 154
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.381
+    ],
+    [
+     "CONCATENATION",
+     0.229
+    ],
+    [
+     "STRIDED_SLICE",
+     0.198
+    ],
+    [
+     "SUB",
+     0.146
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "MUL",
+     0.018
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "RESHAPE": 2,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 51,
+    "ADD": 8,
+    "TRANSPOSE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "shiftcat",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "jgjjeqn8g",
+   "status": "SUCCESS",
+   "min_ms": 11.58,
+   "p50_ms": 12.0485,
+   "peak_mem_mb": 228.139008,
+   "layers": {
+    "NPU": 154
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.386
+    ],
+    [
+     "CONCATENATION",
+     0.232
+    ],
+    [
+     "STRIDED_SLICE",
+     0.188
+    ],
+    [
+     "SUB",
+     0.148
+    ],
+    [
+     "ADD",
+     0.023
+    ],
+    [
+     "MUL",
+     0.018
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "RESHAPE": 2,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 51,
+    "ADD": 8,
+    "TRANSPOSE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "shiftcat",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jpejkym05",
+   "status": "SUCCESS",
+   "min_ms": 11.41,
+   "p50_ms": 11.8845,
+   "peak_mem_mb": 178.663424,
+   "layers": {
+    "NPU": 154
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.381
+    ],
+    [
+     "CONCATENATION",
+     0.229
+    ],
+    [
+     "STRIDED_SLICE",
+     0.197
+    ],
+    [
+     "SUB",
+     0.147
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "MUL",
+     0.018
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 1,
+    "RESHAPE": 2,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 51,
+    "ADD": 8,
+    "TRANSPOSE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "shiftcat",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "jgz1rnd6p",
+   "status": "SUCCESS",
+   "min_ms": 11.66,
+   "p50_ms": 11.8575,
+   "peak_mem_mb": 131.207168,
+   "layers": {
+    "NPU": 188
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/conv/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 9,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 3,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 3,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 3,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 3,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 3,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 3,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 3,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 3,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 3,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 3,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 3,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 3,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 3,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 3,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 3,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 3,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 3,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "shiftcat",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "j5wjq46jg",
+   "status": "SUCCESS",
+   "min_ms": 11.666,
+   "p50_ms": 11.9345,
+   "peak_mem_mb": 128.180224,
+   "layers": {
+    "NPU": 188
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/conv/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 9,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 3,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 3,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 3,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 3,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 3,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 3,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 3,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 3,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 3,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 3,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 3,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 3,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 3,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 3,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 3,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 3,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 3,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "shiftcat",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "jg96wdnvg",
+   "status": "SUCCESS",
+   "min_ms": 11.713,
+   "p50_ms": 11.9675,
+   "peak_mem_mb": 151.044096,
+   "layers": {
+    "NPU": 188
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/conv/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 9,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 3,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 3,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 3,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 3,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 3,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 3,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 3,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 3,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 3,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 3,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 3,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 3,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 3,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 3,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 3,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 3,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 3,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "shiftsum",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jgdjo21lg",
+   "status": "SUCCESS",
+   "min_ms": 11.202,
+   "p50_ms": 11.8665,
+   "peak_mem_mb": 199.282688,
+   "layers": {
+    "NPU": 239
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.428
+    ],
+    [
+     "STRIDED_SLICE",
+     0.218
+    ],
+    [
+     "ADD",
+     0.161
+    ],
+    [
+     "SUB",
+     0.156
+    ],
+    [
+     "MUL",
+     0.02
+    ],
+    [
+     "CONCATENATION",
+     0.012
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.002
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 18,
+    "RESHAPE": 2,
+    "PAD": 4,
+    "CONV_2D": 71,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 34,
+    "ADD": 59,
+    "TRANSPOSE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "shiftsum",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "j57qx9yrp",
+   "status": "SUCCESS",
+   "min_ms": 11.949,
+   "p50_ms": 12.002,
+   "peak_mem_mb": 240.451584,
+   "layers": {
+    "NPU": 239
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.428
+    ],
+    [
+     "STRIDED_SLICE",
+     0.217
+    ],
+    [
+     "ADD",
+     0.162
+    ],
+    [
+     "SUB",
+     0.156
+    ],
+    [
+     "MUL",
+     0.02
+    ],
+    [
+     "CONCATENATION",
+     0.012
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.002
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 18,
+    "RESHAPE": 2,
+    "PAD": 4,
+    "CONV_2D": 71,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 34,
+    "ADD": 59,
+    "TRANSPOSE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "shiftsum",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jp4zv3llg",
+   "status": "SUCCESS",
+   "min_ms": 11.278,
+   "p50_ms": 11.8165,
+   "peak_mem_mb": 199.282688,
+   "layers": {
+    "NPU": 239
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.433
+    ],
+    [
+     "STRIDED_SLICE",
+     0.21
+    ],
+    [
+     "ADD",
+     0.163
+    ],
+    [
+     "SUB",
+     0.157
+    ],
+    [
+     "MUL",
+     0.02
+    ],
+    [
+     "CONCATENATION",
+     0.012
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.002
+    ]
+   ],
+   "n_by_type": {
+    "SUB": 1,
+    "MUL": 18,
+    "RESHAPE": 2,
+    "PAD": 4,
+    "CONV_2D": 71,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 34,
+    "ADD": 59,
+    "TRANSPOSE": 1,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "shiftsum",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "jpxwyxk95",
+   "status": "SUCCESS",
+   "min_ms": 11.382,
+   "p50_ms": 11.5785,
+   "peak_mem_mb": 192.671744,
+   "layers": {
+    "NPU": 256
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/convs.2/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 26,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 2,
+    "/model/body/0/3/convs.2/Conv": 1,
+    "/model/body/0/3/convs.0/Conv": 1,
+    "/model/body/0/3/convs.1/Conv": 1,
+    "/model/body/0/3/Add": 2,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 2,
+    "/model/body/1/0/conv1/0/3/2/Conv": 1,
+    "/model/body/1/0/conv1/0/3/0/Conv": 1,
+    "/model/body/1/0/conv1/0/3/1/Conv": 1,
+    "/model/body/1/0/conv1/0/3/Add": 2,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 2,
+    "/model/body/1/0/conv2/0/3/2/Conv": 1,
+    "/model/body/1/0/conv2/0/3/0/Conv": 1,
+    "/model/body/1/0/conv2/0/3/1/Conv": 1,
+    "/model/body/1/0/conv2/0/3/Add": 2,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 2,
+    "/model/body/1/1/conv1/0/3/2/Conv": 1,
+    "/model/body/1/1/conv1/0/3/0/Conv": 1,
+    "/model/body/1/1/conv1/0/3/1/Conv": 1,
+    "/model/body/1/1/conv1/0/3/Add": 2,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 2,
+    "/model/body/1/1/conv2/0/3/2/Conv": 1,
+    "/model/body/1/1/conv2/0/3/0/Conv": 1,
+    "/model/body/1/1/conv2/0/3/1/Conv": 1,
+    "/model/body/1/1/conv2/0/3/Add": 2,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 2,
+    "/model/body/2/0/conv1/0/3/2/Conv": 1,
+    "/model/body/2/0/conv1/0/3/0/Conv": 1,
+    "/model/body/2/0/conv1/0/3/1/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Add": 2,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 2,
+    "/model/body/2/0/conv2/0/3/2/Conv": 1,
+    "/model/body/2/0/conv2/0/3/0/Conv": 1,
+    "/model/body/2/0/conv2/0/3/1/Conv": 1,
+    "/model/body/2/0/conv2/0/3/Add": 2,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 2,
+    "/model/body/2/1/conv1/0/3/2/Conv": 1,
+    "/model/body/2/1/conv1/0/3/0/Conv": 1,
+    "/model/body/2/1/conv1/0/3/1/Conv": 1,
+    "/model/body/2/1/conv1/0/3/Add": 2,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 2,
+    "/model/body/2/1/conv2/0/3/2/Conv": 1,
+    "/model/body/2/1/conv2/0/3/0/Conv": 1,
+    "/model/body/2/1/conv2/0/3/1/Conv": 1,
+    "/model/body/2/1/conv2/0/3/Add": 2,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 2,
+    "/model/body/3/0/conv1/0/3/2/Conv": 1,
+    "/model/body/3/0/conv1/0/3/0/Conv": 1,
+    "/model/body/3/0/conv1/0/3/1/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Add": 2,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 2,
+    "/model/body/3/0/conv2/0/3/2/Conv": 1,
+    "/model/body/3/0/conv2/0/3/0/Conv": 1,
+    "/model/body/3/0/conv2/0/3/1/Conv": 1,
+    "/model/body/3/0/conv2/0/3/Add": 2,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 2,
+    "/model/body/3/1/conv1/0/3/2/Conv": 1,
+    "/model/body/3/1/conv1/0/3/0/Conv": 1,
+    "/model/body/3/1/conv1/0/3/1/Conv": 1,
+    "/model/body/3/1/conv1/0/3/Add": 2,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 2,
+    "/model/body/3/1/conv2/0/3/2/Conv": 1,
+    "/model/body/3/1/conv2/0/3/0/Conv": 1,
+    "/model/body/3/1/conv2/0/3/1/Conv": 1,
+    "/model/body/3/1/conv2/0/3/Add": 2,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 2,
+    "/model/body/4/0/conv1/0/3/2/Conv": 1,
+    "/model/body/4/0/conv1/0/3/0/Conv": 1,
+    "/model/body/4/0/conv1/0/3/1/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Add": 2,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 2,
+    "/model/body/4/0/conv2/0/3/2/Conv": 1,
+    "/model/body/4/0/conv2/0/3/0/Conv": 1,
+    "/model/body/4/0/conv2/0/3/1/Conv": 1,
+    "/model/body/4/0/conv2/0/3/Add": 2,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 2,
+    "/model/body/4/1/conv1/0/3/2/Conv": 1,
+    "/model/body/4/1/conv1/0/3/0/Conv": 1,
+    "/model/body/4/1/conv1/0/3/1/Conv": 1,
+    "/model/body/4/1/conv1/0/3/Add": 2,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 2,
+    "/model/body/4/1/conv2/0/3/2/Conv": 1,
+    "/model/body/4/1/conv2/0/3/0/Conv": 1,
+    "/model/body/4/1/conv2/0/3/1/Conv": 1,
+    "/model/body/4/1/conv2/0/3/Add": 2,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "shiftsum",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "j5mj38nq5",
+   "status": "SUCCESS",
+   "min_ms": 11.428,
+   "p50_ms": 12.114,
+   "peak_mem_mb": 212.537344,
+   "layers": {
+    "NPU": 256
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/convs.2/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 26,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 2,
+    "/model/body/0/3/convs.2/Conv": 1,
+    "/model/body/0/3/convs.0/Conv": 1,
+    "/model/body/0/3/convs.1/Conv": 1,
+    "/model/body/0/3/Add": 2,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 2,
+    "/model/body/1/0/conv1/0/3/2/Conv": 1,
+    "/model/body/1/0/conv1/0/3/0/Conv": 1,
+    "/model/body/1/0/conv1/0/3/1/Conv": 1,
+    "/model/body/1/0/conv1/0/3/Add": 2,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 2,
+    "/model/body/1/0/conv2/0/3/2/Conv": 1,
+    "/model/body/1/0/conv2/0/3/0/Conv": 1,
+    "/model/body/1/0/conv2/0/3/1/Conv": 1,
+    "/model/body/1/0/conv2/0/3/Add": 2,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 2,
+    "/model/body/1/1/conv1/0/3/2/Conv": 1,
+    "/model/body/1/1/conv1/0/3/0/Conv": 1,
+    "/model/body/1/1/conv1/0/3/1/Conv": 1,
+    "/model/body/1/1/conv1/0/3/Add": 2,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 2,
+    "/model/body/1/1/conv2/0/3/2/Conv": 1,
+    "/model/body/1/1/conv2/0/3/0/Conv": 1,
+    "/model/body/1/1/conv2/0/3/1/Conv": 1,
+    "/model/body/1/1/conv2/0/3/Add": 2,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 2,
+    "/model/body/2/0/conv1/0/3/2/Conv": 1,
+    "/model/body/2/0/conv1/0/3/0/Conv": 1,
+    "/model/body/2/0/conv1/0/3/1/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Add": 2,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 2,
+    "/model/body/2/0/conv2/0/3/2/Conv": 1,
+    "/model/body/2/0/conv2/0/3/0/Conv": 1,
+    "/model/body/2/0/conv2/0/3/1/Conv": 1,
+    "/model/body/2/0/conv2/0/3/Add": 2,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 2,
+    "/model/body/2/1/conv1/0/3/2/Conv": 1,
+    "/model/body/2/1/conv1/0/3/0/Conv": 1,
+    "/model/body/2/1/conv1/0/3/1/Conv": 1,
+    "/model/body/2/1/conv1/0/3/Add": 2,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 2,
+    "/model/body/2/1/conv2/0/3/2/Conv": 1,
+    "/model/body/2/1/conv2/0/3/0/Conv": 1,
+    "/model/body/2/1/conv2/0/3/1/Conv": 1,
+    "/model/body/2/1/conv2/0/3/Add": 2,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 2,
+    "/model/body/3/0/conv1/0/3/2/Conv": 1,
+    "/model/body/3/0/conv1/0/3/0/Conv": 1,
+    "/model/body/3/0/conv1/0/3/1/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Add": 2,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 2,
+    "/model/body/3/0/conv2/0/3/2/Conv": 1,
+    "/model/body/3/0/conv2/0/3/0/Conv": 1,
+    "/model/body/3/0/conv2/0/3/1/Conv": 1,
+    "/model/body/3/0/conv2/0/3/Add": 2,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 2,
+    "/model/body/3/1/conv1/0/3/2/Conv": 1,
+    "/model/body/3/1/conv1/0/3/0/Conv": 1,
+    "/model/body/3/1/conv1/0/3/1/Conv": 1,
+    "/model/body/3/1/conv1/0/3/Add": 2,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 2,
+    "/model/body/3/1/conv2/0/3/2/Conv": 1,
+    "/model/body/3/1/conv2/0/3/0/Conv": 1,
+    "/model/body/3/1/conv2/0/3/1/Conv": 1,
+    "/model/body/3/1/conv2/0/3/Add": 2,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 2,
+    "/model/body/4/0/conv1/0/3/2/Conv": 1,
+    "/model/body/4/0/conv1/0/3/0/Conv": 1,
+    "/model/body/4/0/conv1/0/3/1/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Add": 2,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 2,
+    "/model/body/4/0/conv2/0/3/2/Conv": 1,
+    "/model/body/4/0/conv2/0/3/0/Conv": 1,
+    "/model/body/4/0/conv2/0/3/1/Conv": 1,
+    "/model/body/4/0/conv2/0/3/Add": 2,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 2,
+    "/model/body/4/1/conv1/0/3/2/Conv": 1,
+    "/model/body/4/1/conv1/0/3/0/Conv": 1,
+    "/model/body/4/1/conv1/0/3/1/Conv": 1,
+    "/model/body/4/1/conv1/0/3/Add": 2,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 2,
+    "/model/body/4/1/conv2/0/3/2/Conv": 1,
+    "/model/body/4/1/conv2/0/3/0/Conv": 1,
+    "/model/body/4/1/conv2/0/3/1/Conv": 1,
+    "/model/body/4/1/conv2/0/3/Add": 2,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "shiftsum",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "jgnj3k6mp",
+   "status": "SUCCESS",
+   "min_ms": 11.421,
+   "p50_ms": 12.1435,
+   "peak_mem_mb": 214.945792,
+   "layers": {
+    "NPU": 256
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/convs.2/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "/Sub": 1,
+    "node": 26,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 2,
+    "/model/body/0/3/convs.2/Conv": 1,
+    "/model/body/0/3/convs.0/Conv": 1,
+    "/model/body/0/3/convs.1/Conv": 1,
+    "/model/body/0/3/Add": 2,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 2,
+    "/model/body/1/0/conv1/0/3/2/Conv": 1,
+    "/model/body/1/0/conv1/0/3/0/Conv": 1,
+    "/model/body/1/0/conv1/0/3/1/Conv": 1,
+    "/model/body/1/0/conv1/0/3/Add": 2,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 2,
+    "/model/body/1/0/conv2/0/3/2/Conv": 1,
+    "/model/body/1/0/conv2/0/3/0/Conv": 1,
+    "/model/body/1/0/conv2/0/3/1/Conv": 1,
+    "/model/body/1/0/conv2/0/3/Add": 2,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 2,
+    "/model/body/1/1/conv1/0/3/2/Conv": 1,
+    "/model/body/1/1/conv1/0/3/0/Conv": 1,
+    "/model/body/1/1/conv1/0/3/1/Conv": 1,
+    "/model/body/1/1/conv1/0/3/Add": 2,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 2,
+    "/model/body/1/1/conv2/0/3/2/Conv": 1,
+    "/model/body/1/1/conv2/0/3/0/Conv": 1,
+    "/model/body/1/1/conv2/0/3/1/Conv": 1,
+    "/model/body/1/1/conv2/0/3/Add": 2,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 2,
+    "/model/body/2/0/conv1/0/3/2/Conv": 1,
+    "/model/body/2/0/conv1/0/3/0/Conv": 1,
+    "/model/body/2/0/conv1/0/3/1/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Add": 2,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 2,
+    "/model/body/2/0/conv2/0/3/2/Conv": 1,
+    "/model/body/2/0/conv2/0/3/0/Conv": 1,
+    "/model/body/2/0/conv2/0/3/1/Conv": 1,
+    "/model/body/2/0/conv2/0/3/Add": 2,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 2,
+    "/model/body/2/1/conv1/0/3/2/Conv": 1,
+    "/model/body/2/1/conv1/0/3/0/Conv": 1,
+    "/model/body/2/1/conv1/0/3/1/Conv": 1,
+    "/model/body/2/1/conv1/0/3/Add": 2,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 2,
+    "/model/body/2/1/conv2/0/3/2/Conv": 1,
+    "/model/body/2/1/conv2/0/3/0/Conv": 1,
+    "/model/body/2/1/conv2/0/3/1/Conv": 1,
+    "/model/body/2/1/conv2/0/3/Add": 2,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 2,
+    "/model/body/3/0/conv1/0/3/2/Conv": 1,
+    "/model/body/3/0/conv1/0/3/0/Conv": 1,
+    "/model/body/3/0/conv1/0/3/1/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Add": 2,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 2,
+    "/model/body/3/0/conv2/0/3/2/Conv": 1,
+    "/model/body/3/0/conv2/0/3/0/Conv": 1,
+    "/model/body/3/0/conv2/0/3/1/Conv": 1,
+    "/model/body/3/0/conv2/0/3/Add": 2,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 2,
+    "/model/body/3/1/conv1/0/3/2/Conv": 1,
+    "/model/body/3/1/conv1/0/3/0/Conv": 1,
+    "/model/body/3/1/conv1/0/3/1/Conv": 1,
+    "/model/body/3/1/conv1/0/3/Add": 2,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 2,
+    "/model/body/3/1/conv2/0/3/2/Conv": 1,
+    "/model/body/3/1/conv2/0/3/0/Conv": 1,
+    "/model/body/3/1/conv2/0/3/1/Conv": 1,
+    "/model/body/3/1/conv2/0/3/Add": 2,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 2,
+    "/model/body/4/0/conv1/0/3/2/Conv": 1,
+    "/model/body/4/0/conv1/0/3/0/Conv": 1,
+    "/model/body/4/0/conv1/0/3/1/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Add": 2,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 2,
+    "/model/body/4/0/conv2/0/3/2/Conv": 1,
+    "/model/body/4/0/conv2/0/3/0/Conv": 1,
+    "/model/body/4/0/conv2/0/3/1/Conv": 1,
+    "/model/body/4/0/conv2/0/3/Add": 2,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 2,
+    "/model/body/4/1/conv1/0/3/2/Conv": 1,
+    "/model/body/4/1/conv1/0/3/0/Conv": 1,
+    "/model/body/4/1/conv1/0/3/1/Conv": 1,
+    "/model/body/4/1/conv1/0/3/Add": 2,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 2,
+    "/model/body/4/1/conv2/0/3/2/Conv": 1,
+    "/model/body/4/1/conv2/0/3/0/Conv": 1,
+    "/model/body/4/1/conv2/0/3/1/Conv": 1,
+    "/model/body/4/1/conv2/0/3/Add": 2,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "cat_n4",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "j5wjq493g",
+   "status": "SUCCESS",
+   "min_ms": 11.626,
+   "p50_ms": 11.9035,
+   "peak_mem_mb": 189.17376,
+   "layers": {
+    "NPU": 156
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.434
+    ],
+    [
+     "CONCATENATION",
+     0.265
+    ],
+    [
+     "STRIDED_SLICE",
+     0.206
+    ],
+    [
+     "TRANSPOSE",
+     0.052
+    ],
+    [
+     "ADD",
+     0.025
+    ],
+    [
+     "SUB",
+     0.007
+    ],
+    [
+     "MUL",
+     0.006
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 3,
+    "RESHAPE": 2,
+    "SUB": 1,
+    "MUL": 1,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 51,
+    "ADD": 8,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "cat_n4",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "jg96wd4wg",
+   "status": "SUCCESS",
+   "min_ms": 11.793,
+   "p50_ms": 12.4695,
+   "peak_mem_mb": 188.788736,
+   "layers": {
+    "NPU": 156
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.432
+    ],
+    [
+     "CONCATENATION",
+     0.264
+    ],
+    [
+     "STRIDED_SLICE",
+     0.21
+    ],
+    [
+     "TRANSPOSE",
+     0.051
+    ],
+    [
+     "ADD",
+     0.025
+    ],
+    [
+     "SUB",
+     0.007
+    ],
+    [
+     "MUL",
+     0.006
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 3,
+    "RESHAPE": 2,
+    "SUB": 1,
+    "MUL": 1,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 51,
+    "ADD": 8,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "cat_n4",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jp1re6885",
+   "status": "SUCCESS",
+   "min_ms": 11.999,
+   "p50_ms": 12.5925,
+   "peak_mem_mb": 195.960832,
+   "layers": {
+    "NPU": 156
+   },
+   "time_by_type": [
+    [
+     "CONV_2D",
+     0.423
+    ],
+    [
+     "CONCATENATION",
+     0.255
+    ],
+    [
+     "STRIDED_SLICE",
+     0.228
+    ],
+    [
+     "TRANSPOSE",
+     0.05
+    ],
+    [
+     "ADD",
+     0.025
+    ],
+    [
+     "SUB",
+     0.007
+    ],
+    [
+     "MUL",
+     0.006
+    ],
+    [
+     "RESHAPE",
+     0.003
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 3,
+    "RESHAPE": 2,
+    "SUB": 1,
+    "MUL": 1,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "STRIDED_SLICE": 46,
+    "CONCATENATION": 51,
+    "ADD": 8,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "cat_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "jgdjo2vrg",
+   "status": "SUCCESS",
+   "min_ms": 11.344,
+   "p50_ms": 11.581,
+   "peak_mem_mb": 157.270016,
+   "layers": {
+    "NPU": 188
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/conv/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 9,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 3,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 3,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 3,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 3,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 3,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 3,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 3,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 3,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 3,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 3,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 3,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 3,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 3,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 3,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 3,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 3,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 3,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "cat_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "j57qx9dvp",
+   "status": "SUCCESS",
+   "min_ms": 11.395,
+   "p50_ms": 11.6615,
+   "peak_mem_mb": 128.96256,
+   "layers": {
+    "NPU": 188
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/conv/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 9,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 3,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 3,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 3,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 3,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 3,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 3,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 3,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 3,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 3,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 3,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 3,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 3,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 3,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 3,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 3,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 3,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 3,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "cat_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "jp4zv3w8g",
+   "status": "SUCCESS",
+   "min_ms": 11.365,
+   "p50_ms": 11.736,
+   "peak_mem_mb": 153.833472,
+   "layers": {
+    "NPU": 188
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/conv/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 9,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Slice": 2,
+    "/model/body/0/3/Concat": 3,
+    "/model/body/0/3/conv/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 2,
+    "/model/body/1/0/conv1/0/3/Concat": 3,
+    "/model/body/1/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 2,
+    "/model/body/1/0/conv2/0/3/Concat": 3,
+    "/model/body/1/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 2,
+    "/model/body/1/1/conv1/0/3/Concat": 3,
+    "/model/body/1/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 2,
+    "/model/body/1/1/conv2/0/3/Concat": 3,
+    "/model/body/1/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 5,
+    "/model/body/2/0/conv1/0/3/Concat": 3,
+    "/model/body/2/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 2,
+    "/model/body/2/0/conv2/0/3/Concat": 3,
+    "/model/body/2/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 2,
+    "/model/body/2/1/conv1/0/3/Concat": 3,
+    "/model/body/2/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 2,
+    "/model/body/2/1/conv2/0/3/Concat": 3,
+    "/model/body/2/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 5,
+    "": 2,
+    "/model/body/3/0/conv1/0/3/Concat": 3,
+    "/model/body/3/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 2,
+    "/model/body/3/0/conv2/0/3/Concat": 3,
+    "/model/body/3/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 2,
+    "/model/body/3/1/conv1/0/3/Concat": 3,
+    "/model/body/3/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 2,
+    "/model/body/3/1/conv2/0/3/Concat": 3,
+    "/model/body/3/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 5,
+    "/model/body/4/0/conv1/0/3/Concat": 3,
+    "/model/body/4/0/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 3,
+    "/model/body/4/0/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 3,
+    "/model/body/4/1/conv1/0/3/conv/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 3,
+    "/model/body/4/1/conv2/0/3/conv/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "padslice_n4",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jpxwyx135",
+   "status": "SUCCESS",
+   "min_ms": 19.985,
+   "p50_ms": 20.597,
+   "peak_mem_mb": 242.876416,
+   "layers": {
+    "NPU": 300
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.645
+    ],
+    [
+     "CONV_2D",
+     0.189
+    ],
+    [
+     "STRIDED_SLICE",
+     0.083
+    ],
+    [
+     "ADD",
+     0.075
+    ],
+    [
+     "SUB",
+     0.003
+    ],
+    [
+     "MUL",
+     0.002
+    ],
+    [
+     "CONCATENATION",
+     0.002
+    ],
+    [
+     "RESHAPE",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 71,
+    "RESHAPE": 2,
+    "SUB": 1,
+    "MUL": 18,
+    "PAD": 4,
+    "CONV_2D": 71,
+    "CONCATENATION": 17,
+    "STRIDED_SLICE": 54,
+    "ADD": 59,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "padslice_n4",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "j5mj38zd5",
+   "status": "SUCCESS",
+   "min_ms": 20.716,
+   "p50_ms": 21.66,
+   "peak_mem_mb": 196.087808,
+   "layers": {
+    "NPU": 300
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.642
+    ],
+    [
+     "CONV_2D",
+     0.191
+    ],
+    [
+     "STRIDED_SLICE",
+     0.083
+    ],
+    [
+     "ADD",
+     0.076
+    ],
+    [
+     "SUB",
+     0.003
+    ],
+    [
+     "MUL",
+     0.002
+    ],
+    [
+     "CONCATENATION",
+     0.002
+    ],
+    [
+     "RESHAPE",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 71,
+    "RESHAPE": 2,
+    "SUB": 1,
+    "MUL": 18,
+    "PAD": 4,
+    "CONV_2D": 71,
+    "CONCATENATION": 17,
+    "STRIDED_SLICE": 54,
+    "ADD": 59,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "padslice_n4",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jgnj3kekp",
+   "status": "SUCCESS",
+   "min_ms": 19.752,
+   "p50_ms": 20.9785,
+   "peak_mem_mb": 202.223616,
+   "layers": {
+    "NPU": 300
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.644
+    ],
+    [
+     "CONV_2D",
+     0.189
+    ],
+    [
+     "STRIDED_SLICE",
+     0.083
+    ],
+    [
+     "ADD",
+     0.075
+    ],
+    [
+     "SUB",
+     0.003
+    ],
+    [
+     "MUL",
+     0.002
+    ],
+    [
+     "CONCATENATION",
+     0.002
+    ],
+    [
+     "RESHAPE",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 71,
+    "RESHAPE": 2,
+    "SUB": 1,
+    "MUL": 18,
+    "PAD": 4,
+    "CONV_2D": 71,
+    "CONCATENATION": 17,
+    "STRIDED_SLICE": 54,
+    "ADD": 59,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "padslice_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "jprzewy05",
+   "status": "SUCCESS",
+   "min_ms": 10.748,
+   "p50_ms": 11.289,
+   "peak_mem_mb": 190.95552,
+   "layers": {
+    "NPU": 245
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/convs.2/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 20,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Concat": 1,
+    "/model/body/0/3/Slice": 3,
+    "/model/body/0/3/convs.2/Conv": 1,
+    "/model/body/0/3/convs.0/Conv": 1,
+    "/model/body/0/3/convs.1/Conv": 1,
+    "/model/body/0/3/Add": 2,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Concat": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 3,
+    "/model/body/1/0/conv1/0/3/2/Conv": 1,
+    "/model/body/1/0/conv1/0/3/0/Conv": 1,
+    "/model/body/1/0/conv1/0/3/1/Conv": 1,
+    "/model/body/1/0/conv1/0/3/Add": 2,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Concat": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 3,
+    "/model/body/1/0/conv2/0/3/2/Conv": 1,
+    "/model/body/1/0/conv2/0/3/0/Conv": 1,
+    "/model/body/1/0/conv2/0/3/1/Conv": 1,
+    "/model/body/1/0/conv2/0/3/Add": 2,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Concat": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 3,
+    "/model/body/1/1/conv1/0/3/2/Conv": 1,
+    "/model/body/1/1/conv1/0/3/0/Conv": 1,
+    "/model/body/1/1/conv1/0/3/1/Conv": 1,
+    "/model/body/1/1/conv1/0/3/Add": 2,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Concat": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 3,
+    "/model/body/1/1/conv2/0/3/2/Conv": 1,
+    "/model/body/1/1/conv2/0/3/0/Conv": 1,
+    "/model/body/1/1/conv2/0/3/1/Conv": 1,
+    "/model/body/1/1/conv2/0/3/Add": 2,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Concat": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 3,
+    "/model/body/2/0/conv1/0/3/2/Conv": 1,
+    "/model/body/2/0/conv1/0/3/0/Conv": 1,
+    "/model/body/2/0/conv1/0/3/1/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Add": 2,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Concat": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 3,
+    "/model/body/2/0/conv2/0/3/2/Conv": 1,
+    "/model/body/2/0/conv2/0/3/0/Conv": 1,
+    "/model/body/2/0/conv2/0/3/1/Conv": 1,
+    "/model/body/2/0/conv2/0/3/Add": 2,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Concat": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 3,
+    "/model/body/2/1/conv1/0/3/2/Conv": 1,
+    "/model/body/2/1/conv1/0/3/0/Conv": 1,
+    "/model/body/2/1/conv1/0/3/1/Conv": 1,
+    "/model/body/2/1/conv1/0/3/Add": 2,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Concat": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 3,
+    "/model/body/2/1/conv2/0/3/2/Conv": 1,
+    "/model/body/2/1/conv2/0/3/0/Conv": 1,
+    "/model/body/2/1/conv2/0/3/1/Conv": 1,
+    "/model/body/2/1/conv2/0/3/Add": 2,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Concat": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 3,
+    "/model/body/3/0/conv1/0/3/2/Conv": 1,
+    "/model/body/3/0/conv1/0/3/0/Conv": 1,
+    "/model/body/3/0/conv1/0/3/1/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Add": 2,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Concat": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 3,
+    "/model/body/3/0/conv2/0/3/2/Conv": 1,
+    "/model/body/3/0/conv2/0/3/0/Conv": 1,
+    "/model/body/3/0/conv2/0/3/1/Conv": 1,
+    "/model/body/3/0/conv2/0/3/Add": 2,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Concat": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 3,
+    "/model/body/3/1/conv1/0/3/2/Conv": 1,
+    "/model/body/3/1/conv1/0/3/0/Conv": 1,
+    "/model/body/3/1/conv1/0/3/1/Conv": 1,
+    "/model/body/3/1/conv1/0/3/Add": 2,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Concat": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 3,
+    "/model/body/3/1/conv2/0/3/2/Conv": 1,
+    "/model/body/3/1/conv2/0/3/0/Conv": 1,
+    "/model/body/3/1/conv2/0/3/1/Conv": 1,
+    "/model/body/3/1/conv2/0/3/Add": 2,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Concat": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 3,
+    "/model/body/4/0/conv1/0/3/2/Conv": 1,
+    "/model/body/4/0/conv1/0/3/0/Conv": 1,
+    "/model/body/4/0/conv1/0/3/1/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Add": 2,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 1,
+    "/model/body/4/0/conv2/0/3/Slice": 3,
+    "/model/body/4/0/conv2/0/3/2/Conv": 1,
+    "/model/body/4/0/conv2/0/3/0/Conv": 1,
+    "/model/body/4/0/conv2/0/3/1/Conv": 1,
+    "/model/body/4/0/conv2/0/3/Add": 2,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 1,
+    "/model/body/4/1/conv1/0/3/Slice": 3,
+    "/model/body/4/1/conv1/0/3/2/Conv": 1,
+    "/model/body/4/1/conv1/0/3/0/Conv": 1,
+    "/model/body/4/1/conv1/0/3/1/Conv": 1,
+    "/model/body/4/1/conv1/0/3/Add": 2,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 1,
+    "/model/body/4/1/conv2/0/3/Slice": 3,
+    "/model/body/4/1/conv2/0/3/2/Conv": 1,
+    "/model/body/4/1/conv2/0/3/0/Conv": 1,
+    "/model/body/4/1/conv2/0/3/1/Conv": 1,
+    "/model/body/4/1/conv2/0/3/Add": 2,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "padslice_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "jp22lemrp",
+   "status": "SUCCESS",
+   "min_ms": 10.819,
+   "p50_ms": 10.9735,
+   "peak_mem_mb": 133.214208,
+   "layers": {
+    "NPU": 245
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/convs.2/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 20,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Concat": 1,
+    "/model/body/0/3/Slice": 3,
+    "/model/body/0/3/convs.2/Conv": 1,
+    "/model/body/0/3/convs.0/Conv": 1,
+    "/model/body/0/3/convs.1/Conv": 1,
+    "/model/body/0/3/Add": 2,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Concat": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 3,
+    "/model/body/1/0/conv1/0/3/2/Conv": 1,
+    "/model/body/1/0/conv1/0/3/0/Conv": 1,
+    "/model/body/1/0/conv1/0/3/1/Conv": 1,
+    "/model/body/1/0/conv1/0/3/Add": 2,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Concat": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 3,
+    "/model/body/1/0/conv2/0/3/2/Conv": 1,
+    "/model/body/1/0/conv2/0/3/0/Conv": 1,
+    "/model/body/1/0/conv2/0/3/1/Conv": 1,
+    "/model/body/1/0/conv2/0/3/Add": 2,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Concat": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 3,
+    "/model/body/1/1/conv1/0/3/2/Conv": 1,
+    "/model/body/1/1/conv1/0/3/0/Conv": 1,
+    "/model/body/1/1/conv1/0/3/1/Conv": 1,
+    "/model/body/1/1/conv1/0/3/Add": 2,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Concat": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 3,
+    "/model/body/1/1/conv2/0/3/2/Conv": 1,
+    "/model/body/1/1/conv2/0/3/0/Conv": 1,
+    "/model/body/1/1/conv2/0/3/1/Conv": 1,
+    "/model/body/1/1/conv2/0/3/Add": 2,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Concat": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 3,
+    "/model/body/2/0/conv1/0/3/2/Conv": 1,
+    "/model/body/2/0/conv1/0/3/0/Conv": 1,
+    "/model/body/2/0/conv1/0/3/1/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Add": 2,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Concat": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 3,
+    "/model/body/2/0/conv2/0/3/2/Conv": 1,
+    "/model/body/2/0/conv2/0/3/0/Conv": 1,
+    "/model/body/2/0/conv2/0/3/1/Conv": 1,
+    "/model/body/2/0/conv2/0/3/Add": 2,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Concat": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 3,
+    "/model/body/2/1/conv1/0/3/2/Conv": 1,
+    "/model/body/2/1/conv1/0/3/0/Conv": 1,
+    "/model/body/2/1/conv1/0/3/1/Conv": 1,
+    "/model/body/2/1/conv1/0/3/Add": 2,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Concat": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 3,
+    "/model/body/2/1/conv2/0/3/2/Conv": 1,
+    "/model/body/2/1/conv2/0/3/0/Conv": 1,
+    "/model/body/2/1/conv2/0/3/1/Conv": 1,
+    "/model/body/2/1/conv2/0/3/Add": 2,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Concat": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 3,
+    "/model/body/3/0/conv1/0/3/2/Conv": 1,
+    "/model/body/3/0/conv1/0/3/0/Conv": 1,
+    "/model/body/3/0/conv1/0/3/1/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Add": 2,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Concat": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 3,
+    "/model/body/3/0/conv2/0/3/2/Conv": 1,
+    "/model/body/3/0/conv2/0/3/0/Conv": 1,
+    "/model/body/3/0/conv2/0/3/1/Conv": 1,
+    "/model/body/3/0/conv2/0/3/Add": 2,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Concat": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 3,
+    "/model/body/3/1/conv1/0/3/2/Conv": 1,
+    "/model/body/3/1/conv1/0/3/0/Conv": 1,
+    "/model/body/3/1/conv1/0/3/1/Conv": 1,
+    "/model/body/3/1/conv1/0/3/Add": 2,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Concat": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 3,
+    "/model/body/3/1/conv2/0/3/2/Conv": 1,
+    "/model/body/3/1/conv2/0/3/0/Conv": 1,
+    "/model/body/3/1/conv2/0/3/1/Conv": 1,
+    "/model/body/3/1/conv2/0/3/Add": 2,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Concat": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 3,
+    "/model/body/4/0/conv1/0/3/2/Conv": 1,
+    "/model/body/4/0/conv1/0/3/0/Conv": 1,
+    "/model/body/4/0/conv1/0/3/1/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Add": 2,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 1,
+    "/model/body/4/0/conv2/0/3/Slice": 3,
+    "/model/body/4/0/conv2/0/3/2/Conv": 1,
+    "/model/body/4/0/conv2/0/3/0/Conv": 1,
+    "/model/body/4/0/conv2/0/3/1/Conv": 1,
+    "/model/body/4/0/conv2/0/3/Add": 2,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 1,
+    "/model/body/4/1/conv1/0/3/Slice": 3,
+    "/model/body/4/1/conv1/0/3/2/Conv": 1,
+    "/model/body/4/1/conv1/0/3/0/Conv": 1,
+    "/model/body/4/1/conv1/0/3/1/Conv": 1,
+    "/model/body/4/1/conv1/0/3/Add": 2,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 1,
+    "/model/body/4/1/conv2/0/3/Slice": 3,
+    "/model/body/4/1/conv2/0/3/2/Conv": 1,
+    "/model/body/4/1/conv2/0/3/0/Conv": 1,
+    "/model/body/4/1/conv2/0/3/1/Conv": 1,
+    "/model/body/4/1/conv2/0/3/Add": 2,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "padslice_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "jpy96md85",
+   "status": "SUCCESS",
+   "min_ms": 10.763,
+   "p50_ms": 10.98,
+   "peak_mem_mb": 193.16736,
+   "layers": {
+    "NPU": 245
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Concat",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Slice",
+     0.0
+    ],
+    [
+     "/model/body/0/3/convs.2/Conv",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 20,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Concat": 1,
+    "/model/body/0/3/Slice": 3,
+    "/model/body/0/3/convs.2/Conv": 1,
+    "/model/body/0/3/convs.0/Conv": 1,
+    "/model/body/0/3/convs.1/Conv": 1,
+    "/model/body/0/3/Add": 2,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Concat": 1,
+    "/model/body/1/0/conv1/0/3/Slice": 3,
+    "/model/body/1/0/conv1/0/3/2/Conv": 1,
+    "/model/body/1/0/conv1/0/3/0/Conv": 1,
+    "/model/body/1/0/conv1/0/3/1/Conv": 1,
+    "/model/body/1/0/conv1/0/3/Add": 2,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Concat": 1,
+    "/model/body/1/0/conv2/0/3/Slice": 3,
+    "/model/body/1/0/conv2/0/3/2/Conv": 1,
+    "/model/body/1/0/conv2/0/3/0/Conv": 1,
+    "/model/body/1/0/conv2/0/3/1/Conv": 1,
+    "/model/body/1/0/conv2/0/3/Add": 2,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Concat": 1,
+    "/model/body/1/1/conv1/0/3/Slice": 3,
+    "/model/body/1/1/conv1/0/3/2/Conv": 1,
+    "/model/body/1/1/conv1/0/3/0/Conv": 1,
+    "/model/body/1/1/conv1/0/3/1/Conv": 1,
+    "/model/body/1/1/conv1/0/3/Add": 2,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Concat": 1,
+    "/model/body/1/1/conv2/0/3/Slice": 3,
+    "/model/body/1/1/conv2/0/3/2/Conv": 1,
+    "/model/body/1/1/conv2/0/3/0/Conv": 1,
+    "/model/body/1/1/conv2/0/3/1/Conv": 1,
+    "/model/body/1/1/conv2/0/3/Add": 2,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Concat": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 3,
+    "/model/body/2/0/conv1/0/3/2/Conv": 1,
+    "/model/body/2/0/conv1/0/3/0/Conv": 1,
+    "/model/body/2/0/conv1/0/3/1/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Add": 2,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Concat": 1,
+    "/model/body/2/0/conv2/0/3/Slice": 3,
+    "/model/body/2/0/conv2/0/3/2/Conv": 1,
+    "/model/body/2/0/conv2/0/3/0/Conv": 1,
+    "/model/body/2/0/conv2/0/3/1/Conv": 1,
+    "/model/body/2/0/conv2/0/3/Add": 2,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Concat": 1,
+    "/model/body/2/1/conv1/0/3/Slice": 3,
+    "/model/body/2/1/conv1/0/3/2/Conv": 1,
+    "/model/body/2/1/conv1/0/3/0/Conv": 1,
+    "/model/body/2/1/conv1/0/3/1/Conv": 1,
+    "/model/body/2/1/conv1/0/3/Add": 2,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Concat": 1,
+    "/model/body/2/1/conv2/0/3/Slice": 3,
+    "/model/body/2/1/conv2/0/3/2/Conv": 1,
+    "/model/body/2/1/conv2/0/3/0/Conv": 1,
+    "/model/body/2/1/conv2/0/3/1/Conv": 1,
+    "/model/body/2/1/conv2/0/3/Add": 2,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Concat": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 3,
+    "/model/body/3/0/conv1/0/3/2/Conv": 1,
+    "/model/body/3/0/conv1/0/3/0/Conv": 1,
+    "/model/body/3/0/conv1/0/3/1/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Add": 2,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Concat": 1,
+    "/model/body/3/0/conv2/0/3/Slice": 3,
+    "/model/body/3/0/conv2/0/3/2/Conv": 1,
+    "/model/body/3/0/conv2/0/3/0/Conv": 1,
+    "/model/body/3/0/conv2/0/3/1/Conv": 1,
+    "/model/body/3/0/conv2/0/3/Add": 2,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Concat": 1,
+    "/model/body/3/1/conv1/0/3/Slice": 3,
+    "/model/body/3/1/conv1/0/3/2/Conv": 1,
+    "/model/body/3/1/conv1/0/3/0/Conv": 1,
+    "/model/body/3/1/conv1/0/3/1/Conv": 1,
+    "/model/body/3/1/conv1/0/3/Add": 2,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Concat": 1,
+    "/model/body/3/1/conv2/0/3/Slice": 3,
+    "/model/body/3/1/conv2/0/3/2/Conv": 1,
+    "/model/body/3/1/conv2/0/3/0/Conv": 1,
+    "/model/body/3/1/conv2/0/3/1/Conv": 1,
+    "/model/body/3/1/conv2/0/3/Add": 2,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Concat": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 3,
+    "/model/body/4/0/conv1/0/3/2/Conv": 1,
+    "/model/body/4/0/conv1/0/3/0/Conv": 1,
+    "/model/body/4/0/conv1/0/3/1/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Add": 2,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Concat": 1,
+    "/model/body/4/0/conv2/0/3/Slice": 3,
+    "/model/body/4/0/conv2/0/3/2/Conv": 1,
+    "/model/body/4/0/conv2/0/3/0/Conv": 1,
+    "/model/body/4/0/conv2/0/3/1/Conv": 1,
+    "/model/body/4/0/conv2/0/3/Add": 2,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Concat": 1,
+    "/model/body/4/1/conv1/0/3/Slice": 3,
+    "/model/body/4/1/conv1/0/3/2/Conv": 1,
+    "/model/body/4/1/conv1/0/3/0/Conv": 1,
+    "/model/body/4/1/conv1/0/3/1/Conv": 1,
+    "/model/body/4/1/conv1/0/3/Add": 2,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Concat": 1,
+    "/model/body/4/1/conv2/0/3/Slice": 3,
+    "/model/body/4/1/conv2/0/3/2/Conv": 1,
+    "/model/body/4/1/conv2/0/3/0/Conv": 1,
+    "/model/body/4/1/conv2/0/3/1/Conv": 1,
+    "/model/body/4/1/conv2/0/3/Add": 2,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "dilated_n4",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jp0nl6r95",
+   "status": "SUCCESS",
+   "min_ms": 17.62,
+   "p50_ms": 18.42,
+   "peak_mem_mb": 199.401472,
+   "layers": {
+    "NPU": 218
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.243
+    ],
+    [
+     "ADD",
+     0.224
+    ],
+    [
+     "CONV_2D",
+     0.217
+    ],
+    [
+     "MUL",
+     0.194
+    ],
+    [
+     "RESHAPE",
+     0.101
+    ],
+    [
+     "STRIDED_SLICE",
+     0.017
+    ],
+    [
+     "SUB",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 88,
+    "RESHAPE": 36,
+    "SUB": 1,
+    "MUL": 18,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "ADD": 25,
+    "STRIDED_SLICE": 6,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "dilated_n4",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "jp8lz17kg",
+   "status": "SUCCESS",
+   "min_ms": 18.067,
+   "p50_ms": 18.6985,
+   "peak_mem_mb": 270.21312,
+   "layers": {
+    "NPU": 218
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.243
+    ],
+    [
+     "ADD",
+     0.224
+    ],
+    [
+     "CONV_2D",
+     0.217
+    ],
+    [
+     "MUL",
+     0.193
+    ],
+    [
+     "RESHAPE",
+     0.101
+    ],
+    [
+     "STRIDED_SLICE",
+     0.018
+    ],
+    [
+     "SUB",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 88,
+    "RESHAPE": 36,
+    "SUB": 1,
+    "MUL": 18,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "ADD": 25,
+    "STRIDED_SLICE": 6,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "dilated_n4",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jgkj38ywp",
+   "status": "SUCCESS",
+   "min_ms": 18.036,
+   "p50_ms": 18.5025,
+   "peak_mem_mb": 205.570048,
+   "layers": {
+    "NPU": 218
+   },
+   "time_by_type": [
+    [
+     "TRANSPOSE",
+     0.242
+    ],
+    [
+     "ADD",
+     0.225
+    ],
+    [
+     "CONV_2D",
+     0.215
+    ],
+    [
+     "MUL",
+     0.196
+    ],
+    [
+     "RESHAPE",
+     0.1
+    ],
+    [
+     "STRIDED_SLICE",
+     0.018
+    ],
+    [
+     "SUB",
+     0.003
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ],
+   "n_by_type": {
+    "TRANSPOSE": 88,
+    "RESHAPE": 36,
+    "SUB": 1,
+    "MUL": 18,
+    "PAD": 4,
+    "CONV_2D": 37,
+    "ADD": 25,
+    "STRIDED_SLICE": 6,
+    "MEAN": 1,
+    "FULLY_CONNECTED": 1,
+    "SOFTMAX": 1
+   }
+  },
+  {
+   "variant": "dilated_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "j5qj3v2ng",
+   "status": "SUCCESS",
+   "min_ms": 15.53,
+   "p50_ms": 16.046,
+   "peak_mem_mb": 188.096512,
+   "layers": {
+    "NPU": 214
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Transpose",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Reshape",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 20,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Transpose": 1,
+    "/model/body/0/3/Reshape": 2,
+    "Transpose": 51,
+    "/model/body/0/3/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Transpose": 1,
+    "/model/body/1/0/conv1/0/3/Reshape": 2,
+    "/model/body/1/0/conv1/0/3/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Transpose": 1,
+    "/model/body/1/0/conv2/0/3/Reshape": 2,
+    "/model/body/1/0/conv2/0/3/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Transpose": 1,
+    "/model/body/1/1/conv1/0/3/Reshape": 2,
+    "/model/body/1/1/conv1/0/3/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Transpose": 1,
+    "/model/body/1/1/conv2/0/3/Reshape": 2,
+    "/model/body/1/1/conv2/0/3/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Transpose": 1,
+    "/model/body/2/0/conv1/0/3/Reshape": 2,
+    "/model/body/2/0/conv1/0/3/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Transpose": 1,
+    "/model/body/2/0/conv2/0/3/Reshape": 2,
+    "/model/body/2/0/conv2/0/3/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Transpose": 1,
+    "/model/body/2/1/conv1/0/3/Reshape": 2,
+    "/model/body/2/1/conv1/0/3/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Transpose": 1,
+    "/model/body/2/1/conv2/0/3/Reshape": 2,
+    "/model/body/2/1/conv2/0/3/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Transpose": 1,
+    "/model/body/3/0/conv1/0/3/Reshape": 2,
+    "/model/body/3/0/conv1/0/3/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Transpose": 1,
+    "/model/body/3/0/conv2/0/3/Reshape": 2,
+    "/model/body/3/0/conv2/0/3/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Transpose": 1,
+    "/model/body/3/1/conv1/0/3/Reshape": 2,
+    "/model/body/3/1/conv1/0/3/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Transpose": 1,
+    "/model/body/3/1/conv2/0/3/Reshape": 2,
+    "/model/body/3/1/conv2/0/3/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Transpose": 1,
+    "/model/body/4/0/conv1/0/3/Reshape": 2,
+    "/model/body/4/0/conv1/0/3/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Transpose": 1,
+    "/model/body/4/0/conv2/0/3/Reshape": 2,
+    "/model/body/4/0/conv2/0/3/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Transpose": 1,
+    "/model/body/4/1/conv1/0/3/Reshape": 2,
+    "/model/body/4/1/conv1/0/3/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Transpose": 1,
+    "/model/body/4/1/conv2/0/3/Reshape": 2,
+    "/model/body/4/1/conv2/0/3/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "dilated_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "jglj3lkj5",
+   "status": "SUCCESS",
+   "min_ms": 15.955,
+   "p50_ms": 16.0835,
+   "peak_mem_mb": 133.124096,
+   "layers": {
+    "NPU": 214
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Transpose",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Reshape",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 20,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Transpose": 1,
+    "/model/body/0/3/Reshape": 2,
+    "Transpose": 51,
+    "/model/body/0/3/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Transpose": 1,
+    "/model/body/1/0/conv1/0/3/Reshape": 2,
+    "/model/body/1/0/conv1/0/3/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Transpose": 1,
+    "/model/body/1/0/conv2/0/3/Reshape": 2,
+    "/model/body/1/0/conv2/0/3/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Transpose": 1,
+    "/model/body/1/1/conv1/0/3/Reshape": 2,
+    "/model/body/1/1/conv1/0/3/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Transpose": 1,
+    "/model/body/1/1/conv2/0/3/Reshape": 2,
+    "/model/body/1/1/conv2/0/3/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Transpose": 1,
+    "/model/body/2/0/conv1/0/3/Reshape": 2,
+    "/model/body/2/0/conv1/0/3/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Transpose": 1,
+    "/model/body/2/0/conv2/0/3/Reshape": 2,
+    "/model/body/2/0/conv2/0/3/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Transpose": 1,
+    "/model/body/2/1/conv1/0/3/Reshape": 2,
+    "/model/body/2/1/conv1/0/3/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Transpose": 1,
+    "/model/body/2/1/conv2/0/3/Reshape": 2,
+    "/model/body/2/1/conv2/0/3/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Transpose": 1,
+    "/model/body/3/0/conv1/0/3/Reshape": 2,
+    "/model/body/3/0/conv1/0/3/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Transpose": 1,
+    "/model/body/3/0/conv2/0/3/Reshape": 2,
+    "/model/body/3/0/conv2/0/3/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Transpose": 1,
+    "/model/body/3/1/conv1/0/3/Reshape": 2,
+    "/model/body/3/1/conv1/0/3/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Transpose": 1,
+    "/model/body/3/1/conv2/0/3/Reshape": 2,
+    "/model/body/3/1/conv2/0/3/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Transpose": 1,
+    "/model/body/4/0/conv1/0/3/Reshape": 2,
+    "/model/body/4/0/conv1/0/3/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Transpose": 1,
+    "/model/body/4/0/conv2/0/3/Reshape": 2,
+    "/model/body/4/0/conv2/0/3/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Transpose": 1,
+    "/model/body/4/1/conv1/0/3/Reshape": 2,
+    "/model/body/4/1/conv1/0/3/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Transpose": 1,
+    "/model/body/4/1/conv2/0/3/Reshape": 2,
+    "/model/body/4/1/conv2/0/3/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  },
+  {
+   "variant": "dilated_n4",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "j56knw16g",
+   "status": "SUCCESS",
+   "min_ms": 15.554,
+   "p50_ms": 16.3585,
+   "peak_mem_mb": 171.35616,
+   "layers": {
+    "NPU": 214
+   },
+   "time_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Sub",
+     0.0
+    ],
+    [
+     "/model/body/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/body/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Transpose",
+     0.0
+    ],
+    [
+     "/model/body/0/3/Reshape",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ]
+   ],
+   "n_by_type": {
+    "Input": 1,
+    "node": 20,
+    "/model/Sub": 1,
+    "/model/body/0/0/conv/Conv": 1,
+    "/model/body/0/2/Relu": 1,
+    "/model/body/0/3/Transpose": 1,
+    "/model/body/0/3/Reshape": 2,
+    "Transpose": 51,
+    "/model/body/0/3/Conv": 1,
+    "/model/body/0/5/Relu": 1,
+    "/model/body/1/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv1/0/2/Relu": 1,
+    "/model/body/1/0/conv1/0/3/Transpose": 1,
+    "/model/body/1/0/conv1/0/3/Reshape": 2,
+    "/model/body/1/0/conv1/0/3/Conv": 1,
+    "/model/body/1/0/conv1/2/Relu": 1,
+    "/model/body/1/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/0/conv2/0/2/Relu": 1,
+    "/model/body/1/0/conv2/0/3/Transpose": 1,
+    "/model/body/1/0/conv2/0/3/Reshape": 2,
+    "/model/body/1/0/conv2/0/3/Conv": 1,
+    "/model/body/1/0/Add": 1,
+    "/model/body/1/0/relu/Relu": 1,
+    "/model/body/1/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv1/0/2/Relu": 1,
+    "/model/body/1/1/conv1/0/3/Transpose": 1,
+    "/model/body/1/1/conv1/0/3/Reshape": 2,
+    "/model/body/1/1/conv1/0/3/Conv": 1,
+    "/model/body/1/1/conv1/2/Relu": 1,
+    "/model/body/1/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/1/1/conv2/0/2/Relu": 1,
+    "/model/body/1/1/conv2/0/3/Transpose": 1,
+    "/model/body/1/1/conv2/0/3/Reshape": 2,
+    "/model/body/1/1/conv2/0/3/Conv": 1,
+    "/model/body/1/1/Add": 1,
+    "/model/body/1/1/relu/Relu": 1,
+    "/model/body/2/0/downsample/0/Slice": 1,
+    "/model/body/2/0/downsample/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv1/0/2/Relu": 1,
+    "/model/body/2/0/conv1/0/3/Transpose": 1,
+    "/model/body/2/0/conv1/0/3/Reshape": 2,
+    "/model/body/2/0/conv1/0/3/Conv": 1,
+    "/model/body/2/0/conv1/0/3/Slice": 1,
+    "/model/body/2/0/conv1/2/Relu": 1,
+    "/model/body/2/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/0/conv2/0/2/Relu": 1,
+    "/model/body/2/0/conv2/0/3/Transpose": 1,
+    "/model/body/2/0/conv2/0/3/Reshape": 2,
+    "/model/body/2/0/conv2/0/3/Conv": 1,
+    "/model/body/2/0/Add": 1,
+    "/model/body/2/0/relu/Relu": 1,
+    "/model/body/2/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv1/0/2/Relu": 1,
+    "/model/body/2/1/conv1/0/3/Transpose": 1,
+    "/model/body/2/1/conv1/0/3/Reshape": 2,
+    "/model/body/2/1/conv1/0/3/Conv": 1,
+    "/model/body/2/1/conv1/2/Relu": 1,
+    "/model/body/2/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/2/1/conv2/0/2/Relu": 1,
+    "/model/body/2/1/conv2/0/3/Transpose": 1,
+    "/model/body/2/1/conv2/0/3/Reshape": 2,
+    "/model/body/2/1/conv2/0/3/Conv": 1,
+    "/model/body/2/1/Add": 1,
+    "/model/body/2/1/relu/Relu": 1,
+    "/model/body/3/0/downsample/0/Slice": 1,
+    "/model/body/3/0/downsample/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv1/0/2/Relu": 1,
+    "/model/body/3/0/conv1/0/3/Transpose": 1,
+    "/model/body/3/0/conv1/0/3/Reshape": 2,
+    "/model/body/3/0/conv1/0/3/Conv": 1,
+    "/model/body/3/0/conv1/0/3/Slice": 1,
+    "/model/body/3/0/conv1/2/Relu": 1,
+    "/model/body/3/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/0/conv2/0/2/Relu": 1,
+    "/model/body/3/0/conv2/0/3/Transpose": 1,
+    "/model/body/3/0/conv2/0/3/Reshape": 2,
+    "/model/body/3/0/conv2/0/3/Conv": 1,
+    "/model/body/3/0/Add": 1,
+    "/model/body/3/0/relu/Relu": 1,
+    "/model/body/3/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv1/0/2/Relu": 1,
+    "/model/body/3/1/conv1/0/3/Transpose": 1,
+    "/model/body/3/1/conv1/0/3/Reshape": 2,
+    "/model/body/3/1/conv1/0/3/Conv": 1,
+    "/model/body/3/1/conv1/2/Relu": 1,
+    "/model/body/3/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/3/1/conv2/0/2/Relu": 1,
+    "/model/body/3/1/conv2/0/3/Transpose": 1,
+    "/model/body/3/1/conv2/0/3/Reshape": 2,
+    "/model/body/3/1/conv2/0/3/Conv": 1,
+    "/model/body/3/1/Add": 1,
+    "/model/body/3/1/relu/Relu": 1,
+    "/model/body/4/0/downsample/0/Slice": 1,
+    "/model/body/4/0/downsample/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv1/0/2/Relu": 1,
+    "/model/body/4/0/conv1/0/3/Transpose": 1,
+    "/model/body/4/0/conv1/0/3/Reshape": 2,
+    "/model/body/4/0/conv1/0/3/Conv": 1,
+    "/model/body/4/0/conv1/0/3/Slice": 1,
+    "/model/body/4/0/conv1/2/Relu": 1,
+    "/model/body/4/0/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/0/conv2/0/2/Relu": 1,
+    "/model/body/4/0/conv2/0/3/Transpose": 1,
+    "/model/body/4/0/conv2/0/3/Reshape": 2,
+    "/model/body/4/0/conv2/0/3/Conv": 1,
+    "/model/body/4/0/Add": 1,
+    "/model/body/4/0/relu/Relu": 1,
+    "/model/body/4/1/conv1/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv1/0/2/Relu": 1,
+    "/model/body/4/1/conv1/0/3/Transpose": 1,
+    "/model/body/4/1/conv1/0/3/Reshape": 2,
+    "/model/body/4/1/conv1/0/3/Conv": 1,
+    "/model/body/4/1/conv1/2/Relu": 1,
+    "/model/body/4/1/conv2/0/0/conv/Conv": 1,
+    "/model/body/4/1/conv2/0/2/Relu": 1,
+    "/model/body/4/1/conv2/0/3/Transpose": 1,
+    "/model/body/4/1/conv2/0/3/Reshape": 2,
+    "/model/body/4/1/conv2/0/3/Conv": 1,
+    "/model/body/4/1/Add": 1,
+    "/model/body/4/1/relu/Relu": 1,
+    "/model/Transpose": 1,
+    "/model/avgpool/ReduceMean": 1,
+    "/model/fc/Gemm": 1,
+    "/Softmax": 1,
+    "Output": 1
+   }
+  }
+ ]
+}

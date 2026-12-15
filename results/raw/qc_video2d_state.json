@@ -1,0 +1,182 @@
+{
+ "stock": {
+  "model_id": "mm5d000o2",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "j56knd6vg",
+  "compile.float.QNN_DLC": "jp3yewkxg",
+  "profile.float.TFLITE": [
+   "jgjjewx7g",
+   "jpejkl975",
+   "jgz1r4ezp"
+  ],
+  "profile.float.QNN_DLC": [
+   "j5wjq1ozg",
+   "jg96wxvqg",
+   "jp1rev0k5"
+  ]
+ },
+ "conv2d": {
+  "max_abs_diff_probs": 4.172325134277344e-07,
+  "max_abs_diff_logits": 6.67572021484375e-06,
+  "logit_abs_max": 13.94835376739502,
+  "top1_same": true,
+  "model_id": "mn7l777ov",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "jgoj34y45",
+  "compile.float.QNN_DLC": "jpvjv937p",
+  "profile.float.TFLITE": [
+   "jgdjozwkg",
+   "j5wjq1ojg",
+   "jg96wxvvg"
+  ],
+  "profile.float.QNN_DLC": [
+   "jp1rev0l5",
+   "jgdjozwlg",
+   "j57qx7wrp"
+  ]
+ },
+ "pad4d": {
+  "max_abs_diff_probs": 0.0,
+  "max_abs_diff_logits": 0.0,
+  "logit_abs_max": 13.94835376739502,
+  "top1_same": true,
+  "model_id": "mn7l777yo",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "jp4zv3rlg",
+  "compile.float.QNN_DLC": "jpxwyxo95",
+  "profile.float.TFLITE": [
+   "jgkj38xop",
+   "j5qj3vqmg",
+   "jglj3lml5"
+  ],
+  "profile.float.QNN_DLC": [
+   "j56knw47g",
+   "jp3ye60zg",
+   "jgoj386d5"
+  ]
+ },
+ "shiftcat": {
+  "max_abs_diff_probs": 8.046627044677734e-07,
+  "max_abs_diff_logits": 3.814697265625e-06,
+  "logit_abs_max": 13.94835376739502,
+  "top1_same": true,
+  "model_id": "mn1z666x4",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "j5mj38xq5",
+  "compile.float.QNN_DLC": "jgnj3kvmp",
+  "profile.float.TFLITE": [
+   "jpvjv7kmp",
+   "jgjjeqn8g",
+   "jpejkym05"
+  ],
+  "profile.float.QNN_DLC": [
+   "jgz1rnd6p",
+   "j5wjq46jg",
+   "jg96wdnvg"
+  ]
+ },
+ "shiftsum": {
+  "max_abs_diff_probs": 3.725290298461914e-07,
+  "max_abs_diff_logits": 2.86102294921875e-06,
+  "logit_abs_max": 13.94835376739502,
+  "top1_same": true,
+  "model_id": "mmx7yyyge",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "jp0nl60e5",
+  "compile.float.QNN_DLC": "jp8lz1y8g",
+  "profile.float.TFLITE": [
+   "jgdjo21lg",
+   "j57qx9yrp",
+   "jp4zv3llg"
+  ],
+  "profile.float.QNN_DLC": [
+   "jpxwyxk95",
+   "j5mj38nq5",
+   "jgnj3k6mp"
+  ]
+ },
+ "cat_n4": {
+  "max_abs_diff_probs": 8.046627044677734e-07,
+  "max_abs_diff_logits": 3.814697265625e-06,
+  "logit_abs_max": 13.94835376739502,
+  "top1_same": true,
+  "model_id": "mnlvdd9wo",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "jpejkyk15",
+  "compile.float.QNN_DLC": "jgz1rnrkp",
+  "profile.float.TFLITE": [
+   "j5wjq493g",
+   "jg96wd4wg",
+   "jp1re6885"
+  ],
+  "profile.float.QNN_DLC": [
+   "jgdjo2vrg",
+   "j57qx9dvp",
+   "jp4zv3w8g"
+  ]
+ },
+ "padslice_n4": {
+  "max_abs_diff_probs": 3.725290298461914e-07,
+  "max_abs_diff_logits": 2.86102294921875e-06,
+  "logit_abs_max": 13.94835376739502,
+  "top1_same": true,
+  "model_id": "mno3xxkzp",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "j5wjq496g",
+  "compile.float.QNN_DLC": "jg96wd4lg",
+  "profile.float.TFLITE": [
+   "jpxwyx135",
+   "j5mj38zd5",
+   "jgnj3kekp"
+  ],
+  "profile.float.QNN_DLC": [
+   "jprzewy05",
+   "jp22lemrp",
+   "jpy96md85"
+  ]
+ },
+ "dilated_n4": {
+  "max_abs_diff_probs": 4.172325134277344e-07,
+  "max_abs_diff_logits": 6.67572021484375e-06,
+  "logit_abs_max": 13.94835376739502,
+  "top1_same": true,
+  "model_id": "mqexvvwo5",
+  "options": {
+   "TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video"
+  },
+  "compile.float.TFLITE": "jp1re6825",
+  "compile.float.QNN_DLC": "jgdjo2veg",
+  "profile.float.TFLITE": [
+   "jp0nl6r95",
+   "jp8lz17kg",
+   "jgkj38ywp"
+  ],
+  "profile.float.QNN_DLC": [
+   "j5qj3v2ng",
+   "jglj3lkj5",
+   "j56knw16g"
+  ]
+ }
+}

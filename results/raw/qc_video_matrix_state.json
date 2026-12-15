@@ -1,0 +1,290 @@
+{
+ "resnet_2plus1d.stock": {
+  "model_id": "mqexvvwgk",
+  "onnx": "jp1re6xl5",
+  "quantize": "j57qx4rrp",
+  "options": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+  },
+  "compile.float.TFLITE.S25": "jp4zv1rlg",
+  "compile.float.TFLITE.S24": "jpxwy4o95",
+  "compile.float.TFLITE.S23": "j5mj3mxq5",
+  "compile.float.QNN_DLC.S25": "jgnj3nvmp",
+  "compile.w8a8.TFLITE.S25": "jprze03e5",
+  "compile.w8a8.QNN_DLC.S25": "jp22lwymp",
+  "profile.float.TFLITE.S25": [
+   "j5mj3meq5",
+   "jgnj3n0mp",
+   "jprze06e5"
+  ],
+  "profile.float.TFLITE.S24": [
+   "jp22lwxmp",
+   "jpy96xz45",
+   "jp0nlj4e5"
+  ],
+  "profile.float.TFLITE.S23": [
+   "jp8lzx28g",
+   "jgkj34vop",
+   "j5qj3y0mg"
+  ],
+  "profile.float.QNN_DLC.S25": [
+   "jglj3x4l5",
+   "j56kn727g",
+   "jp3ye9nzg"
+  ],
+  "profile.w8a8.TFLITE.S25": [
+   "jgoj3rzd5",
+   "jpvjvdqmp",
+   "jgjje7d8g"
+  ],
+  "profile.w8a8.QNN_DLC.S25": [
+   "jpejkzo05",
+   "jgz1rm26p",
+   "j5wjq7wjg"
+  ]
+ },
+ "resnet_2plus1d.conv2d": {
+  "max_abs_diff_probs": 8.046627044677734e-07,
+  "top1_same": true,
+  "model_id": "mmdyvv1x0",
+  "onnx": "jpy96x345",
+  "quantize": "jp0nlj0e5",
+  "options": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+  },
+  "compile.float.TFLITE.S25": "jp8lzxy8g",
+  "compile.float.TFLITE.S24": "jgkj34xop",
+  "compile.float.TFLITE.S23": "jglj3xml5",
+  "compile.float.QNN_DLC.S25": "j56kn747g",
+  "compile.w8a8.TFLITE.S25": "jp3ye90zg",
+  "compile.w8a8.QNN_DLC.S25": "jgoj3r6d5",
+  "profile.float.TFLITE.S25": [
+   "jg96wm0vg",
+   "jp1rej2l5",
+   "jgdjo3nlg"
+  ],
+  "profile.float.TFLITE.S24": [
+   "j5wjq726g",
+   "jg96wmjlg",
+   "jp1rejy25"
+  ],
+  "profile.float.TFLITE.S23": [
+   "jgdjo3eeg",
+   "j57qx40lp",
+   "jpxwy4n15"
+  ],
+  "profile.float.QNN_DLC.S25": [
+   "j5mj3mqw5",
+   "jgnj3nlrp",
+   "jprze0895"
+  ],
+  "profile.w8a8.TFLITE.S25": [
+   "jpy96xr75",
+   "jp0nlj365",
+   "jp8lzx0xg"
+  ],
+  "profile.w8a8.QNN_DLC.S25": [
+   "jgkj3472p",
+   "j5qj3ye4g",
+   "jglj3x685"
+  ]
+ },
+ "resnet_mixed.stock": {
+  "model_id": "mno3xxkjk",
+  "onnx": "jpvjvdkmp",
+  "quantize": "jgjje7n8g",
+  "options": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+  },
+  "compile.float.TFLITE.S25": "jpejkzm05",
+  "compile.float.TFLITE.S24": "jgz1rmd6p",
+  "compile.float.TFLITE.S23": "j5wjq76jg",
+  "compile.float.QNN_DLC.S25": "jg96wmnvg",
+  "compile.w8a8.TFLITE.S25": "jp1rejzl5",
+  "compile.w8a8.QNN_DLC.S25": "jgdjo31lg",
+  "profile.float.TFLITE.S25": [
+   "j56kn7e0g",
+   "jp3ye9vlg",
+   "jgoj3rkx5"
+  ],
+  "profile.float.TFLITE.S24": [
+   "jpvjvd0jp",
+   "jpejkze15",
+   "jgz1rmokp"
+  ],
+  "profile.float.TFLITE.S23": [
+   "j5wjq736g",
+   "jg96wmylg",
+   "jp1rejw25"
+  ],
+  "profile.float.QNN_DLC.S25": [
+   "jgdjo3qeg",
+   "j57qx4llp",
+   "jp4zv1dvg"
+  ],
+  "profile.w8a8.TFLITE.S25": [
+   "jpxwy4615",
+   "j5mj3m6w5",
+   "jgnj3nmrp"
+  ],
+  "profile.w8a8.QNN_DLC.S25": [
+   "jprze0295",
+   "jp22lw94p",
+   "jpy96xj75"
+  ]
+ },
+ "resnet_mixed.conv2d": {
+  "max_abs_diff_probs": 2.60770320892334e-08,
+  "top1_same": true,
+  "model_id": "mmr6yyvz2",
+  "onnx": "j57qx4yrp",
+  "quantize": "jp4zv1llg",
+  "options": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+  },
+  "compile.float.TFLITE.S25": "jpxwy4k95",
+  "compile.float.TFLITE.S24": "j5mj3mnq5",
+  "compile.float.TFLITE.S23": "jgnj3n6mp",
+  "compile.float.QNN_DLC.S25": "jprze0ve5",
+  "compile.w8a8.TFLITE.S25": "jp22lwkmp",
+  "compile.w8a8.QNN_DLC.S25": "jpy96x145",
+  "profile.float.TFLITE.S25": [
+   "jp0nlj265",
+   "jp8lzxmxg",
+   "jgkj34q2p"
+  ],
+  "profile.float.TFLITE.S24": [
+   "j5qj3yr4g",
+   "jglj3x285",
+   "j56kn7z0g"
+  ],
+  "profile.float.TFLITE.S23": [
+   "jp3ye91lg",
+   "jgoj3rnx5",
+   "jgjje72xg"
+  ],
+  "profile.float.QNN_DLC.S25": [
+   "jgz1rmjkp",
+   "j5wjq7q6g",
+   "jg96wmwlg"
+  ],
+  "profile.w8a8.TFLITE.S25": [
+   "jp1reje25",
+   "jgdjo3oeg",
+   "j57qx4xlp"
+  ],
+  "profile.w8a8.QNN_DLC.S25": [
+   "jp4zv1vvg",
+   "jpxwy4y15",
+   "j5mj3m3w5"
+  ]
+ },
+ "resnet_3d.stock": {
+  "model_id": "mq3ekkzxk",
+  "onnx": "jp0nljze5",
+  "quantize": "jglj3xvl5",
+  "options": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+  },
+  "compile.float.TFLITE.S25": "j56kn7y7g",
+  "compile.float.TFLITE.S24": "jp3ye9jzg",
+  "compile.float.TFLITE.S23": "jgoj3r2d5",
+  "compile.float.QNN_DLC.S25": "jpvjvd6mp",
+  "compile.w8a8.TFLITE.S25": "jgjje7v8g",
+  "compile.w8a8.QNN_DLC.S25": "jpejkzd05",
+  "profile.float.TFLITE.S25": [
+   "jgnj3n3rp",
+   "jprze0e95",
+   "jp22lwl4p"
+  ],
+  "profile.float.TFLITE.S24": [
+   "jpy96x675",
+   "jp0nljl65",
+   "jp8lzxzxg"
+  ],
+  "profile.float.TFLITE.S23": [
+   "jgkj3432p",
+   "j5qj3y34g",
+   "jglj3x385"
+  ],
+  "profile.float.QNN_DLC.S25": [
+   "j56kn7n0g",
+   "jp3ye9elg",
+   "jgoj3r3x5"
+  ],
+  "profile.w8a8.TFLITE.S25": [
+   "jpvjvdvjp",
+   "jgjje7exg",
+   "jpejkzk15"
+  ],
+  "profile.w8a8.QNN_DLC.S25": [
+   "jgz1rmrkp",
+   "j5wjq796g",
+   "jg96wm4lg"
+  ]
+ },
+ "resnet_3d.conv2d": {
+  "max_abs_diff_probs": 2.980232238769531e-07,
+  "top1_same": true,
+  "model_id": "mn1z66j44",
+  "onnx": "jgz1rm36p",
+  "quantize": "j5wjq7ejg",
+  "options": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io"
+  },
+  "compile.float.TFLITE.S25": "jg96wmlvg",
+  "compile.float.TFLITE.S24": "jp1rej4l5",
+  "compile.float.TFLITE.S23": "jgdjo3xlg",
+  "compile.float.QNN_DLC.S25": "j57qx42rp",
+  "compile.w8a8.TFLITE.S25": "jp4zv1nlg",
+  "compile.w8a8.QNN_DLC.S25": "jpxwy4995",
+  "profile.float.TFLITE.S25": [
+   "jp1rej825",
+   "jgdjo3veg",
+   "j57qx4dlp"
+  ],
+  "profile.float.TFLITE.S24": [
+   "jp4zv1wvg",
+   "jpxwy4115",
+   "j5mj3mzw5"
+  ],
+  "profile.float.TFLITE.S23": [
+   "jgnj3nerp",
+   "jprze0y95",
+   "jp22lwm4p"
+  ],
+  "profile.float.QNN_DLC.S25": [
+   "jpy96xd75",
+   "jp0nljr65",
+   "jp8lzx7xg"
+  ],
+  "profile.w8a8.TFLITE.S25": [
+   "jgkj34y2p",
+   "j5qj3y24g",
+   "jglj3xk85"
+  ],
+  "profile.w8a8.QNN_DLC.S25": [
+   "j56kn710g",
+   "jp3ye9mlg",
+   "jgoj3rvx5"
+  ]
+ }
+}
