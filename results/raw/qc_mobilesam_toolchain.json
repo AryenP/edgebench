@@ -1,0 +1,53 @@
+{
+ "published_tool_versions": {
+  "RUNTIME_TFLITE": {
+   "litert": "1.4.2",
+   "qairt": "2.51.0.260929181845"
+  },
+  "RUNTIME_QNN_DLC": {
+   "qairt": "2.51.0.260929181845"
+  },
+  "RUNTIME_ONNX": {
+   "onnx_runtime": "1.30.0",
+   "qairt": "2.51.0.260929181845"
+  }
+ },
+ "our_jobs": {
+  "TFLITE": {
+   "profile_job": "jpvjv2vjp",
+   "hub_release": "aihub-2026.12.11.0",
+   "qnn": "2.51.0.260929181845",
+   "qairt_sdk": "2.51.0",
+   "litert": "1.4.2"
+  },
+  "QNN_DLC": {
+   "profile_job": "jgz1rzrkp",
+   "hub_release": "aihub-2026.12.11.0",
+   "qairt_sdk": "2.51.0"
+  }
+ },
+ "ai_hub_frameworks": [
+  {
+   "name": "QAIRT",
+   "api_version": "2.51",
+   "tags": [
+    "default"
+   ],
+   "full_version": "2.51.0.260929181845"
+  },
+  {
+   "name": "QAIRT",
+   "api_version": "2.52",
+   "tags": [],
+   "full_version": "2.52.0.261104115025"
+  },
+  {
+   "name": "QAIRT",
+   "api_version": "2.53",
+   "tags": [
+    "latest"
+   ],
+   "full_version": "2.53.0.261127142438"
+  }
+ ]
+}

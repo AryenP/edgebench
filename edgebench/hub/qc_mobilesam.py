@@ -45,6 +45,8 @@ DEVICES = {
     "S24": "Samsung Galaxy S24 (Family)",
     "S23": "Samsung Galaxy S23 (Family)",
     "S22": "Samsung Galaxy S22 (Family)",
+    # The exact device named in perf.yaml, to compare with the published number on the same model.
+    "S25-base": "Samsung Galaxy S25",
 }
 # Device names used in perf.yaml for the published numbers.
 PUBLISHED_DEVICES = {
@@ -67,6 +69,7 @@ CELLS = (
         for rt in ("TFLITE", "QNN_DLC")
     ]
 )
+CELLS += [(v, "TFLITE", "S25-base") for v in ("stock", "mlpmap")]
 INFER = [(v, rt, "S25") for v in ("stock", "mlpmap") for rt in ("TFLITE", "QNN_DLC")]
 N_PROFILE = 3
 

@@ -76,7 +76,13 @@
    }
   },
   "inference.float.TFLITE.S25": "jgdjv2d6g",
-  "inference.float.QNN_DLC.S25": "jp4zw3y2g"
+  "inference.float.QNN_DLC.S25": "jp4zw3y2g",
+  "compile.float.TFLITE.S25-base": "j56k18r6g",
+  "profile.float.TFLITE.S25-base": [
+   "jgojvloq5",
+   "jpvjwl9kp",
+   "jgjjlrwvg"
+  ]
  },
  "rank4": {
   "max_abs_diff_vs_stock": 0.0,
@@ -179,7 +185,13 @@
    }
   },
   "inference.float.TFLITE.S25": "j5mjz8075",
-  "inference.float.QNN_DLC.S25": "jprzywlk5"
+  "inference.float.QNN_DLC.S25": "jprzywlk5",
+  "compile.float.TFLITE.S25-base": "jp3ymzx3g",
+  "profile.float.TFLITE.S25-base": [
+   "jpejv7lo5",
+   "jgz17l4op",
+   "j5wj9l13g"
+  ]
  },
  "c2dlinear": {
   "max_abs_diff_vs_stock": 5.960464477539062e-07,
