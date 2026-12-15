@@ -339,8 +339,8 @@ def table11():
 
 def qc_finding():
     """'What it found' item for the qai_hub_models work, built from the same JSON files as Tables 8 and 10."""
-    d, audit, focus = (_load_raw(n) for n in ("qc_video_matrix.json", "qc_video_matrix_r2p1d_stock_tflite_s25_pads.json",
-                                              "qc_focus_matrix.json"))
+    d, audit, focus, qnn = (_load_raw(n) for n in ("qc_video_matrix.json", "qc_video_matrix_r2p1d_stock_tflite_s25_pads.json",
+                                                   "qc_focus_matrix.json", "qc_video_matrix_r2p1d_stock_qnn_s25_profile.json"))
     if d is None or audit is None:
         return ""
 
@@ -364,7 +364,10 @@ def qc_finding():
     text = ("7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** "
             f"In qai_hub_models' ResNet-(2+1)D compiled for TFLite, {rank5} of {sum(ops.values())} ops run on rank-5 tensors, "
             f"and each rank-5 `PAD` costs {min(ns):.0f}–{max(ns):.0f} ns per output element "
-            "([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json)). Running each `Conv3d` as one `Conv2d` "
+            "([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json))"
+            + (f"; the QNN DLC build of the same model folds that padding into its convolutions and has no `PAD` among its "
+               f"{len(qnn['execution_detail'])} layers" if qnn and not any("pad" in x.get("name", "").lower() for x in qnn["execution_detail"]) else "")
+            + ". Running each `Conv3d` as one `Conv2d` "
             "over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite "
             f"{min(fl):.0f}–{max(fl):.0f}× faster in float on Galaxy S25 / S24 / S23{w8} (Table 8). QNN DLC gets slower "
             "with the rewritten graph, so it is a TFLite-only change.")

@@ -136,7 +136,7 @@ QAT = 3 epochs of self-distillation from the FP32 model on VOC JPEGs outside the
 | ResNet-3D | float | TFLite | Galaxy S23 | 230.10 (227.53–231.73) | 19.34 (19.18–19.48) | 12× faster |
 | ResNet-3D | w8a8 | TFLite | Galaxy S25 | 134.83 (134.17–135.63) | 2.78 (2.77–2.79) | 48× faster |
 | ResNet-3D | float | QNN DLC | Galaxy S25 | 7.61 (7.61–7.61) | 10.48 (10.47–10.49) | 37.8% slower |
-| ResNet-3D | w8a8 | QNN DLC | Galaxy S25 | 2.34 (2.34–2.34) | — | — |
+| ResNet-3D | w8a8 | QNN DLC | Galaxy S25 | 2.34 (2.34–2.34) | 4.87 (4.86–4.88) | 2.08× slower |
 | ResNet-3D | float | ONNX | Galaxy S25 | — | — | — |
 | ResNet-3D | w8a8 | ONNX | Galaxy S25 | — | — | — |
 
@@ -146,9 +146,9 @@ Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten var
 
 | Op | Rank | TFLite op layer, Galaxy S25 | TFLite op layer, Galaxy S24 | QNN DLC whole model, Galaxy S25 | QNN DLC whole model, Galaxy S24 |
 |---|---|---|---|---|---|
-| PAD | 5 | — | — | — | — |
-| PAD | 4 | — | — | — | — |
-| ADD | 5 | — | — | — | — |
+| PAD | 5 | 99.035 (96.539–100.552) | — | 91.293 (89.005–91.446) | — |
+| PAD | 4 | 0.189 (0.187–0.189) | — | — | — |
+| ADD | 5 | — | — | 2.164 (2.142–2.170) | — |
 | ADD | 4 | — | — | — | — |
 
 Rank 5: (1, 64, 16, 56, 56); rank 4: (16, 64, 56, 56), the same bytes. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)

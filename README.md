@@ -54,7 +54,7 @@ GPU rows: scope S1 (model compute, tensors on device), median of 3 fresh-process
    46 bias-dequantize nodes that TensorRT's parser rejects, which splits the model into 47
    subgraphs. With the optimizer off the whole model runs on TensorRT and scores 65.0.
 <!-- BEGIN:qcfinding -->
-7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** In qai_hub_models' ResNet-(2+1)D compiled for TFLite, 92 of 95 ops run on rank-5 tensors, and each rank-5 `PAD` costs 26–31 ns per output element ([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json)). Running each `Conv3d` as one `Conv2d` over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite 12–22× faster in float on Galaxy S25 / S24 / S23, and 48–180× faster in w8a8 on Galaxy S25 (Table 8). QNN DLC gets slower with the rewritten graph, so it is a TFLite-only change. The same check on Qualcomm's YOLOX recipe found a smaller 1.4–9.7% gain from running the Focus stem as a conv (Table 10).
+7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** In qai_hub_models' ResNet-(2+1)D compiled for TFLite, 92 of 95 ops run on rank-5 tensors, and each rank-5 `PAD` costs 26–31 ns per output element ([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json)); the QNN DLC build of the same model folds that padding into its convolutions and has no `PAD` among its 88 layers. Running each `Conv3d` as one `Conv2d` over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite 12–22× faster in float on Galaxy S25 / S24 / S23, and 48–180× faster in w8a8 on Galaxy S25 (Table 8). QNN DLC gets slower with the rewritten graph, so it is a TFLite-only change. The same check on Qualcomm's YOLOX recipe found a smaller 1.4–9.7% gain from running the Focus stem as a conv (Table 10).
 <!-- END:qcfinding -->
 
 ## Results
@@ -219,7 +219,7 @@ linked under each table.
 | ResNet-3D | float | TFLite | Galaxy S23 | 230.10 (227.53–231.73) | 19.34 (19.18–19.48) | 12× faster |
 | ResNet-3D | w8a8 | TFLite | Galaxy S25 | 134.83 (134.17–135.63) | 2.78 (2.77–2.79) | 48× faster |
 | ResNet-3D | float | QNN DLC | Galaxy S25 | 7.61 (7.61–7.61) | 10.48 (10.47–10.49) | 37.8% slower |
-| ResNet-3D | w8a8 | QNN DLC | Galaxy S25 | 2.34 (2.34–2.34) | — | — |
+| ResNet-3D | w8a8 | QNN DLC | Galaxy S25 | 2.34 (2.34–2.34) | 4.87 (4.86–4.88) | 2.08× slower |
 | ResNet-3D | float | ONNX | Galaxy S25 | — | — | — |
 | ResNet-3D | w8a8 | ONNX | Galaxy S25 | — | — | — |
 
@@ -236,9 +236,9 @@ neighbouring frames stacked on channels. Equivalence: float64 unit tests against
 <!-- BEGIN:table9 -->
 | Op | Rank | TFLite op layer, Galaxy S25 | TFLite op layer, Galaxy S24 | QNN DLC whole model, Galaxy S25 | QNN DLC whole model, Galaxy S24 |
 |---|---|---|---|---|---|
-| PAD | 5 | — | — | — | — |
-| PAD | 4 | — | — | — | — |
-| ADD | 5 | — | — | — | — |
+| PAD | 5 | 99.035 (96.539–100.552) | — | 91.293 (89.005–91.446) | — |
+| PAD | 4 | 0.189 (0.187–0.189) | — | — | — |
+| ADD | 5 | — | — | 2.164 (2.142–2.170) | — |
 | ADD | 4 | — | — | — | — |
 
 Rank 5: (1, 64, 16, 56, 56); rank 4: (16, 64, 56, 56), the same bytes. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)

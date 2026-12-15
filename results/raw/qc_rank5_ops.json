@@ -1,0 +1,673 @@
+{
+ "devices": {
+  "S25": "Samsung Galaxy S25 (Family)",
+  "S24": "Samsung Galaxy S24 (Family)"
+ },
+ "shapes": {
+  "5": [
+   1,
+   64,
+   16,
+   56,
+   56
+  ],
+  "4": [
+   16,
+   64,
+   56,
+   56
+  ]
+ },
+ "state": {
+  "pad5d": {
+   "model_id": "mmx7yy8wk",
+   "compile.tflite.S25": "jpxwyl0l5",
+   "compile.qnn_dlc.S25": "j5mj30995",
+   "profile.tflite.S25": [
+    "jp3yez7ng",
+    "jgoj3lwk5",
+    "jgjjeryeg"
+   ],
+   "profile.qnn_dlc.S25": [
+    "jpejk7xv5",
+    "jgz1rlyxp",
+    "jg96wz28g"
+   ],
+   "compile.tflite.S24": "j5qj34emg",
+   "compile.qnn_dlc.S24": "jglj3w6l5",
+   "profile.tflite.S24": [
+    "jgz1rzo6p",
+    "j5wjqy2jg",
+    "jg96wojvg"
+   ],
+   "profile.qnn_dlc.S24": [
+    "jp1reoyl5",
+    "jgdjo6elg",
+    "j57qxolrp"
+   ]
+  },
+  "pad4d": {
+   "model_id": "mq3ekk083",
+   "compile.tflite.S25": "jgnj3z1qp",
+   "compile.qnn_dlc.S25": "jprzelx75",
+   "profile.tflite.S25": [
+    "jp1ren175",
+    "j5wjqlz4g",
+    "jg96wz2mg"
+   ],
+   "profile.qnn_dlc.S25": [
+    "jp1ren1n5",
+    "jgdjod46g",
+    "jp4zvy42g"
+   ],
+   "compile.tflite.S24": "j56knoe7g",
+   "compile.qnn_dlc.S24": "jp3yeovzg",
+   "profile.tflite.S24": [
+    "jp4zvedlg",
+    "jpxwy0695",
+    "j5mj396q5"
+   ],
+   "profile.qnn_dlc.S24": [
+    "jgnj31mmp",
+    "jprzex2e5",
+    "jp22lo9mp"
+   ]
+  },
+  "add5d": {
+   "model_id": "mqexvvl57",
+   "compile.tflite.S25": "jpy96o8l5",
+   "compile.qnn_dlc.S25": "jp8lzejog",
+   "profile.tflite.S25": [
+    "jpxwylr85",
+    "j5mj30k75",
+    "jgnj3zqjp"
+   ],
+   "profile.qnn_dlc.S25": [
+    "jprzeldk5",
+    "jpy96o205",
+    "jp0nlmx05"
+   ],
+   "compile.tflite.S24": "jgoj3dkd5",
+   "compile.qnn_dlc.S24": "jpvjv20mp",
+   "profile.tflite.S24": [
+    "jpy968j45",
+    "jp0nlo2e5",
+    "jp8lzjm8g"
+   ],
+   "profile.qnn_dlc.S24": [
+    "jgkj36qop",
+    "j5qj34rmg",
+    "jglj3w2l5"
+   ]
+  },
+  "add4d": {
+   "model_id": "mmr6yy0k0",
+   "compile.tflite.S25": "j5qj3l4og",
+   "compile.qnn_dlc.S25": "j56kn8myg",
+   "profile.tflite.S25": [
+    "jgkj32kvp",
+    "j5qj3ldeg",
+    "jglj3yq25"
+   ],
+   "profile.qnn_dlc.S25": [
+    "jp3yezrmg",
+    "jgoj3l915",
+    "jpvjvlnzp"
+   ],
+   "compile.tflite.S24": "jgjje3z8g",
+   "compile.qnn_dlc.S24": "jpejk6e05",
+   "profile.tflite.S24": [
+    "j56knoz7g",
+    "jp3yeo1zg",
+    "jgoj3dnd5"
+   ],
+   "profile.qnn_dlc.S24": [
+    "jpvjv2rmp",
+    "jgjje328g",
+    "jpejk6w05"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp3yez7ng",
+   "status": "SUCCESS",
+   "min_ms": 84.546,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     96.539
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgoj3lwk5",
+   "status": "SUCCESS",
+   "min_ms": 86.863,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     99.035
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgjjeryeg",
+   "status": "SUCCESS",
+   "min_ms": 85.749,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     100.552
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgz1rzo6p",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "j5wjqy2jg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jg96wojvg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpejk7xv5",
+   "status": "SUCCESS",
+   "min_ms": 91.446,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgz1rlyxp",
+   "status": "SUCCESS",
+   "min_ms": 89.005,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jg96wz28g",
+   "status": "SUCCESS",
+   "min_ms": 91.293,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jp1reoyl5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jgdjo6elg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "j57qxolrp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp1ren175",
+   "status": "SUCCESS",
+   "min_ms": 2.547,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.187
+    ]
+   ]
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5wjqlz4g",
+   "status": "SUCCESS",
+   "min_ms": 2.49,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.189
+    ]
+   ]
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jg96wz2mg",
+   "status": "SUCCESS",
+   "min_ms": 2.494,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.189
+    ]
+   ]
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jp4zvedlg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jpxwy0695",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "j5mj396q5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp1ren1n5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgdjod46g",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp4zvy42g",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgnj31mmp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jprzex2e5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp22lo9mp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpxwylr85",
+   "status": "PROVISIONING_DEVICE"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5mj30k75",
+   "status": "PROVISIONING_DEVICE"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgnj3zqjp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jpy968j45",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jp0nlo2e5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp8lzjm8g",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jprzeldk5",
+   "status": "SUCCESS",
+   "min_ms": 2.17,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpy96o205",
+   "status": "SUCCESS",
+   "min_ms": 2.164,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp0nlmx05",
+   "status": "SUCCESS",
+   "min_ms": 2.142,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgkj36qop",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "j5qj34rmg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jglj3w2l5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgkj32kvp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5qj3ldeg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jglj3yq25",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "j56knoz7g",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jp3yeo1zg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jgoj3dnd5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp3yezrmg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgoj3l915",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jpvjvlnzp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jpvjv2rmp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jgjje328g",
+   "status": "CREATED"
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jpejk6w05",
+   "status": "CREATED"
+  }
+ ]
+}
