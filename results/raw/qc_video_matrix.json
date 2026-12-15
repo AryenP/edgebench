@@ -1,0 +1,4342 @@
+{
+ "qai_hub": "0.56.0",
+ "devices": {
+  "S25": "Samsung Galaxy S25 (Family)",
+  "S24": "Samsung Galaxy S24 (Family)",
+  "S23": "Samsung Galaxy S23 (Family)"
+ },
+ "equivalence": {
+  "resnet_2plus1d.conv2d": {
+   "max_abs_diff_probs": 8.046627044677734e-07,
+   "top1_same": true
+  },
+  "resnet_mixed.conv2d": {
+   "max_abs_diff_probs": 2.60770320892334e-08,
+   "top1_same": true
+  },
+  "resnet_3d.conv2d": {
+   "max_abs_diff_probs": 2.980232238769531e-07,
+   "top1_same": true
+  }
+ },
+ "options": {
+  "resnet_2plus1d.stock": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
+  },
+  "resnet_2plus1d.conv2d": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
+  },
+  "resnet_mixed.stock": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
+  },
+  "resnet_mixed.conv2d": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
+  },
+  "resnet_3d.stock": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
+  },
+  "resnet_3d.conv2d": {
+   "float.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video",
+   "float.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video",
+   "w8a8.TFLITE": "--target_runtime tflite --output_names class_probs --force_channel_last_input video --quantize_io --quantize_io_type uint8",
+   "w8a8.QNN_DLC": "--target_runtime qnn_dlc  --output_names class_probs --force_channel_last_input video --quantize_io",
+   "float.ONNX": "--target_runtime onnx --output_names class_probs",
+   "w8a8.ONNX": "--target_runtime onnx --output_names class_probs --quantize_io"
+  }
+ },
+ "compile_failed": {
+  "resnet_2plus1d.stock": {},
+  "resnet_2plus1d.conv2d": {},
+  "resnet_mixed.stock": {},
+  "resnet_mixed.conv2d": {},
+  "resnet_3d.stock": {},
+  "resnet_3d.conv2d": {}
+ },
+ "runs": [
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j5mj3meq5",
+   "status": "SUCCESS",
+   "min_ms": 249.873,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.832
+    ],
+    [
+     "ADD",
+     0.105
+    ],
+    [
+     "CONV_3D",
+     0.049
+    ],
+    [
+     "SUB",
+     0.013
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgnj3n0mp",
+   "status": "SUCCESS",
+   "min_ms": 245.129,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.828
+    ],
+    [
+     "ADD",
+     0.108
+    ],
+    [
+     "CONV_3D",
+     0.05
+    ],
+    [
+     "SUB",
+     0.014
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jprze06e5",
+   "status": "SUCCESS",
+   "min_ms": 249.185,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.831
+    ],
+    [
+     "ADD",
+     0.106
+    ],
+    [
+     "CONV_3D",
+     0.049
+    ],
+    [
+     "SUB",
+     0.013
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jp22lwxmp",
+   "status": "SUCCESS",
+   "min_ms": 234.079,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.809
+    ],
+    [
+     "ADD",
+     0.118
+    ],
+    [
+     "CONV_3D",
+     0.057
+    ],
+    [
+     "SUB",
+     0.015
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jpy96xz45",
+   "status": "SUCCESS",
+   "min_ms": 247.976,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.817
+    ],
+    [
+     "ADD",
+     0.114
+    ],
+    [
+     "CONV_3D",
+     0.055
+    ],
+    [
+     "SUB",
+     0.014
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp0nlj4e5",
+   "status": "SUCCESS",
+   "min_ms": 235.28,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.809
+    ],
+    [
+     "ADD",
+     0.118
+    ],
+    [
+     "CONV_3D",
+     0.057
+    ],
+    [
+     "SUB",
+     0.015
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp8lzx28g",
+   "status": "SUCCESS",
+   "min_ms": 339.857,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.802
+    ],
+    [
+     "ADD",
+     0.123
+    ],
+    [
+     "CONV_3D",
+     0.059
+    ],
+    [
+     "SUB",
+     0.016
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgkj34vop",
+   "status": "SUCCESS",
+   "min_ms": 335.669,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.802
+    ],
+    [
+     "ADD",
+     0.123
+    ],
+    [
+     "CONV_3D",
+     0.059
+    ],
+    [
+     "SUB",
+     0.016
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "j5qj3y0mg",
+   "status": "SUCCESS",
+   "min_ms": 338.377,
+   "layers": {
+    "NPU": 95
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.8
+    ],
+    [
+     "ADD",
+     0.124
+    ],
+    [
+     "CONV_3D",
+     0.059
+    ],
+    [
+     "SUB",
+     0.016
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jglj3x4l5",
+   "status": "SUCCESS",
+   "min_ms": 7.085,
+   "layers": {
+    "NPU": 88
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j56kn727g",
+   "status": "SUCCESS",
+   "min_ms": 7.091,
+   "layers": {
+    "NPU": 88
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp3ye9nzg",
+   "status": "SUCCESS",
+   "min_ms": 7.084,
+   "layers": {
+    "NPU": 88
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jglj3y925",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j56kn89ng",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp3yezlmg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgoj3rzd5",
+   "status": "SUCCESS",
+   "min_ms": 497.316,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.79
+    ],
+    [
+     "PAD",
+     0.145
+    ],
+    [
+     "DEQUANTIZE",
+     0.025
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "QUANTIZE",
+     0.014
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpvjvdqmp",
+   "status": "SUCCESS",
+   "min_ms": 492.616,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.794
+    ],
+    [
+     "PAD",
+     0.141
+    ],
+    [
+     "DEQUANTIZE",
+     0.026
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "QUANTIZE",
+     0.014
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgjje7d8g",
+   "status": "SUCCESS",
+   "min_ms": 496.827,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.79
+    ],
+    [
+     "PAD",
+     0.145
+    ],
+    [
+     "DEQUANTIZE",
+     0.025
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "QUANTIZE",
+     0.014
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpejkzo05",
+   "status": "SUCCESS",
+   "min_ms": 2.195,
+   "layers": {
+    "NPU": 80
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgz1rm26p",
+   "status": "SUCCESS",
+   "min_ms": 2.198,
+   "layers": {
+    "NPU": 80
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j5wjq7wjg",
+   "status": "SUCCESS",
+   "min_ms": 2.232,
+   "layers": {
+    "NPU": 80
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/stem/3/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgoj3l715",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpvjvlyzp",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgjjer61g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jg96wm0vg",
+   "status": "SUCCESS",
+   "min_ms": 11.661,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.381
+    ],
+    [
+     "CONCATENATION",
+     0.23
+    ],
+    [
+     "STRIDED_SLICE",
+     0.197
+    ],
+    [
+     "SUB",
+     0.147
+    ],
+    [
+     "ADD",
+     0.023
+    ],
+    [
+     "MUL",
+     0.018
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp1rej2l5",
+   "status": "SUCCESS",
+   "min_ms": 11.451,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.387
+    ],
+    [
+     "CONCATENATION",
+     0.232
+    ],
+    [
+     "STRIDED_SLICE",
+     0.184
+    ],
+    [
+     "SUB",
+     0.149
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "MUL",
+     0.018
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgdjo3nlg",
+   "status": "SUCCESS",
+   "min_ms": 11.558,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.379
+    ],
+    [
+     "CONCATENATION",
+     0.229
+    ],
+    [
+     "STRIDED_SLICE",
+     0.199
+    ],
+    [
+     "SUB",
+     0.146
+    ],
+    [
+     "ADD",
+     0.023
+    ],
+    [
+     "MUL",
+     0.018
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "j5wjq726g",
+   "status": "SUCCESS",
+   "min_ms": 15.585,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.39
+    ],
+    [
+     "STRIDED_SLICE",
+     0.224
+    ],
+    [
+     "CONCATENATION",
+     0.212
+    ],
+    [
+     "SUB",
+     0.13
+    ],
+    [
+     "ADD",
+     0.026
+    ],
+    [
+     "MUL",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jg96wmjlg",
+   "status": "SUCCESS",
+   "min_ms": 15.267,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.397
+    ],
+    [
+     "CONCATENATION",
+     0.216
+    ],
+    [
+     "STRIDED_SLICE",
+     0.209
+    ],
+    [
+     "SUB",
+     0.132
+    ],
+    [
+     "ADD",
+     0.027
+    ],
+    [
+     "MUL",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp1rejy25",
+   "status": "SUCCESS",
+   "min_ms": 15.316,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.392
+    ],
+    [
+     "STRIDED_SLICE",
+     0.22
+    ],
+    [
+     "CONCATENATION",
+     0.214
+    ],
+    [
+     "SUB",
+     0.131
+    ],
+    [
+     "ADD",
+     0.026
+    ],
+    [
+     "MUL",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jgdjo3eeg",
+   "status": "SUCCESS",
+   "min_ms": 20.871,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.383
+    ],
+    [
+     "CONCATENATION",
+     0.249
+    ],
+    [
+     "STRIDED_SLICE",
+     0.2
+    ],
+    [
+     "SUB",
+     0.13
+    ],
+    [
+     "ADD",
+     0.02
+    ],
+    [
+     "MUL",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j57qx40lp",
+   "status": "SUCCESS",
+   "min_ms": 20.332,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.389
+    ],
+    [
+     "CONCATENATION",
+     0.255
+    ],
+    [
+     "STRIDED_SLICE",
+     0.186
+    ],
+    [
+     "SUB",
+     0.133
+    ],
+    [
+     "ADD",
+     0.02
+    ],
+    [
+     "MUL",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jpxwy4n15",
+   "status": "SUCCESS",
+   "min_ms": 20.789,
+   "layers": {
+    "NPU": 154
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.385
+    ],
+    [
+     "CONCATENATION",
+     0.25
+    ],
+    [
+     "STRIDED_SLICE",
+     0.196
+    ],
+    [
+     "SUB",
+     0.131
+    ],
+    [
+     "ADD",
+     0.02
+    ],
+    [
+     "MUL",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j5mj3mqw5",
+   "status": "SUCCESS",
+   "min_ms": 11.844,
+   "layers": {
+    "NPU": 188
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/features/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/features/0/3/Slice",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgnj3nlrp",
+   "status": "SUCCESS",
+   "min_ms": 11.823,
+   "layers": {
+    "NPU": 188
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/features/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/features/0/3/Slice",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jprze0895",
+   "status": "SUCCESS",
+   "min_ms": 11.641,
+   "layers": {
+    "NPU": 188
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/features/0/2/Relu",
+     0.0
+    ],
+    [
+     "/model/features/0/3/Slice",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpejk7085",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgz1rlq4p",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j5wjql04g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpy96xr75",
+   "status": "SUCCESS",
+   "min_ms": 2.756,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.306
+    ],
+    [
+     "QUANTIZE",
+     0.263
+    ],
+    [
+     "CONV_2D",
+     0.255
+    ],
+    [
+     "SUB",
+     0.063
+    ],
+    [
+     "ADD",
+     0.043
+    ],
+    [
+     "STRIDED_SLICE",
+     0.036
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp0nlj365",
+   "status": "SUCCESS",
+   "min_ms": 2.752,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.306
+    ],
+    [
+     "QUANTIZE",
+     0.264
+    ],
+    [
+     "CONV_2D",
+     0.255
+    ],
+    [
+     "SUB",
+     0.062
+    ],
+    [
+     "ADD",
+     0.043
+    ],
+    [
+     "STRIDED_SLICE",
+     0.036
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp8lzx0xg",
+   "status": "SUCCESS",
+   "min_ms": 2.755,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.307
+    ],
+    [
+     "QUANTIZE",
+     0.264
+    ],
+    [
+     "CONV_2D",
+     0.254
+    ],
+    [
+     "SUB",
+     0.063
+    ],
+    [
+     "ADD",
+     0.043
+    ],
+    [
+     "STRIDED_SLICE",
+     0.036
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgkj3472p",
+   "status": "SUCCESS",
+   "min_ms": 6.013,
+   "layers": {
+    "NPU": 272
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/features/0/3/Slice",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5qj3ye4g",
+   "status": "SUCCESS",
+   "min_ms": 6.055,
+   "layers": {
+    "NPU": 272
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/features/0/3/Slice",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jglj3x685",
+   "status": "SUCCESS",
+   "min_ms": 6.02,
+   "layers": {
+    "NPU": 272
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ],
+    [
+     "/model/features/0/3/Slice",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jg96wz7mg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j57qxe1np",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jpxwyl885",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j56kn7e0g",
+   "status": "SUCCESS",
+   "min_ms": 177.705,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.804
+    ],
+    [
+     "CONV_3D",
+     0.104
+    ],
+    [
+     "ADD",
+     0.072
+    ],
+    [
+     "SUB",
+     0.018
+    ],
+    [
+     "MUL",
+     0.001
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp3ye9vlg",
+   "status": "SUCCESS",
+   "min_ms": 172.212,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.802
+    ],
+    [
+     "CONV_3D",
+     0.106
+    ],
+    [
+     "ADD",
+     0.073
+    ],
+    [
+     "SUB",
+     0.019
+    ],
+    [
+     "MUL",
+     0.001
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgoj3rkx5",
+   "status": "SUCCESS",
+   "min_ms": 177.703,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.802
+    ],
+    [
+     "CONV_3D",
+     0.105
+    ],
+    [
+     "ADD",
+     0.073
+    ],
+    [
+     "SUB",
+     0.019
+    ],
+    [
+     "MUL",
+     0.001
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jpvjvd0jp",
+   "status": "SUCCESS",
+   "min_ms": 201.788,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.81
+    ],
+    [
+     "CONV_3D",
+     0.101
+    ],
+    [
+     "ADD",
+     0.07
+    ],
+    [
+     "SUB",
+     0.017
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jpejkze15",
+   "status": "SUCCESS",
+   "min_ms": 203.915,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.809
+    ],
+    [
+     "CONV_3D",
+     0.102
+    ],
+    [
+     "ADD",
+     0.071
+    ],
+    [
+     "SUB",
+     0.018
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jgz1rmokp",
+   "status": "SUCCESS",
+   "min_ms": 200.043,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.808
+    ],
+    [
+     "CONV_3D",
+     0.102
+    ],
+    [
+     "ADD",
+     0.072
+    ],
+    [
+     "SUB",
+     0.018
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "j5wjq736g",
+   "status": "SUCCESS",
+   "min_ms": 246.743,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.764
+    ],
+    [
+     "CONV_3D",
+     0.128
+    ],
+    [
+     "ADD",
+     0.085
+    ],
+    [
+     "SUB",
+     0.02
+    ],
+    [
+     "RESHAPE",
+     0.001
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jg96wmylg",
+   "status": "SUCCESS",
+   "min_ms": 256.939,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.766
+    ],
+    [
+     "CONV_3D",
+     0.127
+    ],
+    [
+     "ADD",
+     0.085
+    ],
+    [
+     "SUB",
+     0.02
+    ],
+    [
+     "RESHAPE",
+     0.001
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp1rejw25",
+   "status": "SUCCESS",
+   "min_ms": 247.051,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.762
+    ],
+    [
+     "CONV_3D",
+     0.129
+    ],
+    [
+     "ADD",
+     0.086
+    ],
+    [
+     "SUB",
+     0.021
+    ],
+    [
+     "RESHAPE",
+     0.001
+    ],
+    [
+     "MEAN",
+     0.001
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgdjo3qeg",
+   "status": "SUCCESS",
+   "min_ms": 7.477,
+   "layers": {
+    "NPU": 54
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j57qx4llp",
+   "status": "SUCCESS",
+   "min_ms": 7.467,
+   "layers": {
+    "NPU": 54
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp4zv1dvg",
+   "status": "SUCCESS",
+   "min_ms": 7.471,
+   "layers": {
+    "NPU": 54
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jprzelmk5",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpy96ok05",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp0nlmw05",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpxwy4615",
+   "status": "SUCCESS",
+   "min_ms": 327.868,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.83
+    ],
+    [
+     "PAD",
+     0.128
+    ],
+    [
+     "DEQUANTIZE",
+     0.015
+    ],
+    [
+     "ADD",
+     0.015
+    ],
+    [
+     "QUANTIZE",
+     0.009
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5mj3m6w5",
+   "status": "SUCCESS",
+   "min_ms": 327.928,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.831
+    ],
+    [
+     "PAD",
+     0.127
+    ],
+    [
+     "DEQUANTIZE",
+     0.016
+    ],
+    [
+     "ADD",
+     0.015
+    ],
+    [
+     "QUANTIZE",
+     0.009
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgnj3nmrp",
+   "status": "SUCCESS",
+   "min_ms": 328.655,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.831
+    ],
+    [
+     "PAD",
+     0.127
+    ],
+    [
+     "DEQUANTIZE",
+     0.015
+    ],
+    [
+     "ADD",
+     0.015
+    ],
+    [
+     "QUANTIZE",
+     0.009
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jprze0295",
+   "status": "SUCCESS",
+   "min_ms": 2.18,
+   "layers": {
+    "NPU": 46
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp22lw94p",
+   "status": "SUCCESS",
+   "min_ms": 2.184,
+   "layers": {
+    "NPU": 46
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jpy96xj75",
+   "status": "SUCCESS",
+   "min_ms": 2.191,
+   "layers": {
+    "NPU": 46
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp8lzenqg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgkj321vp",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j5qj3lneg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp0nlj265",
+   "status": "SUCCESS",
+   "min_ms": 8.43,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.631
+    ],
+    [
+     "SUB",
+     0.22
+    ],
+    [
+     "TRANSPOSE",
+     0.083
+    ],
+    [
+     "ADD",
+     0.038
+    ],
+    [
+     "RESHAPE",
+     0.018
+    ],
+    [
+     "MUL",
+     0.007
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp8lzxmxg",
+   "status": "SUCCESS",
+   "min_ms": 8.41,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.631
+    ],
+    [
+     "SUB",
+     0.22
+    ],
+    [
+     "TRANSPOSE",
+     0.083
+    ],
+    [
+     "ADD",
+     0.038
+    ],
+    [
+     "RESHAPE",
+     0.018
+    ],
+    [
+     "MUL",
+     0.007
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgkj34q2p",
+   "status": "SUCCESS",
+   "min_ms": 8.416,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.631
+    ],
+    [
+     "SUB",
+     0.22
+    ],
+    [
+     "TRANSPOSE",
+     0.083
+    ],
+    [
+     "ADD",
+     0.037
+    ],
+    [
+     "RESHAPE",
+     0.019
+    ],
+    [
+     "MUL",
+     0.007
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "j5qj3yr4g",
+   "status": "SUCCESS",
+   "min_ms": 9.82,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.649
+    ],
+    [
+     "SUB",
+     0.203
+    ],
+    [
+     "TRANSPOSE",
+     0.082
+    ],
+    [
+     "ADD",
+     0.041
+    ],
+    [
+     "RESHAPE",
+     0.018
+    ],
+    [
+     "MUL",
+     0.005
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jglj3x285",
+   "status": "SUCCESS",
+   "min_ms": 9.817,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.649
+    ],
+    [
+     "SUB",
+     0.203
+    ],
+    [
+     "TRANSPOSE",
+     0.082
+    ],
+    [
+     "ADD",
+     0.041
+    ],
+    [
+     "RESHAPE",
+     0.018
+    ],
+    [
+     "MUL",
+     0.005
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "j56kn7z0g",
+   "status": "SUCCESS",
+   "min_ms": 9.816,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.649
+    ],
+    [
+     "SUB",
+     0.203
+    ],
+    [
+     "TRANSPOSE",
+     0.082
+    ],
+    [
+     "ADD",
+     0.04
+    ],
+    [
+     "RESHAPE",
+     0.018
+    ],
+    [
+     "MUL",
+     0.005
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp3ye91lg",
+   "status": "SUCCESS",
+   "min_ms": 13.19,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.65
+    ],
+    [
+     "SUB",
+     0.204
+    ],
+    [
+     "TRANSPOSE",
+     0.091
+    ],
+    [
+     "ADD",
+     0.031
+    ],
+    [
+     "RESHAPE",
+     0.016
+    ],
+    [
+     "MUL",
+     0.005
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgoj3rnx5",
+   "status": "SUCCESS",
+   "min_ms": 13.261,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.65
+    ],
+    [
+     "SUB",
+     0.204
+    ],
+    [
+     "TRANSPOSE",
+     0.09
+    ],
+    [
+     "ADD",
+     0.032
+    ],
+    [
+     "RESHAPE",
+     0.016
+    ],
+    [
+     "MUL",
+     0.005
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgjje72xg",
+   "status": "SUCCESS",
+   "min_ms": 13.151,
+   "layers": {
+    "NPU": 68
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.65
+    ],
+    [
+     "SUB",
+     0.204
+    ],
+    [
+     "TRANSPOSE",
+     0.09
+    ],
+    [
+     "ADD",
+     0.032
+    ],
+    [
+     "RESHAPE",
+     0.016
+    ],
+    [
+     "MUL",
+     0.005
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgz1rmjkp",
+   "status": "SUCCESS",
+   "min_ms": 7.666,
+   "layers": {
+    "NPU": 80
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Slice",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Concat",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5wjq7q6g",
+   "status": "SUCCESS",
+   "min_ms": 7.68,
+   "layers": {
+    "NPU": 80
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Slice",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Concat",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jg96wmwlg",
+   "status": "SUCCESS",
+   "min_ms": 7.658,
+   "layers": {
+    "NPU": 80
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Slice",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Concat",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jglj3yd25",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j56kn8xng",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp3yezdmg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp1reje25",
+   "status": "SUCCESS",
+   "min_ms": 2.189,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.582
+    ],
+    [
+     "SUB",
+     0.224
+    ],
+    [
+     "ADD",
+     0.068
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "RESHAPE",
+     0.034
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgdjo3oeg",
+   "status": "SUCCESS",
+   "min_ms": 2.187,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.581
+    ],
+    [
+     "SUB",
+     0.224
+    ],
+    [
+     "ADD",
+     0.068
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "RESHAPE",
+     0.034
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j57qx4xlp",
+   "status": "SUCCESS",
+   "min_ms": 2.188,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.581
+    ],
+    [
+     "SUB",
+     0.223
+    ],
+    [
+     "ADD",
+     0.068
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "RESHAPE",
+     0.034
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp4zv1vvg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpxwy4y15",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j5mj3m3w5",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgoj3lx15",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpvjvl8zp",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgjjer91g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgnj3n3rp",
+   "status": "SUCCESS",
+   "min_ms": 164.847,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.809
+    ],
+    [
+     "CONV_3D",
+     0.115
+    ],
+    [
+     "ADD",
+     0.055
+    ],
+    [
+     "SUB",
+     0.02
+    ],
+    [
+     "MUL",
+     0.001
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jprze0e95",
+   "status": "SUCCESS",
+   "min_ms": 162.506,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.806
+    ],
+    [
+     "CONV_3D",
+     0.117
+    ],
+    [
+     "ADD",
+     0.057
+    ],
+    [
+     "SUB",
+     0.02
+    ],
+    [
+     "MUL",
+     0.001
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp22lwl4p",
+   "status": "SUCCESS",
+   "min_ms": 163.738,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.805
+    ],
+    [
+     "CONV_3D",
+     0.117
+    ],
+    [
+     "ADD",
+     0.057
+    ],
+    [
+     "SUB",
+     0.021
+    ],
+    [
+     "MUL",
+     0.001
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jpy96x675",
+   "status": "SUCCESS",
+   "min_ms": 170.824,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.802
+    ],
+    [
+     "CONV_3D",
+     0.116
+    ],
+    [
+     "ADD",
+     0.061
+    ],
+    [
+     "SUB",
+     0.021
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jp0nljl65",
+   "status": "SUCCESS",
+   "min_ms": 171.1,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.801
+    ],
+    [
+     "CONV_3D",
+     0.116
+    ],
+    [
+     "ADD",
+     0.061
+    ],
+    [
+     "SUB",
+     0.021
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp8lzxzxg",
+   "status": "SUCCESS",
+   "min_ms": 162.255,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.792
+    ],
+    [
+     "CONV_3D",
+     0.121
+    ],
+    [
+     "ADD",
+     0.064
+    ],
+    [
+     "SUB",
+     0.022
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jgkj3432p",
+   "status": "SUCCESS",
+   "min_ms": 231.732,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.775
+    ],
+    [
+     "CONV_3D",
+     0.134
+    ],
+    [
+     "ADD",
+     0.068
+    ],
+    [
+     "SUB",
+     0.022
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j5qj3y34g",
+   "status": "SUCCESS",
+   "min_ms": 227.534,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.773
+    ],
+    [
+     "CONV_3D",
+     0.135
+    ],
+    [
+     "ADD",
+     0.069
+    ],
+    [
+     "SUB",
+     0.023
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jglj3x385",
+   "status": "SUCCESS",
+   "min_ms": 230.099,
+   "layers": {
+    "NPU": 58
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.772
+    ],
+    [
+     "CONV_3D",
+     0.135
+    ],
+    [
+     "ADD",
+     0.069
+    ],
+    [
+     "SUB",
+     0.023
+    ],
+    [
+     "MUL",
+     0.0
+    ],
+    [
+     "RESHAPE",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j56kn7n0g",
+   "status": "SUCCESS",
+   "min_ms": 7.609,
+   "layers": {
+    "NPU": 54
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp3ye9elg",
+   "status": "SUCCESS",
+   "min_ms": 7.606,
+   "layers": {
+    "NPU": 54
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgoj3r3x5",
+   "status": "SUCCESS",
+   "min_ms": 7.606,
+   "layers": {
+    "NPU": 54
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/stem/0/Conv",
+     0.0
+    ],
+    [
+     "/model/stem/2/Relu",
+     0.0
+    ],
+    [
+     "/model/layer1/0/conv1/0/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpejk7q85",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgz1rl64p",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j5wjqlk4g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpvjvdvjp",
+   "status": "MEASURING_PERFORMANCE"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgjje7exg",
+   "status": "SUCCESS",
+   "min_ms": 134.169,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.439
+    ],
+    [
+     "CONV_3D",
+     0.436
+    ],
+    [
+     "DEQUANTIZE",
+     0.045
+    ],
+    [
+     "ADD",
+     0.044
+    ],
+    [
+     "QUANTIZE",
+     0.027
+    ],
+    [
+     "SUB",
+     0.008
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jpejkzk15",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgz1rmrkp",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5wjq796g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jg96wm4lg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jg96wzrmg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp1ren9n5",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgdjodk6g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp1rej825",
+   "status": "SUCCESS",
+   "min_ms": 10.749,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.55
+    ],
+    [
+     "SUB",
+     0.173
+    ],
+    [
+     "STRIDED_SLICE",
+     0.157
+    ],
+    [
+     "TRANSPOSE",
+     0.069
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "CONCATENATION",
+     0.017
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgdjo3veg",
+   "status": "SUCCESS",
+   "min_ms": 10.747,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.551
+    ],
+    [
+     "SUB",
+     0.173
+    ],
+    [
+     "STRIDED_SLICE",
+     0.157
+    ],
+    [
+     "TRANSPOSE",
+     0.069
+    ],
+    [
+     "ADD",
+     0.024
+    ],
+    [
+     "CONCATENATION",
+     0.016
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j57qx4dlp",
+   "status": "SUCCESS",
+   "min_ms": 10.75,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.551
+    ],
+    [
+     "SUB",
+     0.174
+    ],
+    [
+     "STRIDED_SLICE",
+     0.153
+    ],
+    [
+     "TRANSPOSE",
+     0.069
+    ],
+    [
+     "ADD",
+     0.023
+    ],
+    [
+     "CONCATENATION",
+     0.02
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jp4zv1wvg",
+   "status": "SUCCESS",
+   "min_ms": 14.05,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.555
+    ],
+    [
+     "SUB",
+     0.17
+    ],
+    [
+     "STRIDED_SLICE",
+     0.159
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "ADD",
+     0.023
+    ],
+    [
+     "CONCATENATION",
+     0.02
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jpxwy4115",
+   "status": "SUCCESS",
+   "min_ms": 13.602,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.546
+    ],
+    [
+     "STRIDED_SLICE",
+     0.172
+    ],
+    [
+     "SUB",
+     0.167
+    ],
+    [
+     "TRANSPOSE",
+     0.063
+    ],
+    [
+     "ADD",
+     0.023
+    ],
+    [
+     "CONCATENATION",
+     0.02
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "j5mj3mzw5",
+   "status": "SUCCESS",
+   "min_ms": 13.899,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.55
+    ],
+    [
+     "SUB",
+     0.169
+    ],
+    [
+     "STRIDED_SLICE",
+     0.167
+    ],
+    [
+     "TRANSPOSE",
+     0.063
+    ],
+    [
+     "ADD",
+     0.023
+    ],
+    [
+     "CONCATENATION",
+     0.02
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jgnj3nerp",
+   "status": "SUCCESS",
+   "min_ms": 19.335,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.56
+    ],
+    [
+     "SUB",
+     0.179
+    ],
+    [
+     "STRIDED_SLICE",
+     0.151
+    ],
+    [
+     "TRANSPOSE",
+     0.066
+    ],
+    [
+     "ADD",
+     0.019
+    ],
+    [
+     "CONCATENATION",
+     0.016
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jprze0y95",
+   "status": "SUCCESS",
+   "min_ms": 19.176,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.566
+    ],
+    [
+     "SUB",
+     0.181
+    ],
+    [
+     "STRIDED_SLICE",
+     0.143
+    ],
+    [
+     "TRANSPOSE",
+     0.067
+    ],
+    [
+     "ADD",
+     0.019
+    ],
+    [
+     "CONCATENATION",
+     0.016
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp22lwm4p",
+   "status": "SUCCESS",
+   "min_ms": 19.476,
+   "layers": {
+    "NPU": 137
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.563
+    ],
+    [
+     "SUB",
+     0.18
+    ],
+    [
+     "STRIDED_SLICE",
+     0.147
+    ],
+    [
+     "TRANSPOSE",
+     0.066
+    ],
+    [
+     "ADD",
+     0.02
+    ],
+    [
+     "CONCATENATION",
+     0.016
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpy96xd75",
+   "status": "SUCCESS",
+   "min_ms": 10.492,
+   "layers": {
+    "NPU": 149
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Slice",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Concat",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp0nljr65",
+   "status": "SUCCESS",
+   "min_ms": 10.474,
+   "layers": {
+    "NPU": 149
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Slice",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Concat",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp8lzx7xg",
+   "status": "SUCCESS",
+   "min_ms": 10.481,
+   "layers": {
+    "NPU": 149
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Slice",
+     0.0
+    ],
+    [
+     "/model/features/0/0/Concat",
+     0.0
+    ],
+    [
+     "/model/features/0/0/conv/Conv",
+     0.0
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j57qxemnp",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp4zvy72g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "float",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jpxwylq85",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgkj34y2p",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5qj3y24g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jglj3xk85",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j56kn710g",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp3ye9mlg",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgoj3rvx5",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j5mj30775",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgnj3z4jp",
+   "status": "CREATED"
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "ONNX",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jprzelrk5",
+   "status": "CREATED"
+  }
+ ]
+}

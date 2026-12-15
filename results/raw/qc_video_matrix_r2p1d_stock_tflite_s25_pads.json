@@ -1,0 +1,151 @@
+{
+ "model": "qai_hub_models resnet_2plus1d, stock, float, TFLite, compiled for Samsung Galaxy S25 (Family)",
+ "compile_job": "jp4zv1rlg",
+ "profile_job": "j5mj3meq5",
+ "ops_by_type_and_rank": {
+  "SUB@5": 1,
+  "MUL@5": 1,
+  "PAD@5": 7,
+  "CONV_3D@5": 37,
+  "ADD@5": 45,
+  "RESHAPE@5": 1,
+  "MEAN@3": 1,
+  "FULLY_CONNECTED@2": 1,
+  "SOFTMAX@2": 1
+ },
+ "pads": [
+  {
+   "tensor": "model/tf.compat.v1.pad/Pad",
+   "in": [
+    1,
+    16,
+    112,
+    112,
+    3
+   ],
+   "out": [
+    1,
+    16,
+    117,
+    117,
+    3
+   ],
+   "profiled_ms": 20.627,
+   "ns_per_output_element": 31.4
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_1/Pad",
+   "in": [
+    1,
+    16,
+    56,
+    56,
+    64
+   ],
+   "out": [
+    1,
+    16,
+    57,
+    57,
+    64
+   ],
+   "profiled_ms": 104.34,
+   "ns_per_output_element": 31.4
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_2/Pad",
+   "in": [
+    1,
+    16,
+    28,
+    28,
+    230
+   ],
+   "out": [
+    1,
+    17,
+    28,
+    28,
+    230
+   ],
+   "profiled_ms": 81.645,
+   "ns_per_output_element": 26.6
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_3/Pad",
+   "in": [
+    1,
+    8,
+    28,
+    28,
+    128
+   ],
+   "out": [
+    1,
+    8,
+    29,
+    29,
+    128
+   ],
+   "profiled_ms": 24.329,
+   "ns_per_output_element": 28.3
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_4/Pad",
+   "in": [
+    1,
+    8,
+    14,
+    14,
+    460
+   ],
+   "out": [
+    1,
+    9,
+    14,
+    14,
+    460
+   ],
+   "profiled_ms": 20.706,
+   "ns_per_output_element": 25.5
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_5/Pad",
+   "in": [
+    1,
+    4,
+    14,
+    14,
+    256
+   ],
+   "out": [
+    1,
+    4,
+    15,
+    15,
+    256
+   ],
+   "profiled_ms": 6.465,
+   "ns_per_output_element": 28.1
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_6/Pad",
+   "in": [
+    1,
+    4,
+    7,
+    7,
+    921
+   ],
+   "out": [
+    1,
+    5,
+    7,
+    7,
+    921
+   ],
+   "profiled_ms": 5.965,
+   "ns_per_output_element": 26.4
+  }
+ ]
+}
