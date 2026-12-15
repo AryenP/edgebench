@@ -1,0 +1,154 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v110500] [b61] # /opt/tensorrt/bin/trtexec --onnx=artifacts/yolox_s.fp16.b8.onnx --saveEngine=artifacts/engines_trt11/yolox_s.fp16.b8.plan --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/raw/layers/layers_yolox_s.fp16.b8.trt11.json --timingCacheFile=artifacts/timing_trt11.cache
+[12/15/2026-00:53:36] [I] === Model Options ===
+[12/15/2026-00:53:36] [I] Format: ONNX
+[12/15/2026-00:53:36] [I] Model: artifacts/yolox_s.fp16.b8.onnx
+[12/15/2026-00:53:36] [I] Output:
+[12/15/2026-00:53:36] [I] === Build Options ===
+[12/15/2026-00:53:36] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
+[12/15/2026-00:53:36] [I] avgTiming: 8
+[12/15/2026-00:53:36] [I] Precision: Strongly Typed
+[12/15/2026-00:53:36] [I] Layer Device Types: 
+[12/15/2026-00:53:36] [I] Decomposable Attentions: 
+[12/15/2026-00:53:36] [I] Refit: Disabled
+[12/15/2026-00:53:36] [I] Strip weights: Disabled
+[12/15/2026-00:53:36] [I] Version Compatible: Disabled
+[12/15/2026-00:53:36] [I] ONNX Plugin InstanceNorm: Disabled
+[12/15/2026-00:53:36] [I] ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
+[12/15/2026-00:53:36] [I] ONNX kREPORT_CAPABILITY_DLA flag: Disabled
+[12/15/2026-00:53:36] [I] ONNX kADJUST_FOR_DLA flag: Disabled
+[12/15/2026-00:53:36] [I] ONNX kENABLE_PLUGIN_OVERRIDE flag: Disabled
+[12/15/2026-00:53:36] [I] TensorRT runtime: full
+[12/15/2026-00:53:36] [I] Lean DLL Path: 
+[12/15/2026-00:53:36] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[12/15/2026-00:53:36] [I] Exclude Lean Runtime: Disabled
+[12/15/2026-00:53:36] [I] Sparsity: Disabled
+[12/15/2026-00:53:36] [I] Safe mode: Disabled
+[12/15/2026-00:53:36] [I] Build DLA standalone loadable: Disabled
+[12/15/2026-00:53:36] [I] Allow GPU fallback for DLA: Disabled
+[12/15/2026-00:53:36] [I] DirectIO mode: Disabled
+[12/15/2026-00:53:36] [I] Skip inference: Enabled
+[12/15/2026-00:53:36] [I] Save engine: artifacts/engines_trt11/yolox_s.fp16.b8.plan
+[12/15/2026-00:53:36] [I] Load engine: 
+[12/15/2026-00:53:36] [I] Profiling verbosity: 2
+[12/15/2026-00:53:36] [I] Tactic sources: Using default tactic sources
+[12/15/2026-00:53:36] [I] timingCacheMode: global
+[12/15/2026-00:53:36] [I] timingCacheFile: artifacts/timing_trt11.cache
+[12/15/2026-00:53:36] [I] Enable Compilation Cache: Enabled
+[12/15/2026-00:53:36] [I] Enable Monitor Memory: Disabled
+[12/15/2026-00:53:36] [I] CPU Only Mode: Disabled
+[12/15/2026-00:53:36] [I] errorOnTimingCacheMiss: Disabled
+[12/15/2026-00:53:36] [I] Preview Features: Use default preview flags.
+[12/15/2026-00:53:36] [I] MaxAuxStreams: -1
+[12/15/2026-00:53:36] [I] BuilderOptimizationLevel: -1
+[12/15/2026-00:53:36] [I] MaxTactics: -1
+[12/15/2026-00:53:36] [I] Weight Streaming: Disabled
+[12/15/2026-00:53:36] [I] Runtime Platform: Same As Build
+[12/15/2026-00:53:36] [I] Debug Tensors: 
+[12/15/2026-00:53:36] [I] Distributive Independence: Disabled
+[12/15/2026-00:53:36] [I] Independent Weight Layouts: Disabled
+[12/15/2026-00:53:36] [I] Mark Unfused Tensors As Debug Tensors: Disabled
+[12/15/2026-00:53:36] [I] Green Context: Disabled
+[12/15/2026-00:53:36] [I] Input(s)s format: CHW
+[12/15/2026-00:53:36] [I] Output(s)s format: CHW
+[12/15/2026-00:53:36] [I] Input build shapes: model
+[12/15/2026-00:53:36] [I] === System Options ===
+[12/15/2026-00:53:36] [I] Device: 0
+[12/15/2026-00:53:36] [I] DLACore: 
+[12/15/2026-00:53:36] [I] Loaded static plugins:
+[12/15/2026-00:53:36] [I] DLA Workspace Allocation Strategy: default
+[12/15/2026-00:53:36] [I] setPluginsToSerialize:
+[12/15/2026-00:53:36] [I] dynamicPlugins:
+[12/15/2026-00:53:36] [I] ignoreParsedPluginLibs: 0
+[12/15/2026-00:53:36] [I] 
+[12/15/2026-00:53:36] [I] === Inference Options ===
+[12/15/2026-00:53:36] [I] Batch: Explicit
+[12/15/2026-00:53:36] [I] Input inference shapes: model
+[12/15/2026-00:53:36] [I] Iterations: 10
+[12/15/2026-00:53:36] [I] Duration: 3s (+ 200ms warm up)
+[12/15/2026-00:53:36] [I] Sleep time: 0ms
+[12/15/2026-00:53:36] [I] Idle time: 0ms
+[12/15/2026-00:53:36] [I] Inference Streams: 1
+[12/15/2026-00:53:36] [I] ExposeDMA: Disabled
+[12/15/2026-00:53:36] [I] Data transfers: Disabled
+[12/15/2026-00:53:36] [I] Spin-wait: Enabled
+[12/15/2026-00:53:36] [I] Multithreading: Disabled
+[12/15/2026-00:53:36] [I] CUDA Graph: Enabled
+[12/15/2026-00:53:36] [I] Time Deserialize: Disabled
+[12/15/2026-00:53:36] [I] Time Refit: Disabled
+[12/15/2026-00:53:36] [I] NVTX verbosity: 2
+[12/15/2026-00:53:36] [I] Persistent Cache Ratio: 0
+[12/15/2026-00:53:36] [I] Optimization Profile Index: 0
+[12/15/2026-00:53:36] [I] Weight Streaming Budget: 100.000000%
+[12/15/2026-00:53:36] [I] Accuracy Algorithm: L0
+[12/15/2026-00:53:36] [I] Absolute Tolerance (atol): 1e-05
+[12/15/2026-00:53:36] [I] Relative Tolerance (rtol): 1e-05
+[12/15/2026-00:53:36] [I] Inputs:
+[12/15/2026-00:53:36] [I] Debug Tensor Save Destinations:
+[12/15/2026-00:53:36] [I] Dump All Debug Tensor in Formats: 
+[12/15/2026-00:53:36] [I] === Reporting Options ===
+[12/15/2026-00:53:36] [I] Verbose: Disabled
+[12/15/2026-00:53:36] [I] Averages: 10 inferences
+[12/15/2026-00:53:36] [I] Percentiles: 90,95,99
+[12/15/2026-00:53:36] [I] Dump refittable layers:Disabled
+[12/15/2026-00:53:36] [I] Dump output: Disabled
+[12/15/2026-00:53:36] [I] Profile: Disabled
+[12/15/2026-00:53:36] [I] Export timing to JSON file: 
+[12/15/2026-00:53:36] [I] Export output to JSON file: 
+[12/15/2026-00:53:36] [I] Export profile to JSON file: 
+[12/15/2026-00:53:36] [I] 
+[12/15/2026-00:53:36] [I] === Device Information ===
+[12/15/2026-00:53:36] [I] Available Devices: 
+[12/15/2026-00:53:36] [I]   Device 0: "NVIDIA GeForce RTX 4070" UUID: GPU-352204db-aff3-fe0e-0cae-fba76f1b1fe4
+[12/15/2026-00:53:36] [I] Selected Device: NVIDIA GeForce RTX 4070
+[12/15/2026-00:53:36] [I] Selected Device ID: 0
+[12/15/2026-00:53:36] [I] Selected Device UUID: GPU-352204db-aff3-fe0e-0cae-fba76f1b1fe4
+[12/15/2026-00:53:36] [I] Compute Capability: 8.9
+[12/15/2026-00:53:36] [I] SMs: 46
+[12/15/2026-00:53:36] [I] Device Global Memory: 12281 MiB
+[12/15/2026-00:53:36] [I] Shared Memory per SM: 100 KiB
+[12/15/2026-00:53:36] [I] Memory Bus Width: 192 bits (ECC disabled)
+[12/15/2026-00:53:36] [I] Application Compute Clock Rate: 2.475 GHz
+[12/15/2026-00:53:36] [I] Application Memory Clock Rate: 10.501 GHz
+[12/15/2026-00:53:36] [I] 
+[12/15/2026-00:53:36] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/15/2026-00:53:36] [I] 
+[12/15/2026-00:53:36] [I] TensorRT version: 11.5.0
+[12/15/2026-00:53:36] [I] Loading standard plugins
+[12/15/2026-00:53:36] [I] Start parsing network model.
+[12/15/2026-00:53:36] [I] [TRT] ----------------------------------------------------------------
+[12/15/2026-00:53:36] [I] [TRT] Input filename:   artifacts/yolox_s.fp16.b8.onnx
+[12/15/2026-00:53:36] [I] [TRT] ONNX IR version:  0.0.10
+[12/15/2026-00:53:36] [I] [TRT] Opset version:    17
+[12/15/2026-00:53:36] [I] [TRT] Producer name:    pytorch
+[12/15/2026-00:53:36] [I] [TRT] Producer version: 2.15.0
+[12/15/2026-00:53:36] [I] [TRT] Domain:           
+[12/15/2026-00:53:36] [I] [TRT] Model version:    0
+[12/15/2026-00:53:36] [I] [TRT] Doc string:       
+[12/15/2026-00:53:36] [I] [TRT] ----------------------------------------------------------------
+[12/15/2026-00:53:36] [I] Finished parsing network model. Parse time: 0.0374859
+[12/15/2026-00:53:36] [I] [TRT] Loaded 3250831 bytes of cache from file: artifacts/timing_trt11.cache
+[12/15/2026-00:53:36] [I] [TRT] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 144, GPU 1191 (MiB)
+[12/15/2026-00:53:37] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +214, GPU +4, now: CPU 539, GPU 1195 (MiB)
+[12/15/2026-00:53:37] [I] [TRT] Global timing cache in use. Profiling results in this builder pass will be stored.
+[12/15/2026-00:53:40] [I] [TRT] Compiler backend is used during engine build.
+[12/15/2026-00:54:37] [I] [TRT] Detected 1 inputs and 1 output network tensors.
+[12/15/2026-00:54:39] [I] [TRT] Total Host Persistent Memory: 433872 bytes
+[12/15/2026-00:54:39] [I] [TRT] Total Device Persistent Memory: 2048 bytes
+[12/15/2026-00:54:39] [I] [TRT] Max Scratch Memory: 0 bytes
+[12/15/2026-00:54:39] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 138 steps to complete.
+[12/15/2026-00:54:39] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 2.59956ms to assign 8 blocks to 138 nodes requiring 109773824 bytes.
+[12/15/2026-00:54:39] [I] [TRT] Total Activation Memory: 109772800 bytes
+[12/15/2026-00:54:39] [I] [TRT] Total Weights Memory: 53797264 bytes
+[12/15/2026-00:54:39] [I] [TRT] Compiler backend is used during engine execution.
+[12/15/2026-00:54:39] [I] [TRT] Engine generation completed in 62.0455 seconds.
+[12/15/2026-00:54:39] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 2 MiB, GPU 119 MiB
+[12/15/2026-00:54:39] [I] Created engine with size: 54.3984 MiB
+[12/15/2026-00:54:39] [I] Engine built in 62.7072 sec.
+[12/15/2026-00:54:39] [I] [TRT] Loaded 3250831 bytes of cache from file: artifacts/timing_trt11.cache
+[12/15/2026-00:54:39] [I] [TRT] Serialized 33 bytes of code generator cache.
+[12/15/2026-00:54:39] [I] [TRT] Serialized 2960831 bytes of compilation cache.
+[12/15/2026-00:54:39] [I] [TRT] Serialized 8962 timing cache entries
+[12/15/2026-00:54:39] [I] [TRT] Saved 3893080 bytes of timing cache to artifacts/timing_trt11.cache
+[12/15/2026-00:54:39] [I] Engine deserialized in 0.0330642 sec.
+[12/15/2026-00:54:39] [I] Skipped inference phase since --skipInference is added.
+&&&& PASSED TensorRT.trtexec [TensorRT v110500] [b61] # /opt/tensorrt/bin/trtexec --onnx=artifacts/yolox_s.fp16.b8.onnx --saveEngine=artifacts/engines_trt11/yolox_s.fp16.b8.plan --skipInference --profilingVerbosity=detailed --exportLayerInfo=results/raw/layers/layers_yolox_s.fp16.b8.trt11.json --timingCacheFile=artifacts/timing_trt11.cache

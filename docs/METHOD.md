@@ -129,7 +129,8 @@ spread is shown, not hidden).
 | ORT CPU quantizer fed 500 images in one call | Same 500 images, fed to the histogram calibrator in chunks of 8 | ORT's entropy calibrator holds all intermediate tensors in RAM; one call exceeded 20 GB |
 | GPU clocks locked | Unlocked, logged, drift rule above | Locking needs an elevated shell |
 | AI Hub w8a8 calibration on 500 images | First 200 calibration images | Upload size / job time |
-| TensorRT 11 column | Not run | Disk space on the build machine; `make engines TAG=trt11` is wired for it |
+| TensorRT 11 column | Latency only (trtexec, same ONNX files, `scripts/trt11.sh` in `docker/Dockerfile.trt11`) | Accuracy was not re-evaluated on TensorRT 11 engines |
+| INT8 by post-training quantization only | Plus quantization-aware training for the segmentation model (`edgebench/quant/qat_seg.py`) | Follow-up to the 4.2 mIoU INT8 loss. Training data: VOC JPEGs outside the validation set, no labels (self-distillation from the FP32 model); validation mIoU used only for reporting |
 
 ## Reproduce
 

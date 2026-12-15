@@ -1,0 +1,7 @@
+{
+ "variant": "sefp",
+ "tensors_loaded": 131,
+ "quantizer_tensors_dropped": 109,
+ "fp32_mIoU_of_qat_weights": 69.5214437222259,
+ "onnx_nodes": 146
+}

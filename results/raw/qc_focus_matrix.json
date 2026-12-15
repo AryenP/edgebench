@@ -1,0 +1,2418 @@
+{
+ "qai_hub": "0.56.0",
+ "devices": {
+  "S25": "Samsung Galaxy S25 (Family)",
+  "S24": "Samsung Galaxy S24 (Family)",
+  "S23": "Samsung Galaxy S23 (Family)"
+ },
+ "runs": [
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgjje131g",
+   "status": "SUCCESS",
+   "min_ms": 3.801,
+   "p50_ms": 3.8685,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.181
+    ],
+    [
+     "MUL",
+     0.092
+    ],
+    [
+     "MUL",
+     0.072
+    ],
+    [
+     "MUL",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpejk2685",
+   "status": "SUCCESS",
+   "min_ms": 3.784,
+   "p50_ms": 3.838,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.181
+    ],
+    [
+     "MUL",
+     0.093
+    ],
+    [
+     "MUL",
+     0.073
+    ],
+    [
+     "MUL",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgz1rwz4p",
+   "status": "SUCCESS",
+   "min_ms": 3.783,
+   "p50_ms": 3.838,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.181
+    ],
+    [
+     "MUL",
+     0.093
+    ],
+    [
+     "MUL",
+     0.071
+    ],
+    [
+     "MUL",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "j5wjqxy4g",
+   "status": "SUCCESS",
+   "min_ms": 4.915,
+   "p50_ms": 4.9559999999999995,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.168
+    ],
+    [
+     "MUL",
+     0.086
+    ],
+    [
+     "MUL",
+     0.054
+    ],
+    [
+     "ADD",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jg96w8omg",
+   "status": "SUCCESS",
+   "min_ms": 4.918,
+   "p50_ms": 4.941,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.167
+    ],
+    [
+     "MUL",
+     0.086
+    ],
+    [
+     "MUL",
+     0.054
+    ],
+    [
+     "ADD",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp1re3on5",
+   "status": "SUCCESS",
+   "min_ms": 4.903,
+   "p50_ms": 4.931,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.168
+    ],
+    [
+     "MUL",
+     0.086
+    ],
+    [
+     "MUL",
+     0.054
+    ],
+    [
+     "ADD",
+     0.04
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jgdjo066g",
+   "status": "SUCCESS",
+   "min_ms": 6.096,
+   "p50_ms": 6.156000000000001,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.188
+    ],
+    [
+     "MUL",
+     0.081
+    ],
+    [
+     "MUL",
+     0.061
+    ],
+    [
+     "MUL",
+     0.048
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j5wjqxyzg",
+   "status": "SUCCESS",
+   "min_ms": 6.108,
+   "p50_ms": 6.1565,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.188
+    ],
+    [
+     "MUL",
+     0.081
+    ],
+    [
+     "MUL",
+     0.061
+    ],
+    [
+     "MUL",
+     0.048
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jg96w8oqg",
+   "status": "SUCCESS",
+   "min_ms": 6.105,
+   "p50_ms": 6.2085,
+   "layers": {
+    "NPU": 301
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.187
+    ],
+    [
+     "MUL",
+     0.082
+    ],
+    [
+     "MUL",
+     0.062
+    ],
+    [
+     "MUL",
+     0.048
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp1re3ok5",
+   "status": "SUCCESS",
+   "min_ms": 1.152,
+   "p50_ms": 1.165,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.128
+    ],
+    [
+     "MUL",
+     0.092
+    ],
+    [
+     "MUL",
+     0.04
+    ],
+    [
+     "MUL",
+     0.028
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgdjo06kg",
+   "status": "SUCCESS",
+   "min_ms": 1.149,
+   "p50_ms": 1.16,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.128
+    ],
+    [
+     "MUL",
+     0.093
+    ],
+    [
+     "MUL",
+     0.04
+    ],
+    [
+     "MUL",
+     0.028
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j57qx6oqp",
+   "status": "SUCCESS",
+   "min_ms": 1.146,
+   "p50_ms": 1.158,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.127
+    ],
+    [
+     "MUL",
+     0.092
+    ],
+    [
+     "MUL",
+     0.04
+    ],
+    [
+     "MUL",
+     0.028
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jp4zv8eqg",
+   "status": "SUCCESS",
+   "min_ms": 1.58,
+   "p50_ms": 1.5985,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.115
+    ],
+    [
+     "MUL",
+     0.08
+    ],
+    [
+     "MUL",
+     0.041
+    ],
+    [
+     "MUL",
+     0.028
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jpxwym0j5",
+   "status": "SUCCESS",
+   "min_ms": 1.579,
+   "p50_ms": 1.591,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.115
+    ],
+    [
+     "MUL",
+     0.08
+    ],
+    [
+     "MUL",
+     0.041
+    ],
+    [
+     "MUL",
+     0.028
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "j5mj349y5",
+   "status": "SUCCESS",
+   "min_ms": 1.579,
+   "p50_ms": 1.591,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.114
+    ],
+    [
+     "MUL",
+     0.08
+    ],
+    [
+     "MUL",
+     0.041
+    ],
+    [
+     "MUL",
+     0.028
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jgnj3xqvp",
+   "status": "SUCCESS",
+   "min_ms": 2.348,
+   "p50_ms": 2.364,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.12
+    ],
+    [
+     "MUL",
+     0.084
+    ],
+    [
+     "MUL",
+     0.038
+    ],
+    [
+     "QUANTIZE",
+     0.026
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jprze9dv5",
+   "status": "SUCCESS",
+   "min_ms": 2.348,
+   "p50_ms": 2.367,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.12
+    ],
+    [
+     "MUL",
+     0.084
+    ],
+    [
+     "MUL",
+     0.038
+    ],
+    [
+     "QUANTIZE",
+     0.026
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.stock",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp22ljdxp",
+   "status": "SUCCESS",
+   "min_ms": 2.342,
+   "p50_ms": 2.363,
+   "layers": {
+    "NPU": 316
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.12
+    ],
+    [
+     "MUL",
+     0.084
+    ],
+    [
+     "MUL",
+     0.038
+    ],
+    [
+     "QUANTIZE",
+     0.026
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpy96n2r5",
+   "status": "SUCCESS",
+   "min_ms": 3.442,
+   "p50_ms": 3.467,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.146
+    ],
+    [
+     "MUL",
+     0.095
+    ],
+    [
+     "MUL",
+     0.07
+    ],
+    [
+     "MUL",
+     0.041
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp0nlk925",
+   "status": "SUCCESS",
+   "min_ms": 3.454,
+   "p50_ms": 3.504,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.144
+    ],
+    [
+     "MUL",
+     0.095
+    ],
+    [
+     "MUL",
+     0.07
+    ],
+    [
+     "MUL",
+     0.041
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp8lz8rzg",
+   "status": "SUCCESS",
+   "min_ms": 3.449,
+   "p50_ms": 3.4844999999999997,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.145
+    ],
+    [
+     "MUL",
+     0.095
+    ],
+    [
+     "MUL",
+     0.07
+    ],
+    [
+     "MUL",
+     0.041
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgkj3d0yp",
+   "status": "SUCCESS",
+   "min_ms": 4.439,
+   "p50_ms": 4.475,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.108
+    ],
+    [
+     "MUL",
+     0.087
+    ],
+    [
+     "MUL",
+     0.059
+    ],
+    [
+     "MUL",
+     0.043
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "j5qj3w17g",
+   "status": "SUCCESS",
+   "min_ms": 4.452,
+   "p50_ms": 4.4885,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.109
+    ],
+    [
+     "MUL",
+     0.087
+    ],
+    [
+     "MUL",
+     0.059
+    ],
+    [
+     "MUL",
+     0.043
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jglj378e5",
+   "status": "SUCCESS",
+   "min_ms": 4.426,
+   "p50_ms": 4.4505,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.109
+    ],
+    [
+     "MUL",
+     0.087
+    ],
+    [
+     "MUL",
+     0.059
+    ],
+    [
+     "MUL",
+     0.043
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "j56knvmvg",
+   "status": "SUCCESS",
+   "min_ms": 6.02,
+   "p50_ms": 6.0675,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.118
+    ],
+    [
+     "MUL",
+     0.087
+    ],
+    [
+     "MUL",
+     0.076
+    ],
+    [
+     "MUL",
+     0.049
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jp3ye87xg",
+   "status": "SUCCESS",
+   "min_ms": 6.015,
+   "p50_ms": 6.0845,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.118
+    ],
+    [
+     "MUL",
+     0.087
+    ],
+    [
+     "MUL",
+     0.076
+    ],
+    [
+     "MUL",
+     0.049
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgoj3mw45",
+   "status": "SUCCESS",
+   "min_ms": 6.015,
+   "p50_ms": 6.0705,
+   "layers": {
+    "NPU": 296
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.12
+    ],
+    [
+     "MUL",
+     0.089
+    ],
+    [
+     "MUL",
+     0.077
+    ],
+    [
+     "MUL",
+     0.05
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpvjv4m7p",
+   "status": "SUCCESS",
+   "min_ms": 1.11,
+   "p50_ms": 1.121,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.097
+    ],
+    [
+     "MUL",
+     0.084
+    ],
+    [
+     "MUL",
+     0.041
+    ],
+    [
+     "CONV_2D",
+     0.037
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgjje1y7g",
+   "status": "SUCCESS",
+   "min_ms": 1.114,
+   "p50_ms": 1.125,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.096
+    ],
+    [
+     "MUL",
+     0.085
+    ],
+    [
+     "MUL",
+     0.041
+    ],
+    [
+     "CONV_2D",
+     0.037
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jpejk2x75",
+   "status": "SUCCESS",
+   "min_ms": 1.114,
+   "p50_ms": 1.127,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.097
+    ],
+    [
+     "MUL",
+     0.085
+    ],
+    [
+     "MUL",
+     0.041
+    ],
+    [
+     "CONV_2D",
+     0.037
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgz1rwyzp",
+   "status": "SUCCESS",
+   "min_ms": 1.542,
+   "p50_ms": 1.557,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.083
+    ],
+    [
+     "MUL",
+     0.081
+    ],
+    [
+     "MUL",
+     0.043
+    ],
+    [
+     "CONV_2D",
+     0.035
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "j5wjqxzzg",
+   "status": "SUCCESS",
+   "min_ms": 1.531,
+   "p50_ms": 1.553,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.083
+    ],
+    [
+     "MUL",
+     0.081
+    ],
+    [
+     "MUL",
+     0.042
+    ],
+    [
+     "CONV_2D",
+     0.035
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jg96w82qg",
+   "status": "SUCCESS",
+   "min_ms": 1.546,
+   "p50_ms": 1.564,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.083
+    ],
+    [
+     "MUL",
+     0.081
+    ],
+    [
+     "MUL",
+     0.043
+    ],
+    [
+     "CONV_2D",
+     0.035
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp1re31k5",
+   "status": "SUCCESS",
+   "min_ms": 2.286,
+   "p50_ms": 2.314,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.086
+    ],
+    [
+     "MUL",
+     0.082
+    ],
+    [
+     "MUL",
+     0.04
+    ],
+    [
+     "CONV_2D",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgdjo04kg",
+   "status": "SUCCESS",
+   "min_ms": 2.303,
+   "p50_ms": 2.319,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.086
+    ],
+    [
+     "MUL",
+     0.082
+    ],
+    [
+     "MUL",
+     0.04
+    ],
+    [
+     "CONV_2D",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_s.focusconv",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "j57qx6nqp",
+   "status": "SUCCESS",
+   "min_ms": 2.299,
+   "p50_ms": 2.319,
+   "layers": {
+    "NPU": 312
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.086
+    ],
+    [
+     "MUL",
+     0.082
+    ],
+    [
+     "MUL",
+     0.04
+    ],
+    [
+     "CONV_2D",
+     0.039
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jp4zv84qg",
+   "status": "SUCCESS",
+   "min_ms": 7.508,
+   "p50_ms": 7.5405,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.119
+    ],
+    [
+     "MUL",
+     0.062
+    ],
+    [
+     "MUL",
+     0.052
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpxwymrj5",
+   "status": "SUCCESS",
+   "min_ms": 7.509,
+   "p50_ms": 7.5565,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.119
+    ],
+    [
+     "MUL",
+     0.062
+    ],
+    [
+     "MUL",
+     0.052
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "j5mj34ky5",
+   "status": "SUCCESS",
+   "min_ms": 7.532,
+   "p50_ms": 7.57,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.119
+    ],
+    [
+     "MUL",
+     0.063
+    ],
+    [
+     "MUL",
+     0.052
+    ],
+    [
+     "MUL",
+     0.046
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgnj3xwvp",
+   "status": "SUCCESS",
+   "min_ms": 9.793,
+   "p50_ms": 9.838,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.107
+    ],
+    [
+     "MUL",
+     0.051
+    ],
+    [
+     "MUL",
+     0.05
+    ],
+    [
+     "MUL",
+     0.034
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jprze97v5",
+   "status": "SUCCESS",
+   "min_ms": 9.807,
+   "p50_ms": 9.906,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.106
+    ],
+    [
+     "MUL",
+     0.051
+    ],
+    [
+     "MUL",
+     0.05
+    ],
+    [
+     "MUL",
+     0.034
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp22ljzxp",
+   "status": "SUCCESS",
+   "min_ms": 9.811,
+   "p50_ms": 10.029,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.106
+    ],
+    [
+     "MUL",
+     0.051
+    ],
+    [
+     "MUL",
+     0.05
+    ],
+    [
+     "MUL",
+     0.034
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jpy96nyr5",
+   "status": "SUCCESS",
+   "min_ms": 13.169,
+   "p50_ms": 14.5005,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.116
+    ],
+    [
+     "MUL",
+     0.062
+    ],
+    [
+     "MUL",
+     0.056
+    ],
+    [
+     "MUL",
+     0.044
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jp0nlkx25",
+   "status": "SUCCESS",
+   "min_ms": 13.094,
+   "p50_ms": 13.851500000000001,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.116
+    ],
+    [
+     "MUL",
+     0.061
+    ],
+    [
+     "MUL",
+     0.056
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp8lz8kzg",
+   "status": "SUCCESS",
+   "min_ms": 13.081,
+   "p50_ms": 14.036000000000001,
+   "layers": {
+    "NPU": 380
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.116
+    ],
+    [
+     "MUL",
+     0.062
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.044
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgkj3dkyp",
+   "status": "SUCCESS",
+   "min_ms": 2.264,
+   "p50_ms": 2.275,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.075
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "CONV_2D",
+     0.019
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5qj3wd7g",
+   "status": "SUCCESS",
+   "min_ms": 2.282,
+   "p50_ms": 2.3085,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.076
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "CONV_2D",
+     0.019
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jglj37qe5",
+   "status": "SUCCESS",
+   "min_ms": 2.284,
+   "p50_ms": 2.3145,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.075
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "CONV_2D",
+     0.019
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "j56knv0vg",
+   "status": "SUCCESS",
+   "min_ms": 2.947,
+   "p50_ms": 2.9695,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.066
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "MUL",
+     0.045
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jp3ye8rxg",
+   "status": "SUCCESS",
+   "min_ms": 2.957,
+   "p50_ms": 2.9795,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.066
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "MUL",
+     0.045
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jgoj3m945",
+   "status": "SUCCESS",
+   "min_ms": 2.959,
+   "p50_ms": 2.981,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.066
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "MUL",
+     0.045
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jpvjv4n7p",
+   "status": "SUCCESS",
+   "min_ms": 4.281,
+   "p50_ms": 4.313,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.071
+    ],
+    [
+     "MUL",
+     0.049
+    ],
+    [
+     "MUL",
+     0.046
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgjje187g",
+   "status": "SUCCESS",
+   "min_ms": 4.234,
+   "p50_ms": 4.2735,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.071
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.046
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.stock",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jpejk2n75",
+   "status": "SUCCESS",
+   "min_ms": 4.229,
+   "p50_ms": 4.2745,
+   "layers": {
+    "NPU": 394
+   },
+   "top_layers": [
+    [
+     "CONCATENATION",
+     0.071
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.046
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgz1rw0zp",
+   "status": "SUCCESS",
+   "min_ms": 7.322,
+   "p50_ms": 7.362500000000001,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.094
+    ],
+    [
+     "MUL",
+     0.063
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j5wjqxrzg",
+   "status": "SUCCESS",
+   "min_ms": 7.331,
+   "p50_ms": 7.37,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.094
+    ],
+    [
+     "MUL",
+     0.064
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jg96w8qqg",
+   "status": "SUCCESS",
+   "min_ms": 7.354,
+   "p50_ms": 7.395,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.093
+    ],
+    [
+     "MUL",
+     0.064
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.045
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgdjo0mkg",
+   "status": "SUCCESS",
+   "min_ms": 9.501,
+   "p50_ms": 9.5655,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.067
+    ],
+    [
+     "MUL",
+     0.054
+    ],
+    [
+     "MUL",
+     0.053
+    ],
+    [
+     "MUL",
+     0.036
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "j57qx68qp",
+   "status": "SUCCESS",
+   "min_ms": 9.483,
+   "p50_ms": 9.528,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.067
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.053
+    ],
+    [
+     "MUL",
+     0.036
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp4zv82qg",
+   "status": "SUCCESS",
+   "min_ms": 9.496,
+   "p50_ms": 9.542,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.067
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.053
+    ],
+    [
+     "MUL",
+     0.036
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jpxwymzj5",
+   "status": "SUCCESS",
+   "min_ms": 12.66,
+   "p50_ms": 14.224499999999999,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.077
+    ],
+    [
+     "MUL",
+     0.07
+    ],
+    [
+     "MUL",
+     0.056
+    ],
+    [
+     "MUL",
+     0.051
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j5mj34ly5",
+   "status": "SUCCESS",
+   "min_ms": 12.567,
+   "p50_ms": 13.207,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.074
+    ],
+    [
+     "MUL",
+     0.068
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.051
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "float",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgnj3xdvp",
+   "status": "SUCCESS",
+   "min_ms": 12.614,
+   "p50_ms": 13.5,
+   "layers": {
+    "NPU": 375
+   },
+   "top_layers": [
+    [
+     "CONV_2D",
+     0.074
+    ],
+    [
+     "MUL",
+     0.068
+    ],
+    [
+     "MUL",
+     0.055
+    ],
+    [
+     "MUL",
+     0.051
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jprze9mv5",
+   "status": "SUCCESS",
+   "min_ms": 2.246,
+   "p50_ms": 2.277,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.056
+    ],
+    [
+     "MUL",
+     0.049
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "CONV_2D",
+     0.021
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp22ljqxp",
+   "status": "SUCCESS",
+   "min_ms": 2.244,
+   "p50_ms": 2.258,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.056
+    ],
+    [
+     "MUL",
+     0.049
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "CONV_2D",
+     0.021
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jpy96nkr5",
+   "status": "SUCCESS",
+   "min_ms": 2.246,
+   "p50_ms": 2.26,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.056
+    ],
+    [
+     "MUL",
+     0.049
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "CONV_2D",
+     0.021
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jp0nlk825",
+   "status": "SUCCESS",
+   "min_ms": 2.917,
+   "p50_ms": 2.943,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.045
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jp8lz8dzg",
+   "status": "SUCCESS",
+   "min_ms": 2.916,
+   "p50_ms": 2.9475,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.045
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jgkj3dwyp",
+   "status": "SUCCESS",
+   "min_ms": 2.906,
+   "p50_ms": 2.9385000000000003,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.045
+    ],
+    [
+     "CONV_2D",
+     0.02
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "j5qj3wx7g",
+   "status": "SUCCESS",
+   "min_ms": 4.184,
+   "p50_ms": 4.2165,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.049
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "CONV_2D",
+     0.022
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jglj379e5",
+   "status": "SUCCESS",
+   "min_ms": 4.175,
+   "p50_ms": 4.216,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.049
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "CONV_2D",
+     0.022
+    ]
+   ]
+  },
+  {
+   "key": "yolox_m.focusconv",
+   "precision": "w8a8",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "j56knv9vg",
+   "status": "SUCCESS",
+   "min_ms": 4.17,
+   "p50_ms": 4.208,
+   "layers": {
+    "NPU": 390
+   },
+   "top_layers": [
+    [
+     "MUL",
+     0.049
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "MUL",
+     0.047
+    ],
+    [
+     "CONV_2D",
+     0.022
+    ]
+   ]
+  }
+ ],
+ "equivalence": {
+  "yolox_s.focusconv": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "yolox_m.focusconv": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "options": {
+  "yolox_s.stock": {
+   "float": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image",
+   "w8a8": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image --quantize_io --quantize_io_type uint8"
+  },
+  "yolox_s.focusconv": {
+   "float": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image",
+   "w8a8": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image --quantize_io --quantize_io_type uint8"
+  },
+  "yolox_m.stock": {
+   "float": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image",
+   "w8a8": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image --quantize_io --quantize_io_type uint8"
+  },
+  "yolox_m.focusconv": {
+   "float": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image",
+   "w8a8": "--target_runtime tflite --output_names boxes,scores,class_idx --force_channel_last_input image --quantize_io --quantize_io_type uint8"
+  }
+ },
+ "summary_min_ms": {
+  "yolox_m.focusconv.float.S23": {
+   "median_of_runs": 12.614,
+   "min": 12.567,
+   "max": 12.66,
+   "n": 3
+  },
+  "yolox_m.focusconv.float.S24": {
+   "median_of_runs": 9.496,
+   "min": 9.483,
+   "max": 9.501,
+   "n": 3
+  },
+  "yolox_m.focusconv.float.S25": {
+   "median_of_runs": 7.331,
+   "min": 7.322,
+   "max": 7.354,
+   "n": 3
+  },
+  "yolox_m.focusconv.w8a8.S23": {
+   "median_of_runs": 4.175,
+   "min": 4.17,
+   "max": 4.184,
+   "n": 3
+  },
+  "yolox_m.focusconv.w8a8.S24": {
+   "median_of_runs": 2.916,
+   "min": 2.906,
+   "max": 2.917,
+   "n": 3
+  },
+  "yolox_m.focusconv.w8a8.S25": {
+   "median_of_runs": 2.246,
+   "min": 2.244,
+   "max": 2.246,
+   "n": 3
+  },
+  "yolox_m.stock.float.S23": {
+   "median_of_runs": 13.094,
+   "min": 13.081,
+   "max": 13.169,
+   "n": 3
+  },
+  "yolox_m.stock.float.S24": {
+   "median_of_runs": 9.807,
+   "min": 9.793,
+   "max": 9.811,
+   "n": 3
+  },
+  "yolox_m.stock.float.S25": {
+   "median_of_runs": 7.509,
+   "min": 7.508,
+   "max": 7.532,
+   "n": 3
+  },
+  "yolox_m.stock.w8a8.S23": {
+   "median_of_runs": 4.234,
+   "min": 4.229,
+   "max": 4.281,
+   "n": 3
+  },
+  "yolox_m.stock.w8a8.S24": {
+   "median_of_runs": 2.957,
+   "min": 2.947,
+   "max": 2.959,
+   "n": 3
+  },
+  "yolox_m.stock.w8a8.S25": {
+   "median_of_runs": 2.282,
+   "min": 2.264,
+   "max": 2.284,
+   "n": 3
+  },
+  "yolox_s.focusconv.float.S23": {
+   "median_of_runs": 6.015,
+   "min": 6.015,
+   "max": 6.02,
+   "n": 3
+  },
+  "yolox_s.focusconv.float.S24": {
+   "median_of_runs": 4.439,
+   "min": 4.426,
+   "max": 4.452,
+   "n": 3
+  },
+  "yolox_s.focusconv.float.S25": {
+   "median_of_runs": 3.449,
+   "min": 3.442,
+   "max": 3.454,
+   "n": 3
+  },
+  "yolox_s.focusconv.w8a8.S23": {
+   "median_of_runs": 2.299,
+   "min": 2.286,
+   "max": 2.303,
+   "n": 3
+  },
+  "yolox_s.focusconv.w8a8.S24": {
+   "median_of_runs": 1.542,
+   "min": 1.531,
+   "max": 1.546,
+   "n": 3
+  },
+  "yolox_s.focusconv.w8a8.S25": {
+   "median_of_runs": 1.114,
+   "min": 1.11,
+   "max": 1.114,
+   "n": 3
+  },
+  "yolox_s.stock.float.S23": {
+   "median_of_runs": 6.105,
+   "min": 6.096,
+   "max": 6.108,
+   "n": 3
+  },
+  "yolox_s.stock.float.S24": {
+   "median_of_runs": 4.915,
+   "min": 4.903,
+   "max": 4.918,
+   "n": 3
+  },
+  "yolox_s.stock.float.S25": {
+   "median_of_runs": 3.784,
+   "min": 3.783,
+   "max": 3.801,
+   "n": 3
+  },
+  "yolox_s.stock.w8a8.S23": {
+   "median_of_runs": 2.348,
+   "min": 2.342,
+   "max": 2.348,
+   "n": 3
+  },
+  "yolox_s.stock.w8a8.S24": {
+   "median_of_runs": 1.579,
+   "min": 1.579,
+   "max": 1.58,
+   "n": 3
+  },
+  "yolox_s.stock.w8a8.S25": {
+   "median_of_runs": 1.149,
+   "min": 1.146,
+   "max": 1.152,
+   "n": 3
+  }
+ }
+}

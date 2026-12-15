@@ -30,8 +30,16 @@ class OrtRunner:
         so = ort.SessionOptions()
         so.log_severity_level = 3
         self.threads = None
+        # ORT's own graph optimizer (level "basic" and above) rewrites Q/DQ graphs before the TensorRT EP
+        # sees them: it adds int32 '<conv>_bias_dq' DequantizeLinear nodes that the TensorRT parser
+        # rejects, so they fall back to the CPU EP and split the model into dozens of subgraphs
+        # (results/env/ort_trt_lraspp_debug.json). EDGEBENCH_ORT_DISABLE_OPT=1 hands TensorRT the
+        # file untouched; rows measured this way carry the variant suffix "_noopt".
+        self.no_opt = os.environ.get("EDGEBENCH_ORT_DISABLE_OPT") == "1"
+        if self.no_opt:
+            so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_DISABLE_ALL
         if ep == "trt":
-            cdir = Path(cache_dir) / f"{Path(onnx_path).stem}.{precision}"
+            cdir = Path(cache_dir) / f"{Path(onnx_path).stem}.{precision}{'.noopt' if self.no_opt else ''}"
             cdir.mkdir(parents=True, exist_ok=True)
             opts = {"device_id": 0, "trt_engine_cache_enable": True, "trt_engine_cache_path": str(cdir),
                     "trt_timing_cache_enable": True, "trt_timing_cache_path": str(cdir),
@@ -46,7 +54,7 @@ class OrtRunner:
             self.threads = threads or physical_cores()
             so.intra_op_num_threads = self.threads
             providers = ["CPUExecutionProvider"]
-        self.fallback_note = ""
+        self.fallback_note = "ort_graph_optimization=disabled" if self.no_opt else ""
         try:
             self.sess = ort.InferenceSession(str(onnx_path), so, providers=providers)
         except Exception as e:

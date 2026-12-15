@@ -1,0 +1,157 @@
+{
+ "info": {
+  "source": {
+   "nodes": 490,
+   "dq_by_input_type": {
+    "activation": 171
+   },
+   "int32_bias_dq": [],
+   "opset": 19
+  },
+  "n_bias_dq_folded": 0,
+  "folded": {
+   "nodes": 490,
+   "dq_by_input_type": {
+    "activation": 171
+   },
+   "int32_bias_dq": [],
+   "opset": 19
+  },
+  "placement_trt_with_fallback": [
+   {
+    "TensorrtExecutionProvider": 185,
+    "CPUExecutionProvider": 46
+   },
+   {
+    "TensorrtExecutionProvider": {
+     "TRTKernel_graph_main_graph_10831899337641621797_0": 1,
+     "MemcpyToHost": 92,
+     "MemcpyFromHost": 46,
+     "TRTKernel_graph_main_graph_10831899337641621797_1": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_2": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_3": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_4": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_5": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_6": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_7": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_8": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_9": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_10": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_11": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_12": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_13": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_14": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_15": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_16": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_17": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_18": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_19": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_20": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_21": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_22": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_23": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_24": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_25": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_26": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_27": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_28": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_29": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_30": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_31": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_32": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_33": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_34": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_35": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_36": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_37": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_38": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_39": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_40": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_41": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_42": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_43": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_44": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_45": 1,
+     "TRTKernel_graph_main_graph_10831899337641621797_46": 1
+    },
+    "CPUExecutionProvider": {
+     "DequantizeLinear": 46
+    }
+   }
+  ]
+ },
+ "results": {
+  "cuda_ep": {
+   "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "mIoU_8_images": 71.7,
+   "max_abs_diff_vs_cuda_ep": 0.0,
+   "argmax_agreement_vs_cuda_ep": 1.0,
+   "has_nan": false,
+   "out_min_max": [
+    -6.95703125,
+    19.046875
+   ]
+  },
+  "trt_ep_strict": {
+   "session": "FAILED",
+   "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user."
+  },
+  "trt_ep_with_fallback": {
+   "providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "mIoU_8_images": 0.0,
+   "max_abs_diff_vs_cuda_ep": NaN,
+   "argmax_agreement_vs_cuda_ep": 0.0,
+   "has_nan": true,
+   "out_min_max": [
+    NaN,
+    NaN
+   ]
+  },
+  "cuda_ep_biasfolded": {
+   "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+   ],
+   "mIoU_8_images": 71.7,
+   "max_abs_diff_vs_cuda_ep": 0.0,
+   "argmax_agreement_vs_cuda_ep": 1.0,
+   "has_nan": false,
+   "out_min_max": [
+    -6.95703125,
+    19.046875
+   ]
+  },
+  "trt_ep_strict_biasfolded": {
+   "session": "FAILED",
+   "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user."
+  }
+ },
+ "onnxruntime": "1.32.0",
+ "by_graph_optimization_level": {
+  "trt_ep_strict.opt=disable_all": {
+   "session": "ok (all nodes on TensorRT)",
+   "mIoU_8_images": 80.69,
+   "has_nan": false,
+   "argmax_agreement_vs_cuda_ep": 0.9146833394970415
+  },
+  "trt_ep_strict.opt=basic": {
+   "session": "FAILED",
+   "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user."
+  },
+  "trt_ep_strict.opt=extended": {
+   "session": "FAILED",
+   "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user."
+  },
+  "trt_ep_strict.opt=all (default)": {
+   "session": "FAILED",
+   "error": "[ONNXRuntimeError] : 1 : FAIL : This session contains graph nodes that are assigned to the default CPU EP, but fallback to CPU EP has been explicitly disabled by the user."
+  }
+ }
+}

@@ -1,0 +1,1 @@
+qat built from artifacts/lraspp_mnv3.int8_qat.onnx (fp32rest)

@@ -1,0 +1,85 @@
+/opt/quant/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/workspace/edgebench/edgebench/quant/qat_seg.py:87: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  x = torch.from_numpy(np.ascontiguousarray(u8[i:min(i + bs, n)])).cuda().float().div_(255)
+teacher 69.11  folded 69.10  (bn folded: 47)
+Inserted 216 quantizers
+MSE weight calibration: 0it [00:00, ?it/s]Loading extension modelopt_cuda_ext...
+/opt/quant/lib/python3.12/site-packages/modelopt/torch/utils/cpp_extension.py:93: UserWarning: Ninja is required to load C++ extensions (pip install ninja to get it)
+Unable to load extension modelopt_cuda_ext and falling back to CPU version.
+  warnings.warn(fail_msg)
+MSE weight calibration: 1it [00:00,  8.01it/s]MSE weight calibration: 3it [00:00, 13.97it/s]MSE weight calibration: 7it [00:00, 25.01it/s]MSE weight calibration: 12it [00:00, 31.51it/s]MSE weight calibration: 18it [00:00, 39.15it/s]MSE weight calibration: 25it [00:00, 46.93it/s]MSE weight calibration: 30it [00:00, 43.72it/s]MSE weight calibration: 35it [00:01, 35.00it/s]MSE weight calibration: 39it [00:01, 28.86it/s]MSE weight calibration: 43it [00:01, 25.16it/s]MSE weight calibration: 46it [00:01, 24.58it/s]MSE weight calibration: 50it [00:01, 30.61it/s]
+after calibration (mse), before training: 59.38  quantizers: 109
+/workspace/edgebench/edgebench/quant/qat_seg.py:169: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  hist.append([step, float(loss)])
+step 100/2937 loss 0.09350 32s
+step 200/2937 loss 0.06310 62s
+step 300/2937 loss 0.05852 92s
+step 400/2937 loss 0.04078 123s
+step 500/2937 loss 0.03469 154s
+step 600/2937 loss 0.04035 184s
+step 700/2937 loss 0.01866 214s
+step 800/2937 loss 0.03541 245s
+step 900/2937 loss 0.02964 276s
+step 1000/2937 loss 0.02039 304s
+step 1100/2937 loss 0.02553 335s
+step 1200/2937 loss 0.03097 369s
+step 1300/2937 loss 0.01949 398s
+step 1400/2937 loss 0.02397 433s
+step 1500/2937 loss 0.03455 468s
+step 1600/2937 loss 0.01425 499s
+step 1700/2937 loss 0.01809 529s
+step 1800/2937 loss 0.03364 559s
+step 1900/2937 loss 0.02417 590s
+step 2000/2937 loss 0.02000 621s
+step 2100/2937 loss 0.04881 651s
+step 2200/2937 loss 0.02853 681s
+step 2300/2937 loss 0.02460 710s
+step 2400/2937 loss 0.03275 740s
+step 2500/2937 loss 0.02130 770s
+step 2600/2937 loss 0.03107 801s
+step 2700/2937 loss 0.02359 831s
+step 2800/2937 loss 0.02349 861s
+step 2900/2937 loss 0.02393 892s
+step 2937/2937 loss 0.02307 904s
+after QAT (torch fake-quant): 68.28
+/workspace/edgebench/edgebench/quant/qat_seg.py:181: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(student, torch.randn(1, 3, *voc.HW), str(out), opset_version=17,
+/opt/quant/lib/python3.12/site-packages/modelopt/torch/quantization/nn/modules/tensor_quantizer.py:1169: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if inputs.numel() == 0:
+/opt/quant/lib/python3.12/site-packages/modelopt/torch/quantization/tensor_quant.py:632: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if min_amax < 0:
+/opt/quant/lib/python3.12/site-packages/modelopt/torch/quantization/tensor_quant.py:635: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  max_bound = torch.tensor((2.0 ** (num_bits - 1 + int(unsigned))) - 1.0, device=amax.device)
+/opt/quant/lib/python3.12/site-packages/modelopt/torch/quantization/tensor_quant.py:645: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if min_amax <= epsilon:  # Treat amax smaller than minimum representable of fp16 0
+/opt/quant/lib/python3.12/site-packages/modelopt/torch/quantization/tensor_quant.py:651: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if min_amax <= epsilon:
+{
+ "variant": "sefp",
+ "args": {
+  "variant": "sefp",
+  "epochs": 3.0,
+  "lr": 2e-05,
+  "bs": 16,
+  "calib": "mse",
+  "max_steps": null,
+  "seed": 0
+ },
+ "bn_folded": 47,
+ "torch": "2.15.0+cu132",
+ "teacher_fp32_mIoU": 69.10755573728072,
+ "student_folded_fp32_mIoU": 69.10416868059725,
+ "enabled_quantizers": 109,
+ "ptq_torch_mIoU": 59.38022948239833,
+ "train_images": 15676,
+ "steps": 2937,
+ "train_seconds": 903.6902425289154,
+ "qat_torch_mIoU": 68.28290208206334,
+ "onnx_nodes": 615,
+ "onnx_qdq": [
+  109,
+  109
+ ]
+}

@@ -1,0 +1,6 @@
+FROM nvcr.io/nvidia/tensorrt:26.11-py3
+# TensorRT 11 column: only trtexec builds/timings and TensorRT-Python accuracy are run here.
+# The ONNX files (FP16 autocast, Q/DQ) are the ones produced in the TensorRT 10 image.
+RUN pip install --no-cache-dir onnx pycocotools opencv-python-headless numpy pandas nvidia-ml-py pyyaml tqdm psutil pillow
+ENV PYTHONPATH=/workspace/edgebench
+WORKDIR /workspace/edgebench

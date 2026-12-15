@@ -1,0 +1,127 @@
+[
+  { "count" : 4217 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.0/backbone.0.0/Conv", "timeMs" : 122.119, "averageMs" : 0.0289588, "medianMs" : 0.021504, "percentage" : 1.24975 }
+, { "name" : "/m/backbone/backbone.0/backbone.0.0/Conv", "timeMs" : 108.739, "averageMs" : 0.0257859, "medianMs" : 0.016384, "percentage" : 1.11282 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl2_0", "timeMs" : 65.993, "averageMs" : 0.0156493, "medianMs" : 0.015648, "percentage" : 0.675365 }
+, { "name" : "/m/backbone/backbone.1/block/block.0/block.0.0/Conv + /m/backbone/backbone.1/block/block.0/block.0.2/Relu", "timeMs" : 114.073, "averageMs" : 0.0270507, "medianMs" : 0.017408, "percentage" : 1.16741 }
+, { "name" : "/m/backbone/backbone.1/block/block.1/block.1.0/Conv + /m/backbone/backbone.1/Add", "timeMs" : 86.6478, "averageMs" : 0.0205473, "medianMs" : 0.011488, "percentage" : 0.886744 }
+, { "name" : "/m/backbone/backbone.2/block/block.0/block.0.0/Conv + /m/backbone/backbone.2/block/block.0/block.0.2/Relu", "timeMs" : 150.908, "averageMs" : 0.0357857, "medianMs" : 0.028672, "percentage" : 1.54438 }
+, { "name" : "/m/backbone/backbone.2/block/block.1/block.1.0/Conv + /m/backbone/backbone.2/block/block.1/block.1.2/Relu", "timeMs" : 127.73, "averageMs" : 0.0302893, "medianMs" : 0.023552, "percentage" : 1.30717 }
+, { "name" : "/m/backbone/backbone.2/block/block.2/block.2.0/Conv", "timeMs" : 56.1569, "averageMs" : 0.0133168, "medianMs" : 0.01024, "percentage" : 0.574703 }
+, { "name" : "/m/backbone/backbone.3/block/block.0/block.0.0/Conv + /m/backbone/backbone.3/block/block.0/block.0.2/Relu", "timeMs" : 76.0158, "averageMs" : 0.018026, "medianMs" : 0.012288, "percentage" : 0.777938 }
+, { "name" : "/m/backbone/backbone.3/block/block.1/block.1.0/Conv + /m/backbone/backbone.3/block/block.1/block.1.2/Relu", "timeMs" : 98.8764, "averageMs" : 0.0234471, "medianMs" : 0.01536, "percentage" : 1.01189 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "Reformatting CopyNode for Input Tensor 1 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add", "timeMs" : 99.1342, "averageMs" : 0.0235082, "medianMs" : 0.013312, "percentage" : 1.01453 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu", "timeMs" : 120.464, "averageMs" : 0.0285662, "medianMs" : 0.021024, "percentage" : 1.23281 }
+, { "name" : "/m/backbone/backbone.4/block/block.1/block.1.0/Conv + /m/backbone/backbone.4/block/block.1/block.1.2/Relu", "timeMs" : 114.101, "averageMs" : 0.0270575, "medianMs" : 0.017408, "percentage" : 1.1677 }
+, { "name" : "/m/backbone/backbone.4/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 78.3487, "averageMs" : 0.0185793, "medianMs" : 0.012288, "percentage" : 0.801812 }
+, { "name" : "/m/backbone/backbone.4/block/block.2/fc1/Conv + /m/backbone/backbone.4/block/block.2/activation/Relu", "timeMs" : 65.3667, "averageMs" : 0.0155008, "medianMs" : 0.00512, "percentage" : 0.668955 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.4/block/block.2/fc2/Conv", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.4/block/block.2/fc2/Conv", "timeMs" : 87.8694, "averageMs" : 0.020837, "medianMs" : 0.01024, "percentage" : 0.899246 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.4/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.4/block/block.2/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "__myl_MulAddMinMaxMul_myl21_0", "timeMs" : 17.2977, "averageMs" : 0.0041019, "medianMs" : 0.004096, "percentage" : 0.177023 }
+, { "name" : "/m/backbone/backbone.4/block/block.3/block.3.0/Conv", "timeMs" : 105.487, "averageMs" : 0.0250147, "medianMs" : 0.021504, "percentage" : 1.07954 }
+, { "name" : "/m/backbone/backbone.5/block/block.0/block.0.0/Conv + /m/backbone/backbone.5/block/block.0/block.0.2/Relu", "timeMs" : 86.5126, "averageMs" : 0.0205152, "medianMs" : 0.011264, "percentage" : 0.88536 }
+, { "name" : "/m/backbone/backbone.5/block/block.1/block.1.0/Conv + /m/backbone/backbone.5/block/block.1/block.1.2/Relu", "timeMs" : 91.98, "averageMs" : 0.0218117, "medianMs" : 0.012288, "percentage" : 0.941313 }
+, { "name" : "/m/backbone/backbone.5/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 91.8789, "averageMs" : 0.0217877, "medianMs" : 0.012288, "percentage" : 0.940278 }
+, { "name" : "/m/backbone/backbone.5/block/block.2/fc1/Conv + /m/backbone/backbone.5/block/block.2/activation/Relu", "timeMs" : 67.5812, "averageMs" : 0.0160259, "medianMs" : 0.00512, "percentage" : 0.691618 }
+, { "name" : "/m/backbone/backbone.5/block/block.2/fc2/Conv", "timeMs" : 76.1438, "averageMs" : 0.0180564, "medianMs" : 0.008256, "percentage" : 0.779247 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "__myl_MulAddMinMaxMul_myl30_0", "timeMs" : 38.8607, "averageMs" : 0.00921526, "medianMs" : 0.009216, "percentage" : 0.397696 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add", "timeMs" : 108.958, "averageMs" : 0.0258377, "medianMs" : 0.016384, "percentage" : 1.11506 }
+, { "name" : "/m/backbone/backbone.6/block/block.0/block.0.0/Conv + /m/backbone/backbone.6/block/block.0/block.0.2/Relu", "timeMs" : 76.0002, "averageMs" : 0.0180223, "medianMs" : 0.011264, "percentage" : 0.777777 }
+, { "name" : "/m/backbone/backbone.6/block/block.1/block.1.0/Conv + /m/backbone/backbone.6/block/block.1/block.1.2/Relu", "timeMs" : 80.2283, "averageMs" : 0.019025, "medianMs" : 0.011264, "percentage" : 0.821047 }
+, { "name" : "/m/backbone/backbone.6/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 84.6199, "averageMs" : 0.0200664, "medianMs" : 0.013312, "percentage" : 0.865991 }
+, { "name" : "/m/backbone/backbone.6/block/block.2/fc1/Conv + /m/backbone/backbone.6/block/block.2/activation/Relu", "timeMs" : 64.8141, "averageMs" : 0.0153697, "medianMs" : 0.00512, "percentage" : 0.6633 }
+, { "name" : "/m/backbone/backbone.6/block/block.2/fc2/Conv", "timeMs" : 73.4095, "averageMs" : 0.017408, "medianMs" : 0.008192, "percentage" : 0.751264 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "__myl_MulAddMinMaxMul_myl40_0", "timeMs" : 133.851, "averageMs" : 0.0317408, "medianMs" : 0.031744, "percentage" : 1.36982 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add", "timeMs" : 106.581, "averageMs" : 0.0252742, "medianMs" : 0.016384, "percentage" : 1.09074 }
+, { "name" : "/m/backbone/backbone.7/block/block.0/block.0.0/Conv", "timeMs" : 91.2367, "averageMs" : 0.0216354, "medianMs" : 0.01536, "percentage" : 0.933706 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish), PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_1))", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl45_0", "timeMs" : 30.2299, "averageMs" : 0.00716857, "medianMs" : 0.007168, "percentage" : 0.309369 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.7/block/block.1/block.1.0/Conv", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.7/block/block.1/block.1.0/Conv", "timeMs" : 101.187, "averageMs" : 0.0239951, "medianMs" : 0.0152, "percentage" : 1.03554 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl48_0", "timeMs" : 17.2737, "averageMs" : 0.0040962, "medianMs" : 0.004096, "percentage" : 0.176777 }
+, { "name" : "/m/backbone/backbone.7/block/block.2/block.2.0/Conv", "timeMs" : 103.144, "averageMs" : 0.0244591, "medianMs" : 0.01696, "percentage" : 1.05556 }
+, { "name" : "/m/backbone/backbone.8/block/block.0/block.0.0/Conv", "timeMs" : 84.2327, "averageMs" : 0.0199746, "medianMs" : 0.011264, "percentage" : 0.862028 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl51_0", "timeMs" : 40.0724, "averageMs" : 0.00950258, "medianMs" : 0.009504, "percentage" : 0.410096 }
+, { "name" : "/m/backbone/backbone.8/block/block.1/block.1.0/Conv", "timeMs" : 77.3231, "averageMs" : 0.018336, "medianMs" : 0.00992, "percentage" : 0.791316 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl53_0", "timeMs" : 38.8853, "averageMs" : 0.00922109, "medianMs" : 0.009216, "percentage" : 0.397948 }
+, { "name" : "/m/backbone/backbone.8/block/block.2/block.2.0/Conv + /m/backbone/backbone.8/Add", "timeMs" : 108.819, "averageMs" : 0.025805, "medianMs" : 0.01808, "percentage" : 1.11365 }
+, { "name" : "/m/backbone/backbone.9/block/block.0/block.0.0/Conv", "timeMs" : 91.7983, "averageMs" : 0.0217686, "medianMs" : 0.012288, "percentage" : 0.939454 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl56_0", "timeMs" : 21.606, "averageMs" : 0.00512354, "medianMs" : 0.00512, "percentage" : 0.221113 }
+, { "name" : "/m/backbone/backbone.9/block/block.1/block.1.0/Conv", "timeMs" : 81.3894, "averageMs" : 0.0193003, "medianMs" : 0.01024, "percentage" : 0.832929 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl58_0", "timeMs" : 169.326, "averageMs" : 0.0401531, "medianMs" : 0.04016, "percentage" : 1.73286 }
+, { "name" : "/m/backbone/backbone.9/block/block.2/block.2.0/Conv + /m/backbone/backbone.9/Add", "timeMs" : 98.3624, "averageMs" : 0.0233252, "medianMs" : 0.013312, "percentage" : 1.00663 }
+, { "name" : "/m/backbone/backbone.10/block/block.0/block.0.0/Conv", "timeMs" : 88.2794, "averageMs" : 0.0209342, "medianMs" : 0.012288, "percentage" : 0.903441 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl61_0", "timeMs" : 17.2924, "averageMs" : 0.00410064, "medianMs" : 0.004096, "percentage" : 0.176968 }
+, { "name" : "/m/backbone/backbone.10/block/block.1/block.1.0/Conv", "timeMs" : 79.0712, "averageMs" : 0.0187506, "medianMs" : 0.008768, "percentage" : 0.809206 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl63_0", "timeMs" : 17.004, "averageMs" : 0.00403224, "medianMs" : 0.004032, "percentage" : 0.174017 }
+, { "name" : "/m/backbone/backbone.10/block/block.2/block.2.0/Conv + /m/backbone/backbone.10/Add", "timeMs" : 97.8702, "averageMs" : 0.0232085, "medianMs" : 0.013312, "percentage" : 1.00159 }
+, { "name" : "/m/backbone/backbone.11/block/block.0/block.0.0/Conv", "timeMs" : 98.1828, "averageMs" : 0.0232826, "medianMs" : 0.014336, "percentage" : 1.00479 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl66_0", "timeMs" : 25.907, "averageMs" : 0.00614347, "medianMs" : 0.006144, "percentage" : 0.26513 }
+, { "name" : "/m/backbone/backbone.11/block/block.1/block.1.0/Conv", "timeMs" : 85.5165, "averageMs" : 0.020279, "medianMs" : 0.012288, "percentage" : 0.875166 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl68_0", "timeMs" : 21.6203, "averageMs" : 0.00512694, "medianMs" : 0.00512, "percentage" : 0.22126 }
+, { "name" : "/m/backbone/backbone.11/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 83.8108, "averageMs" : 0.0198745, "medianMs" : 0.01024, "percentage" : 0.85771 }
+, { "name" : "/m/backbone/backbone.11/block/block.2/fc1/Conv + /m/backbone/backbone.11/block/block.2/activation/Relu", "timeMs" : 72.1771, "averageMs" : 0.0171157, "medianMs" : 0.007168, "percentage" : 0.738652 }
+, { "name" : "/m/backbone/backbone.11/block/block.2/fc2/Conv", "timeMs" : 75.3985, "averageMs" : 0.0178797, "medianMs" : 0.006144, "percentage" : 0.77162 }
+, { "name" : "__myl_MulAddMinMaxMul_myl72_0", "timeMs" : 246.079, "averageMs" : 0.0583542, "medianMs" : 0.058368, "percentage" : 2.51835 }
+, { "name" : "/m/backbone/backbone.11/block/block.3/block.3.0/Conv", "timeMs" : 116.603, "averageMs" : 0.0276506, "medianMs" : 0.02048, "percentage" : 1.1933 }
+, { "name" : "/m/backbone/backbone.12/block/block.0/block.0.0/Conv", "timeMs" : 107.698, "averageMs" : 0.0255391, "medianMs" : 0.02048, "percentage" : 1.10217 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl75_0", "timeMs" : 73.3971, "averageMs" : 0.0174051, "medianMs" : 0.017408, "percentage" : 0.751138 }
+, { "name" : "/m/backbone/backbone.12/block/block.1/block.1.0/Conv", "timeMs" : 85.9814, "averageMs" : 0.0203892, "medianMs" : 0.012288, "percentage" : 0.879923 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl77_0", "timeMs" : 30.2258, "averageMs" : 0.0071676, "medianMs" : 0.007168, "percentage" : 0.309327 }
+, { "name" : "/m/backbone/backbone.12/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 95.1192, "averageMs" : 0.0225561, "medianMs" : 0.023552, "percentage" : 0.973439 }
+, { "name" : "/m/backbone/backbone.12/block/block.2/fc1/Conv + /m/backbone/backbone.12/block/block.2/activation/Relu", "timeMs" : 67.8967, "averageMs" : 0.0161007, "medianMs" : 0.007168, "percentage" : 0.694847 }
+, { "name" : "/m/backbone/backbone.12/block/block.2/fc2/Conv", "timeMs" : 74.5859, "averageMs" : 0.0176869, "medianMs" : 0.007168, "percentage" : 0.763303 }
+, { "name" : "__myl_MulAddMinMaxMul_myl81_0", "timeMs" : 25.9173, "averageMs" : 0.0061459, "medianMs" : 0.006144, "percentage" : 0.265234 }
+, { "name" : "/m/backbone/backbone.12/block/block.3/block.3.0/Conv + /m/backbone/backbone.12/Add", "timeMs" : 134.804, "averageMs" : 0.0319669, "medianMs" : 0.0256, "percentage" : 1.37957 }
+, { "name" : "/m/backbone/backbone.13/block/block.0/block.0.0/Conv", "timeMs" : 103.828, "averageMs" : 0.0246212, "medianMs" : 0.02048, "percentage" : 1.06256 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl84_0", "timeMs" : 26.7205, "averageMs" : 0.00633637, "medianMs" : 0.006336, "percentage" : 0.273454 }
+, { "name" : "/m/backbone/backbone.13/block/block.1/block.1.0/Conv", "timeMs" : 178.925, "averageMs" : 0.0424295, "medianMs" : 0.038912, "percentage" : 1.8311 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl86_0", "timeMs" : 634.646, "averageMs" : 0.150497, "medianMs" : 0.150528, "percentage" : 6.49489 }
+, { "name" : "/m/backbone/backbone.13/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 55.2936, "averageMs" : 0.0131121, "medianMs" : 0.009216, "percentage" : 0.565868 }
+, { "name" : "/m/backbone/backbone.13/block/block.2/fc1/Conv + /m/backbone/backbone.13/block/block.2/activation/Relu", "timeMs" : 54.7551, "averageMs" : 0.0129844, "medianMs" : 0.007168, "percentage" : 0.560357 }
+, { "name" : "/m/backbone/backbone.13/block/block.2/fc2/Conv", "timeMs" : 64.4199, "averageMs" : 0.0152762, "medianMs" : 0.006336, "percentage" : 0.659266 }
+, { "name" : "__myl_MulAddMinMaxMul_myl90_0", "timeMs" : 69.081, "averageMs" : 0.0163816, "medianMs" : 0.016384, "percentage" : 0.706967 }
+, { "name" : "/m/backbone/backbone.13/block/block.3/block.3.0/Conv", "timeMs" : 146.423, "averageMs" : 0.034722, "medianMs" : 0.029696, "percentage" : 1.49847 }
+, { "name" : "/m/backbone/backbone.14/block/block.0/block.0.0/Conv", "timeMs" : 130.328, "averageMs" : 0.0309054, "medianMs" : 0.028672, "percentage" : 1.33376 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl93_0", "timeMs" : 30.2268, "averageMs" : 0.00716785, "medianMs" : 0.007168, "percentage" : 0.309338 }
+, { "name" : "/m/backbone/backbone.14/block/block.1/block.1.0/Conv", "timeMs" : 231.137, "averageMs" : 0.0548109, "medianMs" : 0.0512, "percentage" : 2.36543 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl95_0", "timeMs" : 30.2268, "averageMs" : 0.00716785, "medianMs" : 0.007168, "percentage" : 0.309338 }
+, { "name" : "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 49.5601, "averageMs" : 0.0117525, "medianMs" : 0.009216, "percentage" : 0.507193 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc1/Conv + /m/backbone/backbone.14/block/block.2/activation/Relu", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.14/block/block.2/fc1/Conv + /m/backbone/backbone.14/block/block.2/activation/Relu", "timeMs" : 65.5322, "averageMs" : 0.01554, "medianMs" : 0.012288, "percentage" : 0.670649 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc2/Conv", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.14/block/block.2/fc2/Conv", "timeMs" : 116.931, "averageMs" : 0.0277285, "medianMs" : 0.024576, "percentage" : 1.19666 }
+, { "name" : "__myl_MulAddMinMaxMul_myl101_0", "timeMs" : 30.2278, "averageMs" : 0.00716809, "medianMs" : 0.007168, "percentage" : 0.309348 }
+, { "name" : "/m/backbone/backbone.14/block/block.3/block.3.0/Conv + /m/backbone/backbone.14/Add", "timeMs" : 187.728, "averageMs" : 0.044517, "medianMs" : 0.039936, "percentage" : 1.92119 }
+, { "name" : "/m/backbone/backbone.15/block/block.0/block.0.0/Conv", "timeMs" : 124.758, "averageMs" : 0.0295846, "medianMs" : 0.027648, "percentage" : 1.27676 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl104_0", "timeMs" : 30.2268, "averageMs" : 0.00716785, "medianMs" : 0.007168, "percentage" : 0.309338 }
+, { "name" : "/m/backbone/backbone.15/block/block.1/block.1.0/Conv", "timeMs" : 228.59, "averageMs" : 0.0542069, "medianMs" : 0.0512, "percentage" : 2.33937 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl106_0", "timeMs" : 30.2268, "averageMs" : 0.00716785, "medianMs" : 0.007168, "percentage" : 0.309338 }
+, { "name" : "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool", "timeMs" : 44.628, "averageMs" : 0.0105829, "medianMs" : 0.009216, "percentage" : 0.456718 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc1/Conv + /m/backbone/backbone.15/block/block.2/activation/Relu", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.15/block/block.2/fc1/Conv + /m/backbone/backbone.15/block/block.2/activation/Relu", "timeMs" : 63.387, "averageMs" : 0.0150313, "medianMs" : 0.012288, "percentage" : 0.648696 }
+, { "name" : "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc2/Conv", "timeMs" : 0, "averageMs" : 0, "medianMs" : 0, "percentage" : 0 }
+, { "name" : "/m/backbone/backbone.15/block/block.2/fc2/Conv", "timeMs" : 93.2375, "averageMs" : 0.0221099, "medianMs" : 0.022528, "percentage" : 0.954182 }
+, { "name" : "__myl_MulAddMinMaxMul_myl112_0", "timeMs" : 30.2268, "averageMs" : 0.00716785, "medianMs" : 0.007168, "percentage" : 0.309338 }
+, { "name" : "/m/backbone/backbone.15/block/block.3/block.3.0/Conv + /m/backbone/backbone.15/Add", "timeMs" : 195.797, "averageMs" : 0.0464303, "medianMs" : 0.039936, "percentage" : 2.00376 }
+, { "name" : "/m/backbone/backbone.16/backbone.16.0/Conv", "timeMs" : 123.999, "averageMs" : 0.0294046, "medianMs" : 0.027648, "percentage" : 1.269 }
+, { "name" : "__myl_MoveMulAddMinMaxMul_myl115_0", "timeMs" : 30.2268, "averageMs" : 0.00716785, "medianMs" : 0.007168, "percentage" : 0.309338 }
+, { "name" : "/m/classifier/cbr/cbr.0/Conv + /m/classifier/cbr/cbr.2/Relu", "timeMs" : 149.852, "averageMs" : 0.0355352, "medianMs" : 0.032768, "percentage" : 1.53357 }
+, { "name" : "/m/classifier/scale/scale.0/GlobalAveragePool", "timeMs" : 45.1108, "averageMs" : 0.0106974, "medianMs" : 0.009216, "percentage" : 0.461659 }
+, { "name" : "/m/classifier/scale/scale.1/Conv", "timeMs" : 41.7332, "averageMs" : 0.00989643, "medianMs" : 0.00624, "percentage" : 0.427093 }
+, { "name" : "__myl_NegExpAddDivMul_myl119_0", "timeMs" : 21.5896, "averageMs" : 0.00511965, "medianMs" : 0.00512, "percentage" : 0.220945 }
+, { "name" : "/m/classifier/Resize", "timeMs" : 57.1027, "averageMs" : 0.0135411, "medianMs" : 0.007168, "percentage" : 0.584382 }
+, { "name" : "/m/classifier/high_classifier/Conv", "timeMs" : 140.419, "averageMs" : 0.0332983, "medianMs" : 0.03584, "percentage" : 1.43703 }
+, { "name" : "/m/classifier/low_classifier/Conv + /m/classifier/Add", "timeMs" : 64.4043, "averageMs" : 0.0152725, "medianMs" : 0.01024, "percentage" : 0.659106 }
+, { "name" : "/m/Resize", "timeMs" : 197.883, "averageMs" : 0.046925, "medianMs" : 0.044032, "percentage" : 2.02511 }
+]

@@ -1,0 +1,12 @@
+2026-12-15 00:24:59,189 - [modelopt][onnx] - WARNING - Found QuantizeLinear/DequantizeLinear nodes. Updating minimum opset from 13 to 19.
+2026-12-15 00:24:59,189 - [modelopt][onnx] - INFO - Converting model from opset [17] to 19 using onnxscript...
+The model version conversion is not supported by the onnxscript version converter and fallback is enabled. The model will be converted using the onnx C API (target version: 19).
+2026-12-15 00:24:59,247 - [modelopt][onnx] - INFO - Successfully converted model to opset 19
+2026-12-15 00:24:59,357 - [modelopt][onnx] - INFO - Successfully enabled 1 EPs for ORT: ['CPUExecutionProvider']
+2026-12-15 00:24:59,473 - [modelopt][onnx] - INFO - Running ONNX Runtime to obtain reference outputs (this may take a while)...
+2026-12-15 00:24:59,878 - [modelopt][onnx] - INFO - Skipping node /m/Concat: reference IO out of range: min=1, max=520, absmax=520, range=[-512, 512]
+2026-12-15 00:24:59,878 - [modelopt][onnx] - INFO - Skipping node /m/Resize: reference IO out of range: min=1, max=520, absmax=520, range=[-512, 512]
+2026-12-15 00:24:59,904 - [modelopt][onnx] - WARNING - Did not find  in value info map! Assuming not castable
+2026-12-15 00:24:59,950 - [modelopt][onnx] - WARNING - Some initializers contain values smaller than smallest fp16 value, values will be replaced with 6.0e-08.
+2026-12-15 00:25:01,092 - [modelopt][onnx] - INFO - Converted 613/615 nodes (99.67%) to fp16
+2026-12-15 00:25:01,098 - [modelopt][onnx] - INFO - Converted model saved to artifacts/lraspp_mnv3.int8_qat_sefp_fp16rest.onnx

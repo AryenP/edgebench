@@ -1,0 +1,9 @@
+FROM edgebench:trt10
+# Quantization-aware training env: adds ModelOpt's PyTorch quantization and torchvision to the
+# /opt/quant venv (which already carries the CUDA build of PyTorch). Used only to fine-tune and
+# export Q/DQ ONNX; engines are still built and timed in the bench env.
+RUN TV=$(/opt/quant/bin/python -c "import torch; v=torch.__version__.split('+')[0].split('.'); print(f'0.{int(v[1])+14}')") && \
+    TORCH=$(/opt/quant/bin/python -c "import torch; print(torch.__version__.split('+')[0])") && \
+    /opt/quant/bin/pip install --no-cache-dir "torch==$TORCH" "torchvision==$TV.*" "nvidia-modelopt[torch]==0.48.*" \
+      pillow opencv-python-headless onnxsim nvidia-ml-py psutil && \
+    /opt/quant/bin/python -c "import torch, torchvision, modelopt.torch.quantization as mtq; print(torch.__version__, torchvision.__version__, torch.cuda.is_available())"

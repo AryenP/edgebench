@@ -1,0 +1,1045 @@
+/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/aryenp/edgebench/.venv-qaihm/lib/python3.11/site-packages/torch/jit/_serialization.py:89: FutureWarning: `torch.jit.save` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Uploading qcm_yolox_s_stock.pt:   0%|[34m          [0m| 0.00/34.9M [00:00<?, ?B/s]Uploading qcm_yolox_s_stock.pt:   1%|[34m          [0m| 256k/34.9M [00:00<00:29, 1.23MB/s]Uploading qcm_yolox_s_stock.pt:  14%|[34m█▍        [0m| 5.00M/34.9M [00:00<00:01, 20.0MB/s]Uploading qcm_yolox_s_stock.pt:  27%|[34m██▋       [0m| 9.50M/34.9M [00:00<00:00, 28.4MB/s]Uploading qcm_yolox_s_stock.pt:  40%|[34m████      [0m| 14.0M/34.9M [00:00<00:00, 34.5MB/s]Uploading qcm_yolox_s_stock.pt:  53%|[34m█████▎    [0m| 18.5M/34.9M [00:00<00:00, 37.8MB/s]Uploading qcm_yolox_s_stock.pt:  65%|[34m██████▌   [0m| 22.8M/34.9M [00:00<00:00, 39.8MB/s]Uploading qcm_yolox_s_stock.pt:  77%|[34m███████▋  [0m| 27.0M/34.9M [00:00<00:00, 41.2MB/s]Uploading qcm_yolox_s_stock.pt:  89%|[34m████████▉ [0m| 31.2M/34.9M [00:00<00:00, 41.7MB/s]Uploading qcm_yolox_s_stock.pt: 100%|[34m██████████[0m| 34.9M/34.9M [00:01<00:00, 31.7MB/s]
+/home/aryenp/edgebench/edgebench/hub/qc_focus_matrix.py:69: DeprecationWarning: qai_hub_models.models.common is deprecated. Import from qai_hub_models directly instead.
+  from qai_hub_models.models.common import TargetRuntime
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jpy96nx05) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpy96nx05/
+
+compile yolox_s stock float S25 jpy96nx05
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jp0nlkm05) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp0nlkm05/
+
+compile yolox_s stock float S24 jp0nlkm05
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jp8lz8eqg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp8lz8eqg/
+
+compile yolox_s stock float S23 jp8lz8eqg
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jgkj3d2vp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgkj3d2vp/
+
+Uploading dataset:   0%|[34m          [0m| 0.00/197M [00:00<?, ?B/s]Uploading dataset:   0%|[34m          [0m| 256k/197M [00:00<04:43, 728kB/s]Uploading dataset:   1%|[34m          [0m| 1.00M/197M [00:00<01:32, 2.23MB/s]Uploading dataset:   1%|[34m          [0m| 1.50M/197M [00:00<01:23, 2.46MB/s]Uploading dataset:   1%|[34m          [0m| 2.00M/197M [00:00<01:18, 2.60MB/s]Uploading dataset:   1%|[34m▏         [0m| 2.50M/197M [00:01<01:18, 2.59MB/s]Uploading dataset:   2%|[34m▏         [0m| 3.00M/197M [00:01<01:18, 2.60MB/s]Uploading dataset:   2%|[34m▏         [0m| 3.50M/197M [00:01<01:19, 2.56MB/s]Uploading dataset:   2%|[34m▏         [0m| 4.00M/197M [00:01<01:20, 2.51MB/s]Uploading dataset:   2%|[34m▏         [0m| 4.25M/197M [00:01<01:21, 2.48MB/s]Uploading dataset:   2%|[34m▏         [0m| 4.50M/197M [00:01<01:22, 2.44MB/s]Uploading dataset:   2%|[34m▏         [0m| 4.75M/197M [00:02<01:21, 2.47MB/s]Uploading dataset:   3%|[34m▎         [0m| 5.25M/197M [00:02<01:18, 2.58MB/s]Uploading dataset:   3%|[34m▎         [0m| 5.50M/197M [00:02<01:18, 2.58MB/s]Uploading dataset:   3%|[34m▎         [0m| 5.75M/197M [00:02<01:18, 2.57MB/s]Uploading dataset:   3%|[34m▎         [0m| 6.25M/197M [00:02<01:18, 2.56MB/s]Uploading dataset:   3%|[34m▎         [0m| 6.75M/197M [00:02<01:16, 2.60MB/s]Uploading dataset:   4%|[34m▎         [0m| 7.00M/197M [00:02<01:19, 2.51MB/s]Uploading dataset:   4%|[34m▍         [0m| 7.50M/197M [00:03<01:15, 2.64MB/s]Uploading dataset:   4%|[34m▍         [0m| 7.75M/197M [00:03<01:16, 2.59MB/s]Uploading dataset:   4%|[34m▍         [0m| 8.25M/197M [00:03<01:14, 2.67MB/s]Uploading dataset:   4%|[34m▍         [0m| 8.75M/197M [00:03<01:08, 2.88MB/s]Uploading dataset:   5%|[34m▍         [0m| 9.25M/197M [00:03<01:01, 3.20MB/s]Uploading dataset:   5%|[34m▍         [0m| 9.75M/197M [00:03<01:00, 3.27MB/s]Uploading dataset:   5%|[34m▌         [0m| 10.2M/197M [00:04<00:55, 3.53MB/s]Uploading dataset:   5%|[34m▌         [0m| 10.8M/197M [00:04<00:53, 3.68MB/s]Uploading dataset:   6%|[34m▌         [0m| 11.2M/197M [00:04<00:51, 3.78MB/s]Uploading dataset:   6%|[34m▌         [0m| 11.8M/197M [00:04<00:48, 4.02MB/s]Uploading dataset:   6%|[34m▌         [0m| 12.2M/197M [00:04<00:49, 3.88MB/s]Uploading dataset:   6%|[34m▋         [0m| 12.8M/197M [00:04<00:46, 4.18MB/s]Uploading dataset:   7%|[34m▋         [0m| 13.2M/197M [00:04<00:45, 4.20MB/s]Uploading dataset:   7%|[34m▋         [0m| 13.8M/197M [00:04<00:46, 4.12MB/s]Uploading dataset:   7%|[34m▋         [0m| 14.2M/197M [00:05<00:46, 4.15MB/s]Uploading dataset:   7%|[34m▋         [0m| 14.8M/197M [00:05<00:52, 3.64MB/s]Uploading dataset:   8%|[34m▊         [0m| 15.2M/197M [00:05<00:52, 3.63MB/s]Uploading dataset:   8%|[34m▊         [0m| 15.8M/197M [00:05<00:49, 3.85MB/s]Uploading dataset:   8%|[34m▊         [0m| 16.2M/197M [00:05<00:47, 3.96MB/s]Uploading dataset:   8%|[34m▊         [0m| 16.8M/197M [00:05<00:45, 4.14MB/s]Uploading dataset:   9%|[34m▊         [0m| 17.2M/197M [00:05<00:46, 4.06MB/s]Uploading dataset:   9%|[34m▉         [0m| 17.8M/197M [00:05<00:45, 4.11MB/s]Uploading dataset:   9%|[34m▉         [0m| 18.2M/197M [00:06<00:47, 3.94MB/s]Uploading dataset:  10%|[34m▉         [0m| 18.8M/197M [00:06<00:45, 4.08MB/s]Uploading dataset:  10%|[34m▉         [0m| 19.2M/197M [00:06<00:45, 4.12MB/s]Uploading dataset:  10%|[34m█         [0m| 19.8M/197M [00:06<00:43, 4.28MB/s]Uploading dataset:  10%|[34m█         [0m| 20.2M/197M [00:06<00:43, 4.28MB/s]Uploading dataset:  11%|[34m█         [0m| 20.8M/197M [00:06<00:42, 4.32MB/s]Uploading dataset:  11%|[34m█         [0m| 21.2M/197M [00:06<00:42, 4.39MB/s]Uploading dataset:  11%|[34m█         [0m| 21.8M/197M [00:06<00:45, 4.01MB/s]Uploading dataset:  11%|[34m█▏        [0m| 22.2M/197M [00:07<00:46, 3.91MB/s]Uploading dataset:  12%|[34m█▏        [0m| 22.8M/197M [00:07<00:45, 4.06MB/s]Uploading dataset:  12%|[34m█▏        [0m| 23.2M/197M [00:07<00:43, 4.19MB/s]Uploading dataset:  12%|[34m█▏        [0m| 23.8M/197M [00:07<00:42, 4.31MB/s]Uploading dataset:  12%|[34m█▏        [0m| 24.2M/197M [00:07<00:40, 4.44MB/s]Uploading dataset:  13%|[34m█▎        [0m| 24.8M/197M [00:07<00:41, 4.34MB/s]Uploading dataset:  13%|[34m█▎        [0m| 25.2M/197M [00:07<00:41, 4.32MB/s]Uploading dataset:  13%|[34m█▎        [0m| 26.0M/197M [00:07<00:38, 4.62MB/s]Uploading dataset:  13%|[34m█▎        [0m| 26.5M/197M [00:08<00:40, 4.37MB/s]Uploading dataset:  14%|[34m█▎        [0m| 27.0M/197M [00:08<00:42, 4.24MB/s]Uploading dataset:  14%|[34m█▍        [0m| 27.5M/197M [00:08<00:47, 3.74MB/s]Uploading dataset:  14%|[34m█▍        [0m| 28.2M/197M [00:08<00:39, 4.46MB/s]Uploading dataset:  15%|[34m█▍        [0m| 28.8M/197M [00:08<00:39, 4.47MB/s]Uploading dataset:  15%|[34m█▍        [0m| 29.2M/197M [00:08<00:39, 4.42MB/s]Uploading dataset:  15%|[34m█▌        [0m| 29.8M/197M [00:08<00:39, 4.51MB/s]Uploading dataset:  15%|[34m█▌        [0m| 30.2M/197M [00:09<00:40, 4.33MB/s]Uploading dataset:  16%|[34m█▌        [0m| 31.0M/197M [00:09<00:36, 4.82MB/s]Uploading dataset:  16%|[34m█▌        [0m| 31.5M/197M [00:09<00:37, 4.67MB/s]Uploading dataset:  16%|[34m█▌        [0m| 32.0M/197M [00:09<00:37, 4.56MB/s]Uploading dataset:  17%|[34m█▋        [0m| 32.8M/197M [00:09<00:35, 4.80MB/s]Uploading dataset:  17%|[34m█▋        [0m| 33.2M/197M [00:09<00:35, 4.90MB/s]Uploading dataset:  17%|[34m█▋        [0m| 33.8M/197M [00:09<00:35, 4.78MB/s]Uploading dataset:  17%|[34m█▋        [0m| 34.5M/197M [00:09<00:35, 4.82MB/s]Uploading dataset:  18%|[34m█▊        [0m| 35.0M/197M [00:10<00:35, 4.84MB/s]Uploading dataset:  18%|[34m█▊        [0m| 35.5M/197M [00:10<00:37, 4.48MB/s]Uploading dataset:  18%|[34m█▊        [0m| 36.2M/197M [00:10<00:35, 4.71MB/s]Uploading dataset:  19%|[34m█▊        [0m| 36.8M/197M [00:10<00:35, 4.77MB/s]Uploading dataset:  19%|[34m█▉        [0m| 37.2M/197M [00:10<00:35, 4.73MB/s]Uploading dataset:  19%|[34m█▉        [0m| 37.8M/197M [00:10<00:36, 4.53MB/s]Uploading dataset:  19%|[34m█▉        [0m| 38.2M/197M [00:10<00:36, 4.56MB/s]Uploading dataset:  20%|[34m█▉        [0m| 38.8M/197M [00:10<00:37, 4.45MB/s]Uploading dataset:  20%|[34m█▉        [0m| 39.2M/197M [00:11<00:38, 4.34MB/s]Uploading dataset:  20%|[34m██        [0m| 39.8M/197M [00:11<00:38, 4.30MB/s]Uploading dataset:  20%|[34m██        [0m| 40.2M/197M [00:11<00:38, 4.28MB/s]Uploading dataset:  21%|[34m██        [0m| 40.8M/197M [00:11<00:37, 4.35MB/s]Uploading dataset:  21%|[34m██        [0m| 41.2M/197M [00:11<00:39, 4.18MB/s]Uploading dataset:  21%|[34m██        [0m| 41.8M/197M [00:11<00:36, 4.43MB/s]Uploading dataset:  21%|[34m██▏       [0m| 42.2M/197M [00:11<00:40, 4.06MB/s]Uploading dataset:  22%|[34m██▏       [0m| 42.8M/197M [00:11<00:39, 4.11MB/s]Uploading dataset:  22%|[34m██▏       [0m| 43.2M/197M [00:12<00:36, 4.38MB/s]Uploading dataset:  22%|[34m██▏       [0m| 43.8M/197M [00:12<00:36, 4.47MB/s]Uploading dataset:  22%|[34m██▏       [0m| 44.2M/197M [00:12<00:36, 4.38MB/s]Uploading dataset:  23%|[34m██▎       [0m| 44.8M/197M [00:12<00:36, 4.35MB/s]Uploading dataset:  23%|[34m██▎       [0m| 45.2M/197M [00:12<00:37, 4.23MB/s]Uploading dataset:  23%|[34m██▎       [0m| 45.8M/197M [00:12<00:36, 4.41MB/s]Uploading dataset:  23%|[34m██▎       [0m| 46.2M/197M [00:12<00:36, 4.40MB/s]Uploading dataset:  24%|[34m██▎       [0m| 46.8M/197M [00:12<00:34, 4.53MB/s]Uploading dataset:  24%|[34m██▍       [0m| 47.2M/197M [00:12<00:35, 4.42MB/s]Uploading dataset:  24%|[34m██▍       [0m| 47.8M/197M [00:13<00:37, 4.15MB/s]Uploading dataset:  24%|[34m██▍       [0m| 48.2M/197M [00:13<00:36, 4.27MB/s]Uploading dataset:  25%|[34m██▍       [0m| 48.8M/197M [00:13<00:36, 4.31MB/s]Uploading dataset:  25%|[34m██▍       [0m| 49.2M/197M [00:13<00:37, 4.11MB/s]Uploading dataset:  25%|[34m██▌       [0m| 49.8M/197M [00:13<00:35, 4.31MB/s]Uploading dataset:  25%|[34m██▌       [0m| 50.2M/197M [00:13<00:35, 4.33MB/s]Uploading dataset:  26%|[34m██▌       [0m| 50.8M/197M [00:13<00:36, 4.24MB/s]Uploading dataset:  26%|[34m██▌       [0m| 51.5M/197M [00:14<00:33, 4.57MB/s]Uploading dataset:  26%|[34m██▋       [0m| 52.0M/197M [00:14<00:36, 4.12MB/s]Uploading dataset:  27%|[34m██▋       [0m| 52.5M/197M [00:14<00:35, 4.24MB/s]Uploading dataset:  27%|[34m██▋       [0m| 53.0M/197M [00:14<00:35, 4.32MB/s]Uploading dataset:  27%|[34m██▋       [0m| 53.5M/197M [00:14<00:36, 4.17MB/s]Uploading dataset:  27%|[34m██▋       [0m| 54.0M/197M [00:14<00:37, 4.06MB/s]Uploading dataset:  28%|[34m██▊       [0m| 54.5M/197M [00:14<00:35, 4.24MB/s]Uploading dataset:  28%|[34m██▊       [0m| 55.0M/197M [00:14<00:36, 4.12MB/s]Uploading dataset:  28%|[34m██▊       [0m| 55.5M/197M [00:15<00:36, 4.10MB/s]Uploading dataset:  28%|[34m██▊       [0m| 56.0M/197M [00:15<00:38, 3.86MB/s]Uploading dataset:  29%|[34m██▊       [0m| 56.5M/197M [00:15<00:36, 4.05MB/s]Uploading dataset:  29%|[34m██▉       [0m| 57.0M/197M [00:15<00:35, 4.10MB/s]Uploading dataset:  29%|[34m██▉       [0m| 57.5M/197M [00:15<00:34, 4.27MB/s]Uploading dataset:  29%|[34m██▉       [0m| 58.0M/197M [00:15<00:36, 4.03MB/s]Uploading dataset:  30%|[34m██▉       [0m| 58.5M/197M [00:15<00:35, 4.12MB/s]Uploading dataset:  30%|[34m██▉       [0m| 59.0M/197M [00:15<00:33, 4.38MB/s]Uploading dataset:  30%|[34m███       [0m| 59.5M/197M [00:16<00:35, 4.02MB/s]Uploading dataset:  30%|[34m███       [0m| 60.0M/197M [00:16<00:35, 4.08MB/s]Uploading dataset:  31%|[34m███       [0m| 60.5M/197M [00:16<00:34, 4.16MB/s]Uploading dataset:  31%|[34m███       [0m| 61.0M/197M [00:16<00:34, 4.19MB/s]Uploading dataset:  31%|[34m███       [0m| 61.5M/197M [00:16<00:33, 4.19MB/s]Uploading dataset:  31%|[34m███▏      [0m| 62.0M/197M [00:16<00:33, 4.27MB/s]Uploading dataset:  32%|[34m███▏      [0m| 62.5M/197M [00:16<00:34, 4.12MB/s]Uploading dataset:  32%|[34m███▏      [0m| 63.0M/197M [00:17<00:39, 3.55MB/s]Uploading dataset:  32%|[34m███▏      [0m| 63.5M/197M [00:17<00:37, 3.70MB/s]Uploading dataset:  32%|[34m███▏      [0m| 64.0M/197M [00:17<00:38, 3.67MB/s]Uploading dataset:  33%|[34m███▎      [0m| 64.5M/197M [00:17<00:38, 3.62MB/s]Uploading dataset:  33%|[34m███▎      [0m| 65.0M/197M [00:17<00:34, 3.98MB/s]Uploading dataset:  33%|[34m███▎      [0m| 65.5M/197M [00:17<00:35, 3.94MB/s]Uploading dataset:  33%|[34m███▎      [0m| 66.0M/197M [00:17<00:38, 3.58MB/s]Uploading dataset:  34%|[34m███▎      [0m| 66.5M/197M [00:17<00:34, 3.96MB/s]Uploading dataset:  34%|[34m███▍      [0m| 67.0M/197M [00:18<00:34, 4.02MB/s]Uploading dataset:  34%|[34m███▍      [0m| 67.5M/197M [00:18<00:32, 4.18MB/s]Uploading dataset:  34%|[34m███▍      [0m| 68.0M/197M [00:18<00:33, 4.02MB/s]Uploading dataset:  35%|[34m███▍      [0m| 68.5M/197M [00:18<00:33, 4.07MB/s]Uploading dataset:  35%|[34m███▍      [0m| 69.0M/197M [00:18<00:34, 3.89MB/s]Uploading dataset:  35%|[34m███▌      [0m| 69.5M/197M [00:18<00:31, 4.20MB/s]Uploading dataset:  35%|[34m███▌      [0m| 70.0M/197M [00:18<00:33, 4.03MB/s]Uploading dataset:  36%|[34m███▌      [0m| 70.5M/197M [00:18<00:31, 4.27MB/s]Uploading dataset:  36%|[34m███▌      [0m| 71.0M/197M [00:19<00:31, 4.20MB/s]Uploading dataset:  36%|[34m███▌      [0m| 71.5M/197M [00:19<00:31, 4.17MB/s]Uploading dataset:  36%|[34m███▋      [0m| 72.0M/197M [00:19<00:31, 4.13MB/s]Uploading dataset:  37%|[34m███▋      [0m| 72.5M/197M [00:19<00:33, 3.88MB/s]Uploading dataset:  37%|[34m███▋      [0m| 73.2M/197M [00:19<00:30, 4.33MB/s]Uploading dataset:  37%|[34m███▋      [0m| 73.8M/197M [00:19<00:30, 4.28MB/s]Uploading dataset:  38%|[34m███▊      [0m| 74.2M/197M [00:19<00:30, 4.24MB/s]Uploading dataset:  38%|[34m███▊      [0m| 74.8M/197M [00:20<00:32, 3.95MB/s]Uploading dataset:  38%|[34m███▊      [0m| 75.2M/197M [00:20<00:32, 3.89MB/s]Uploading dataset:  38%|[34m███▊      [0m| 75.8M/197M [00:20<00:32, 3.91MB/s]Uploading dataset:  39%|[34m███▊      [0m| 76.2M/197M [00:20<00:31, 3.98MB/s]Uploading dataset:  39%|[34m███▉      [0m| 76.8M/197M [00:20<00:32, 3.87MB/s]Uploading dataset:  39%|[34m███▉      [0m| 77.2M/197M [00:20<00:30, 4.16MB/s]Uploading dataset:  39%|[34m███▉      [0m| 77.8M/197M [00:20<00:30, 4.13MB/s]Uploading dataset:  40%|[34m███▉      [0m| 78.2M/197M [00:20<00:30, 4.06MB/s]Uploading dataset:  40%|[34m███▉      [0m| 78.8M/197M [00:21<00:30, 4.13MB/s]Uploading dataset:  40%|[34m████      [0m| 79.2M/197M [00:21<00:29, 4.15MB/s]Uploading dataset:  40%|[34m████      [0m| 79.8M/197M [00:21<00:30, 4.11MB/s]Uploading dataset:  41%|[34m████      [0m| 80.2M/197M [00:21<00:28, 4.28MB/s]Uploading dataset:  41%|[34m████      [0m| 80.8M/197M [00:21<00:28, 4.23MB/s]Uploading dataset:  41%|[34m████      [0m| 81.2M/197M [00:21<00:29, 4.11MB/s]Uploading dataset:  41%|[34m████▏     [0m| 81.8M/197M [00:21<00:29, 4.07MB/s]Uploading dataset:  42%|[34m████▏     [0m| 82.2M/197M [00:21<00:28, 4.17MB/s]Uploading dataset:  42%|[34m████▏     [0m| 82.8M/197M [00:22<00:31, 3.79MB/s]Uploading dataset:  42%|[34m████▏     [0m| 83.2M/197M [00:22<00:29, 4.06MB/s]Uploading dataset:  42%|[34m████▏     [0m| 83.8M/197M [00:22<00:28, 4.18MB/s]Uploading dataset:  43%|[34m████▎     [0m| 84.2M/197M [00:22<00:28, 4.16MB/s]Uploading dataset:  43%|[34m████▎     [0m| 84.8M/197M [00:22<00:28, 4.14MB/s]Uploading dataset:  43%|[34m████▎     [0m| 85.2M/197M [00:22<00:28, 4.08MB/s]Uploading dataset:  43%|[34m████▎     [0m| 85.8M/197M [00:22<00:28, 4.11MB/s]Uploading dataset:  44%|[34m████▎     [0m| 86.2M/197M [00:23<00:28, 4.12MB/s]Uploading dataset:  44%|[34m████▍     [0m| 86.8M/197M [00:23<00:28, 4.01MB/s]Uploading dataset:  44%|[34m████▍     [0m| 87.2M/197M [00:23<00:28, 4.03MB/s]Uploading dataset:  44%|[34m████▍     [0m| 87.8M/197M [00:23<00:28, 3.98MB/s]Uploading dataset:  45%|[34m████▍     [0m| 88.2M/197M [00:23<00:29, 3.92MB/s]Uploading dataset:  45%|[34m████▍     [0m| 88.8M/197M [00:23<00:29, 3.89MB/s]Uploading dataset:  45%|[34m████▌     [0m| 89.2M/197M [00:23<00:28, 4.04MB/s]Uploading dataset:  45%|[34m████▌     [0m| 89.8M/197M [00:23<00:28, 3.90MB/s]Uploading dataset:  46%|[34m████▌     [0m| 90.2M/197M [00:24<00:28, 3.88MB/s]Uploading dataset:  46%|[34m████▌     [0m| 90.8M/197M [00:24<00:28, 3.94MB/s]Uploading dataset:  46%|[34m████▌     [0m| 91.2M/197M [00:24<00:28, 3.95MB/s]Uploading dataset:  46%|[34m████▋     [0m| 91.8M/197M [00:24<00:27, 4.09MB/s]Uploading dataset:  47%|[34m████▋     [0m| 92.2M/197M [00:24<00:27, 4.02MB/s]Uploading dataset:  47%|[34m████▋     [0m| 92.8M/197M [00:24<00:27, 4.03MB/s]Uploading dataset:  47%|[34m████▋     [0m| 93.2M/197M [00:24<00:27, 3.98MB/s]Uploading dataset:  48%|[34m████▊     [0m| 93.8M/197M [00:25<00:28, 3.80MB/s]Uploading dataset:  48%|[34m████▊     [0m| 94.2M/197M [00:25<00:27, 3.98MB/s]Uploading dataset:  48%|[34m████▊     [0m| 94.8M/197M [00:25<00:26, 3.98MB/s]Uploading dataset:  48%|[34m████▊     [0m| 95.2M/197M [00:25<00:27, 3.93MB/s]Uploading dataset:  49%|[34m████▊     [0m| 95.8M/197M [00:25<00:27, 3.81MB/s]Uploading dataset:  49%|[34m████▉     [0m| 96.2M/197M [00:25<00:27, 3.83MB/s]Uploading dataset:  49%|[34m████▉     [0m| 96.8M/197M [00:25<00:27, 3.84MB/s]Uploading dataset:  49%|[34m████▉     [0m| 97.2M/197M [00:25<00:27, 3.83MB/s]Uploading dataset:  50%|[34m████▉     [0m| 97.8M/197M [00:26<00:29, 3.59MB/s]Uploading dataset:  50%|[34m████▉     [0m| 98.2M/197M [00:26<00:28, 3.70MB/s]Uploading dataset:  50%|[34m█████     [0m| 98.8M/197M [00:26<00:27, 3.78MB/s]Uploading dataset:  50%|[34m█████     [0m| 99.2M/197M [00:26<00:27, 3.69MB/s]Uploading dataset:  51%|[34m█████     [0m| 99.8M/197M [00:26<00:30, 3.36MB/s]Uploading dataset:  51%|[34m█████     [0m| 100M/197M [00:26<00:28, 3.52MB/s] Uploading dataset:  51%|[34m█████     [0m| 101M/197M [00:26<00:26, 3.78MB/s]Uploading dataset:  51%|[34m█████▏    [0m| 101M/197M [00:27<00:27, 3.68MB/s]Uploading dataset:  52%|[34m█████▏    [0m| 102M/197M [00:27<00:27, 3.69MB/s]Uploading dataset:  52%|[34m█████▏    [0m| 102M/197M [00:27<00:27, 3.69MB/s]Uploading dataset:  52%|[34m█████▏    [0m| 103M/197M [00:27<00:27, 3.67MB/s]Uploading dataset:  52%|[34m█████▏    [0m| 103M/197M [00:27<00:26, 3.73MB/s]Uploading dataset:  53%|[34m█████▎    [0m| 104M/197M [00:27<00:25, 3.85MB/s]Uploading dataset:  53%|[34m█████▎    [0m| 104M/197M [00:27<00:25, 3.80MB/s]Uploading dataset:  53%|[34m█████▎    [0m| 105M/197M [00:28<00:25, 3.82MB/s]Uploading dataset:  53%|[34m█████▎    [0m| 105M/197M [00:28<00:25, 3.80MB/s]Uploading dataset:  54%|[34m█████▎    [0m| 106M/197M [00:28<00:24, 3.94MB/s]Uploading dataset:  54%|[34m█████▍    [0m| 106M/197M [00:28<00:24, 3.84MB/s]Uploading dataset:  54%|[34m█████▍    [0m| 107M/197M [00:28<00:24, 3.94MB/s]Uploading dataset:  54%|[34m█████▍    [0m| 107M/197M [00:28<00:24, 3.83MB/s]Uploading dataset:  55%|[34m█████▍    [0m| 108M/197M [00:28<00:25, 3.72MB/s]Uploading dataset:  55%|[34m█████▍    [0m| 108M/197M [00:29<00:24, 3.80MB/s]Uploading dataset:  55%|[34m█████▌    [0m| 109M/197M [00:29<00:23, 3.94MB/s]Uploading dataset:  55%|[34m█████▌    [0m| 109M/197M [00:29<00:24, 3.81MB/s]Uploading dataset:  56%|[34m█████▌    [0m| 110M/197M [00:29<00:23, 3.96MB/s]Uploading dataset:  56%|[34m█████▌    [0m| 110M/197M [00:29<00:24, 3.70MB/s]Uploading dataset:  56%|[34m█████▌    [0m| 111M/197M [00:29<00:23, 3.90MB/s]Uploading dataset:  56%|[34m█████▋    [0m| 111M/197M [00:29<00:22, 4.08MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 112M/197M [00:29<00:21, 4.12MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 112M/197M [00:30<00:22, 4.01MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 113M/197M [00:30<00:23, 3.82MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 113M/197M [00:30<00:23, 3.72MB/s]Uploading dataset:  58%|[34m█████▊    [0m| 114M/197M [00:30<00:22, 3.81MB/s]Uploading dataset:  58%|[34m█████▊    [0m| 114M/197M [00:30<00:22, 3.93MB/s]Uploading dataset:  58%|[34m█████▊    [0m| 115M/197M [00:30<00:22, 3.88MB/s]Uploading dataset:  58%|[34m█████▊    [0m| 115M/197M [00:30<00:23, 3.66MB/s]Uploading dataset:  59%|[34m█████▊    [0m| 116M/197M [00:31<00:21, 3.95MB/s]Uploading dataset:  59%|[34m█████▉    [0m| 116M/197M [00:31<00:21, 3.94MB/s]Uploading dataset:  59%|[34m█████▉    [0m| 117M/197M [00:31<00:22, 3.81MB/s]Uploading dataset:  59%|[34m█████▉    [0m| 117M/197M [00:31<00:22, 3.71MB/s]Uploading dataset:  60%|[34m█████▉    [0m| 118M/197M [00:31<00:22, 3.66MB/s]Uploading dataset:  60%|[34m█████▉    [0m| 118M/197M [00:31<00:22, 3.68MB/s]Uploading dataset:  60%|[34m██████    [0m| 119M/197M [00:31<00:21, 3.80MB/s]Uploading dataset:  60%|[34m██████    [0m| 119M/197M [00:32<00:21, 3.73MB/s]Uploading dataset:  61%|[34m██████    [0m| 120M/197M [00:32<00:22, 3.68MB/s]Uploading dataset:  61%|[34m██████    [0m| 120M/197M [00:32<00:20, 3.87MB/s]Uploading dataset:  61%|[34m██████▏   [0m| 121M/197M [00:32<00:19, 4.18MB/s]Uploading dataset:  62%|[34m██████▏   [0m| 122M/197M [00:32<00:19, 4.02MB/s]Uploading dataset:  62%|[34m██████▏   [0m| 122M/197M [00:32<00:17, 4.38MB/s]Uploading dataset:  62%|[34m██████▏   [0m| 123M/197M [00:32<00:17, 4.42MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 124M/197M [00:33<00:18, 4.22MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 124M/197M [00:33<00:19, 3.86MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 124M/197M [00:33<00:18, 4.05MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 125M/197M [00:33<00:19, 3.93MB/s]Uploading dataset:  64%|[34m██████▎   [0m| 126M/197M [00:33<00:19, 3.93MB/s]Uploading dataset:  64%|[34m██████▍   [0m| 126M/197M [00:33<00:19, 3.84MB/s]Uploading dataset:  64%|[34m██████▍   [0m| 127M/197M [00:34<00:15, 4.68MB/s]Uploading dataset:  65%|[34m██████▍   [0m| 128M/197M [00:34<00:15, 4.66MB/s]Uploading dataset:  65%|[34m██████▍   [0m| 128M/197M [00:34<00:15, 4.59MB/s]Uploading dataset:  65%|[34m██████▌   [0m| 129M/197M [00:34<00:15, 4.57MB/s]Uploading dataset:  65%|[34m██████▌   [0m| 129M/197M [00:34<00:15, 4.58MB/s]Uploading dataset:  66%|[34m██████▌   [0m| 130M/197M [00:34<00:17, 4.11MB/s]Uploading dataset:  66%|[34m██████▌   [0m| 130M/197M [00:34<00:16, 4.37MB/s]Uploading dataset:  66%|[34m██████▋   [0m| 131M/197M [00:34<00:15, 4.51MB/s]Uploading dataset:  67%|[34m██████▋   [0m| 131M/197M [00:34<00:15, 4.53MB/s]Uploading dataset:  67%|[34m██████▋   [0m| 132M/197M [00:35<00:15, 4.39MB/s]Uploading dataset:  67%|[34m██████▋   [0m| 132M/197M [00:35<00:16, 4.05MB/s]Uploading dataset:  67%|[34m██████▋   [0m| 133M/197M [00:35<00:16, 4.15MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 133M/197M [00:35<00:15, 4.39MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 134M/197M [00:35<00:15, 4.26MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 134M/197M [00:35<00:15, 4.33MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 135M/197M [00:35<00:15, 4.19MB/s]Uploading dataset:  69%|[34m██████▊   [0m| 135M/197M [00:35<00:15, 4.15MB/s]Uploading dataset:  69%|[34m██████▉   [0m| 136M/197M [00:36<00:15, 4.09MB/s]Uploading dataset:  69%|[34m██████▉   [0m| 136M/197M [00:36<00:14, 4.41MB/s]Uploading dataset:  69%|[34m██████▉   [0m| 137M/197M [00:36<00:14, 4.40MB/s]Uploading dataset:  70%|[34m██████▉   [0m| 138M/197M [00:36<00:13, 4.57MB/s]Uploading dataset:  70%|[34m██████▉   [0m| 138M/197M [00:36<00:13, 4.50MB/s]Uploading dataset:  70%|[34m███████   [0m| 138M/197M [00:36<00:13, 4.44MB/s]Uploading dataset:  70%|[34m███████   [0m| 139M/197M [00:36<00:13, 4.54MB/s]Uploading dataset:  71%|[34m███████   [0m| 140M/197M [00:37<00:14, 4.27MB/s]Uploading dataset:  71%|[34m███████   [0m| 140M/197M [00:37<00:14, 4.17MB/s]Uploading dataset:  71%|[34m███████   [0m| 140M/197M [00:37<00:14, 4.21MB/s]Uploading dataset:  71%|[34m███████▏  [0m| 141M/197M [00:37<00:14, 4.11MB/s]Uploading dataset:  72%|[34m███████▏  [0m| 142M/197M [00:37<00:14, 4.18MB/s]Uploading dataset:  72%|[34m███████▏  [0m| 142M/197M [00:37<00:13, 4.20MB/s]Uploading dataset:  72%|[34m███████▏  [0m| 142M/197M [00:37<00:13, 4.15MB/s]Uploading dataset:  72%|[34m███████▏  [0m| 143M/197M [00:37<00:14, 4.03MB/s]Uploading dataset:  73%|[34m███████▎  [0m| 144M/197M [00:38<00:13, 4.09MB/s]Uploading dataset:  73%|[34m███████▎  [0m| 144M/197M [00:38<00:13, 4.09MB/s]Uploading dataset:  73%|[34m███████▎  [0m| 144M/197M [00:38<00:13, 4.12MB/s]Uploading dataset:  73%|[34m███████▎  [0m| 145M/197M [00:38<00:13, 4.11MB/s]Uploading dataset:  74%|[34m███████▎  [0m| 146M/197M [00:38<00:13, 4.17MB/s]Uploading dataset:  74%|[34m███████▍  [0m| 146M/197M [00:38<00:13, 4.14MB/s]Uploading dataset:  74%|[34m███████▍  [0m| 146M/197M [00:38<00:12, 4.12MB/s]Uploading dataset:  74%|[34m███████▍  [0m| 147M/197M [00:38<00:13, 4.05MB/s]Uploading dataset:  75%|[34m███████▍  [0m| 148M/197M [00:39<00:12, 4.30MB/s]Uploading dataset:  75%|[34m███████▌  [0m| 148M/197M [00:39<00:12, 4.24MB/s]Uploading dataset:  75%|[34m███████▌  [0m| 148M/197M [00:39<00:12, 4.17MB/s]Uploading dataset:  76%|[34m███████▌  [0m| 149M/197M [00:39<00:11, 4.24MB/s]Uploading dataset:  76%|[34m███████▌  [0m| 150M/197M [00:39<00:12, 4.18MB/s]Uploading dataset:  76%|[34m███████▌  [0m| 150M/197M [00:39<00:11, 4.17MB/s]Uploading dataset:  76%|[34m███████▋  [0m| 150M/197M [00:39<00:11, 4.19MB/s]Uploading dataset:  77%|[34m███████▋  [0m| 151M/197M [00:39<00:11, 4.13MB/s]Uploading dataset:  77%|[34m███████▋  [0m| 152M/197M [00:40<00:12, 3.88MB/s]Uploading dataset:  77%|[34m███████▋  [0m| 152M/197M [00:40<00:11, 4.11MB/s]Uploading dataset:  77%|[34m███████▋  [0m| 152M/197M [00:40<00:11, 4.20MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 153M/197M [00:40<00:11, 4.13MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 154M/197M [00:40<00:11, 4.04MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 154M/197M [00:40<00:10, 4.20MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 154M/197M [00:40<00:10, 4.18MB/s]Uploading dataset:  79%|[34m███████▊  [0m| 155M/197M [00:40<00:10, 4.16MB/s]Uploading dataset:  79%|[34m███████▉  [0m| 156M/197M [00:41<00:10, 4.13MB/s]Uploading dataset:  79%|[34m███████▉  [0m| 156M/197M [00:41<00:10, 4.05MB/s]Uploading dataset:  79%|[34m███████▉  [0m| 156M/197M [00:41<00:10, 4.10MB/s]Uploading dataset:  80%|[34m███████▉  [0m| 157M/197M [00:41<00:10, 3.98MB/s]Uploading dataset:  80%|[34m███████▉  [0m| 158M/197M [00:41<00:10, 3.84MB/s]Uploading dataset:  80%|[34m████████  [0m| 158M/197M [00:41<00:10, 4.05MB/s]Uploading dataset:  80%|[34m████████  [0m| 158M/197M [00:41<00:09, 4.09MB/s]Uploading dataset:  81%|[34m████████  [0m| 159M/197M [00:41<00:09, 4.11MB/s]Uploading dataset:  81%|[34m████████  [0m| 160M/197M [00:42<00:10, 3.89MB/s]Uploading dataset:  81%|[34m████████  [0m| 160M/197M [00:42<00:09, 4.16MB/s]Uploading dataset:  81%|[34m████████▏ [0m| 161M/197M [00:42<00:09, 4.17MB/s]Uploading dataset:  82%|[34m████████▏ [0m| 161M/197M [00:42<00:08, 4.26MB/s]Uploading dataset:  82%|[34m████████▏ [0m| 162M/197M [00:42<00:08, 4.24MB/s]Uploading dataset:  82%|[34m████████▏ [0m| 162M/197M [00:42<00:08, 4.28MB/s]Uploading dataset:  82%|[34m████████▏ [0m| 163M/197M [00:42<00:08, 4.06MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 163M/197M [00:43<00:09, 3.91MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 164M/197M [00:43<00:08, 3.93MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 164M/197M [00:43<00:08, 3.93MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 165M/197M [00:43<00:08, 3.99MB/s]Uploading dataset:  84%|[34m████████▎ [0m| 165M/197M [00:43<00:08, 4.04MB/s]Uploading dataset:  84%|[34m████████▍ [0m| 166M/197M [00:43<00:08, 4.02MB/s]Uploading dataset:  84%|[34m████████▍ [0m| 166M/197M [00:43<00:08, 3.97MB/s]Uploading dataset:  85%|[34m████████▍ [0m| 167M/197M [00:43<00:07, 4.08MB/s]Uploading dataset:  85%|[34m████████▍ [0m| 167M/197M [00:44<00:08, 3.88MB/s]Uploading dataset:  85%|[34m████████▌ [0m| 168M/197M [00:44<00:08, 3.86MB/s]Uploading dataset:  85%|[34m████████▌ [0m| 168M/197M [00:44<00:07, 3.93MB/s]Uploading dataset:  86%|[34m████████▌ [0m| 169M/197M [00:44<00:07, 3.98MB/s]Uploading dataset:  86%|[34m████████▌ [0m| 169M/197M [00:44<00:07, 3.87MB/s]Uploading dataset:  86%|[34m████████▌ [0m| 170M/197M [00:44<00:07, 4.04MB/s]Uploading dataset:  86%|[34m████████▋ [0m| 170M/197M [00:44<00:07, 3.93MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 171M/197M [00:45<00:07, 3.82MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 171M/197M [00:45<00:06, 3.93MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 172M/197M [00:45<00:06, 3.90MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 172M/197M [00:45<00:06, 3.82MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 173M/197M [00:45<00:06, 3.82MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 173M/197M [00:45<00:06, 4.04MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 174M/197M [00:45<00:06, 4.02MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 174M/197M [00:45<00:05, 4.13MB/s]Uploading dataset:  89%|[34m████████▊ [0m| 175M/197M [00:46<00:05, 4.00MB/s]Uploading dataset:  89%|[34m████████▉ [0m| 175M/197M [00:46<00:05, 4.01MB/s]Uploading dataset:  89%|[34m████████▉ [0m| 176M/197M [00:46<00:05, 4.18MB/s]Uploading dataset:  89%|[34m████████▉ [0m| 176M/197M [00:46<00:05, 4.17MB/s]Uploading dataset:  90%|[34m████████▉ [0m| 177M/197M [00:46<00:05, 4.11MB/s]Uploading dataset:  90%|[34m████████▉ [0m| 177M/197M [00:46<00:05, 4.11MB/s]Uploading dataset:  90%|[34m█████████ [0m| 178M/197M [00:46<00:04, 4.25MB/s]Uploading dataset:  90%|[34m█████████ [0m| 178M/197M [00:47<00:05, 3.97MB/s]Uploading dataset:  91%|[34m█████████ [0m| 179M/197M [00:47<00:05, 3.87MB/s]Uploading dataset:  91%|[34m█████████ [0m| 179M/197M [00:47<00:04, 3.97MB/s]Uploading dataset:  91%|[34m█████████ [0m| 180M/197M [00:47<00:04, 3.93MB/s]Uploading dataset:  91%|[34m█████████▏[0m| 180M/197M [00:47<00:04, 3.95MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 181M/197M [00:47<00:04, 3.99MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 181M/197M [00:47<00:04, 4.04MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 182M/197M [00:47<00:04, 4.00MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 182M/197M [00:48<00:03, 4.08MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 183M/197M [00:48<00:03, 4.07MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 183M/197M [00:48<00:03, 4.00MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 184M/197M [00:48<00:03, 4.03MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 184M/197M [00:48<00:03, 4.13MB/s]Uploading dataset:  94%|[34m█████████▎[0m| 185M/197M [00:48<00:03, 4.05MB/s]Uploading dataset:  94%|[34m█████████▍[0m| 185M/197M [00:48<00:03, 4.05MB/s]Uploading dataset:  94%|[34m█████████▍[0m| 186M/197M [00:48<00:03, 3.93MB/s]Uploading dataset:  94%|[34m█████████▍[0m| 186M/197M [00:49<00:02, 4.02MB/s]Uploading dataset:  95%|[34m█████████▍[0m| 187M/197M [00:49<00:02, 4.01MB/s]Uploading dataset:  95%|[34m█████████▍[0m| 187M/197M [00:49<00:02, 3.83MB/s]Uploading dataset:  95%|[34m█████████▌[0m| 188M/197M [00:49<00:02, 3.94MB/s]Uploading dataset:  95%|[34m█████████▌[0m| 188M/197M [00:49<00:02, 3.94MB/s]Uploading dataset:  96%|[34m█████████▌[0m| 189M/197M [00:49<00:02, 3.97MB/s]Uploading dataset:  96%|[34m█████████▌[0m| 189M/197M [00:49<00:02, 3.90MB/s]Uploading dataset:  96%|[34m█████████▌[0m| 190M/197M [00:50<00:02, 3.94MB/s]Uploading dataset:  96%|[34m█████████▋[0m| 190M/197M [00:50<00:01, 3.91MB/s]Uploading dataset:  97%|[34m█████████▋[0m| 191M/197M [00:50<00:01, 3.88MB/s]Uploading dataset:  97%|[34m█████████▋[0m| 191M/197M [00:50<00:01, 3.67MB/s]Uploading dataset:  97%|[34m█████████▋[0m| 192M/197M [00:50<00:01, 3.81MB/s]Uploading dataset:  97%|[34m█████████▋[0m| 192M/197M [00:50<00:01, 3.90MB/s]Uploading dataset:  98%|[34m█████████▊[0m| 193M/197M [00:50<00:01, 3.99MB/s]Uploading dataset:  98%|[34m█████████▊[0m| 193M/197M [00:50<00:01, 3.95MB/s]Uploading dataset:  98%|[34m█████████▊[0m| 194M/197M [00:51<00:00, 3.83MB/s]Uploading dataset:  98%|[34m█████████▊[0m| 194M/197M [00:51<00:00, 3.99MB/s]Uploading dataset:  99%|[34m█████████▊[0m| 195M/197M [00:51<00:00, 3.96MB/s]Uploading dataset:  99%|[34m█████████▉[0m| 195M/197M [00:51<00:00, 3.76MB/s]Uploading dataset:  99%|[34m█████████▉[0m| 196M/197M [00:51<00:00, 3.96MB/s]Uploading dataset:  99%|[34m█████████▉[0m| 196M/197M [00:51<00:00, 3.92MB/s]Uploading dataset: 100%|[34m█████████▉[0m| 197M/197M [00:51<00:00, 3.91MB/s]Uploading dataset: 100%|[34m█████████▉[0m| 197M/197M [00:52<00:00, 3.85MB/s]Uploading dataset: 100%|[34m██████████[0m| 197M/197M [00:52<00:00, 3.92MB/s]
+Scheduled quantize job (jglj37y25) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jglj37y25/
+
+quantize yolox_s stock jglj37y25
+Scheduled compile job (j56knv8ng) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j56knv8ng/
+
+compile yolox_s stock w8a8 S25 j56knv8ng
+Scheduled compile job (jp3ye8zmg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp3ye8zmg/
+
+compile yolox_s stock w8a8 S24 jp3ye8zmg
+Scheduled compile job (jgoj3ml15) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgoj3ml15/
+
+compile yolox_s stock w8a8 S23 jgoj3ml15
+Uploading qcm_yolox_s_focusconv.pt:   0%|[34m          [0m| 0.00/34.9M [00:00<?, ?B/s]Uploading qcm_yolox_s_focusconv.pt:   1%|[34m          [0m| 256k/34.9M [00:00<00:27, 1.33MB/s]Uploading qcm_yolox_s_focusconv.pt:   9%|[34m▉         [0m| 3.25M/34.9M [00:00<00:02, 13.7MB/s]Uploading qcm_yolox_s_focusconv.pt:  14%|[34m█▍        [0m| 5.00M/34.9M [00:00<00:02, 13.9MB/s]Uploading qcm_yolox_s_focusconv.pt:  19%|[34m█▉        [0m| 6.75M/34.9M [00:00<00:01, 15.2MB/s]Uploading qcm_yolox_s_focusconv.pt:  24%|[34m██▍       [0m| 8.50M/34.9M [00:00<00:01, 16.1MB/s]Uploading qcm_yolox_s_focusconv.pt:  29%|[34m██▉       [0m| 10.2M/34.9M [00:00<00:01, 13.2MB/s]Uploading qcm_yolox_s_focusconv.pt:  37%|[34m███▋      [0m| 13.0M/34.9M [00:00<00:01, 16.4MB/s]Uploading qcm_yolox_s_focusconv.pt:  42%|[34m████▏     [0m| 14.8M/34.9M [00:01<00:01, 16.7MB/s]Uploading qcm_yolox_s_focusconv.pt:  47%|[34m████▋     [0m| 16.5M/34.9M [00:01<00:01, 16.0MB/s]Uploading qcm_yolox_s_focusconv.pt:  52%|[34m█████▏    [0m| 18.2M/34.9M [00:01<00:01, 15.9MB/s]Uploading qcm_yolox_s_focusconv.pt:  57%|[34m█████▋    [0m| 20.0M/34.9M [00:01<00:01, 13.1MB/s]Uploading qcm_yolox_s_focusconv.pt:  62%|[34m██████▏   [0m| 21.8M/34.9M [00:01<00:00, 14.0MB/s]Uploading qcm_yolox_s_focusconv.pt:  67%|[34m██████▋   [0m| 23.5M/34.9M [00:01<00:00, 13.7MB/s]Uploading qcm_yolox_s_focusconv.pt:  72%|[34m███████▏  [0m| 25.2M/34.9M [00:01<00:00, 14.1MB/s]Uploading qcm_yolox_s_focusconv.pt:  78%|[34m███████▊  [0m| 27.2M/34.9M [00:01<00:00, 14.9MB/s]Uploading qcm_yolox_s_focusconv.pt:  83%|[34m████████▎ [0m| 29.0M/34.9M [00:02<00:00, 15.5MB/s]Uploading qcm_yolox_s_focusconv.pt:  88%|[34m████████▊ [0m| 30.8M/34.9M [00:02<00:00, 15.1MB/s]Uploading qcm_yolox_s_focusconv.pt:  93%|[34m█████████▎[0m| 32.5M/34.9M [00:02<00:00, 15.8MB/s]Uploading qcm_yolox_s_focusconv.pt:  98%|[34m█████████▊[0m| 34.2M/34.9M [00:02<00:00, 15.5MB/s]Uploading qcm_yolox_s_focusconv.pt: 100%|[34m██████████[0m| 34.9M/34.9M [00:02<00:00, 13.5MB/s]
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jpvjv4lzp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpvjv4lzp/
+
+compile yolox_s focusconv float S25 jpvjv4lzp
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jgjje1r1g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgjje1r1g/
+
+compile yolox_s focusconv float S24 jgjje1r1g
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jpejk2785) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpejk2785/
+
+compile yolox_s focusconv float S23 jpejk2785
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jgz1rwl4p) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgz1rwl4p/
+
+Uploading dataset:   0%|[34m          [0m| 0.00/197M [00:00<?, ?B/s]Uploading dataset:   0%|[34m          [0m| 256k/197M [00:00<06:00, 573kB/s]Uploading dataset:   2%|[34m▏         [0m| 3.50M/197M [00:00<00:24, 8.42MB/s]Uploading dataset:   3%|[34m▎         [0m| 5.50M/197M [00:00<00:19, 10.5MB/s]Uploading dataset:   4%|[34m▎         [0m| 7.25M/197M [00:00<00:16, 12.2MB/s]Uploading dataset:   5%|[34m▍         [0m| 9.00M/197M [00:01<00:17, 11.0MB/s]Uploading dataset:   6%|[34m▌         [0m| 11.5M/197M [00:01<00:14, 13.7MB/s]Uploading dataset:   7%|[34m▋         [0m| 13.2M/197M [00:01<00:13, 14.0MB/s]Uploading dataset:   8%|[34m▊         [0m| 15.0M/197M [00:01<00:13, 14.4MB/s]Uploading dataset:   9%|[34m▊         [0m| 17.0M/197M [00:01<00:12, 14.9MB/s]Uploading dataset:  10%|[34m▉         [0m| 19.0M/197M [00:01<00:12, 15.5MB/s]Uploading dataset:  11%|[34m█         [0m| 20.8M/197M [00:01<00:11, 15.9MB/s]Uploading dataset:  11%|[34m█▏        [0m| 22.5M/197M [00:01<00:11, 16.4MB/s]Uploading dataset:  12%|[34m█▏        [0m| 24.2M/197M [00:01<00:11, 15.9MB/s]Uploading dataset:  13%|[34m█▎        [0m| 26.2M/197M [00:02<00:12, 14.8MB/s]Uploading dataset:  14%|[34m█▍        [0m| 28.2M/197M [00:02<00:10, 16.2MB/s]Uploading dataset:  15%|[34m█▌        [0m| 30.5M/197M [00:02<00:09, 18.0MB/s]Uploading dataset:  16%|[34m█▋        [0m| 32.5M/197M [00:02<00:10, 16.7MB/s]Uploading dataset:  17%|[34m█▋        [0m| 34.5M/197M [00:02<00:09, 17.5MB/s]Uploading dataset:  18%|[34m█▊        [0m| 36.2M/197M [00:02<00:10, 15.9MB/s]Uploading dataset:  19%|[34m█▉        [0m| 38.0M/197M [00:02<00:10, 15.9MB/s]Uploading dataset:  20%|[34m██        [0m| 39.8M/197M [00:02<00:10, 16.4MB/s]Uploading dataset:  21%|[34m██        [0m| 41.5M/197M [00:03<00:09, 16.8MB/s]Uploading dataset:  22%|[34m██▏       [0m| 43.2M/197M [00:03<00:09, 17.1MB/s]Uploading dataset:  23%|[34m██▎       [0m| 45.0M/197M [00:03<00:09, 16.7MB/s]Uploading dataset:  24%|[34m██▍       [0m| 47.2M/197M [00:03<00:09, 17.0MB/s]Uploading dataset:  25%|[34m██▍       [0m| 49.0M/197M [00:03<00:09, 16.9MB/s]Uploading dataset:  26%|[34m██▌       [0m| 51.5M/197M [00:03<00:08, 17.6MB/s]Uploading dataset:  27%|[34m██▋       [0m| 53.2M/197M [00:03<00:08, 17.2MB/s]Uploading dataset:  28%|[34m██▊       [0m| 55.5M/197M [00:03<00:07, 18.7MB/s]Uploading dataset:  29%|[34m██▉       [0m| 58.0M/197M [00:03<00:07, 20.5MB/s]Uploading dataset:  30%|[34m███       [0m| 60.0M/197M [00:04<00:07, 19.5MB/s]Uploading dataset:  31%|[34m███▏      [0m| 62.0M/197M [00:04<00:07, 18.9MB/s]Uploading dataset:  33%|[34m███▎      [0m| 64.2M/197M [00:04<00:07, 19.7MB/s]Uploading dataset:  34%|[34m███▎      [0m| 66.2M/197M [00:04<00:07, 18.8MB/s]Uploading dataset:  35%|[34m███▍      [0m| 68.2M/197M [00:04<00:07, 19.3MB/s]Uploading dataset:  36%|[34m███▌      [0m| 70.5M/197M [00:04<00:07, 18.1MB/s]Uploading dataset:  37%|[34m███▋      [0m| 72.8M/197M [00:04<00:07, 17.8MB/s]Uploading dataset:  38%|[34m███▊      [0m| 75.2M/197M [00:04<00:07, 17.6MB/s]Uploading dataset:  40%|[34m███▉      [0m| 78.2M/197M [00:05<00:06, 20.2MB/s]Uploading dataset:  41%|[34m████      [0m| 80.2M/197M [00:05<00:06, 19.4MB/s]Uploading dataset:  42%|[34m████▏     [0m| 82.2M/197M [00:05<00:06, 18.7MB/s]Uploading dataset:  43%|[34m████▎     [0m| 84.2M/197M [00:05<00:07, 16.5MB/s]Uploading dataset:  44%|[34m████▍     [0m| 86.8M/197M [00:05<00:06, 18.7MB/s]Uploading dataset:  45%|[34m████▌     [0m| 89.0M/197M [00:05<00:06, 18.6MB/s]Uploading dataset:  46%|[34m████▌     [0m| 91.0M/197M [00:05<00:06, 17.7MB/s]Uploading dataset:  47%|[34m████▋     [0m| 93.0M/197M [00:06<00:06, 16.6MB/s]Uploading dataset:  48%|[34m████▊     [0m| 95.5M/197M [00:06<00:05, 18.8MB/s]Uploading dataset:  49%|[34m████▉     [0m| 97.5M/197M [00:06<00:05, 19.3MB/s]Uploading dataset:  50%|[34m█████     [0m| 99.5M/197M [00:06<00:05, 19.6MB/s]Uploading dataset:  51%|[34m█████▏    [0m| 102M/197M [00:06<00:05, 19.8MB/s] Uploading dataset:  52%|[34m█████▏    [0m| 104M/197M [00:06<00:05, 17.1MB/s]Uploading dataset:  53%|[34m█████▎    [0m| 105M/197M [00:06<00:05, 17.2MB/s]Uploading dataset:  54%|[34m█████▍    [0m| 107M/197M [00:06<00:05, 16.9MB/s]Uploading dataset:  55%|[34m█████▌    [0m| 109M/197M [00:06<00:05, 16.6MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 112M/197M [00:07<00:04, 20.4MB/s]Uploading dataset:  58%|[34m█████▊    [0m| 114M/197M [00:07<00:05, 16.8MB/s]Uploading dataset:  59%|[34m█████▉    [0m| 117M/197M [00:07<00:04, 18.3MB/s]Uploading dataset:  60%|[34m██████    [0m| 119M/197M [00:07<00:04, 18.9MB/s]Uploading dataset:  61%|[34m██████▏   [0m| 121M/197M [00:07<00:04, 19.9MB/s]Uploading dataset:  62%|[34m██████▏   [0m| 123M/197M [00:07<00:04, 16.7MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 125M/197M [00:07<00:04, 17.0MB/s]Uploading dataset:  64%|[34m██████▍   [0m| 127M/197M [00:07<00:03, 18.4MB/s]Uploading dataset:  65%|[34m██████▌   [0m| 129M/197M [00:08<00:04, 16.7MB/s]Uploading dataset:  66%|[34m██████▋   [0m| 131M/197M [00:08<00:04, 15.7MB/s]Uploading dataset:  67%|[34m██████▋   [0m| 133M/197M [00:08<00:04, 15.5MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 134M/197M [00:08<00:04, 16.1MB/s]Uploading dataset:  69%|[34m██████▉   [0m| 137M/197M [00:08<00:03, 18.0MB/s]Uploading dataset:  70%|[34m███████   [0m| 139M/197M [00:08<00:03, 18.6MB/s]Uploading dataset:  71%|[34m███████▏  [0m| 141M/197M [00:08<00:03, 19.1MB/s]Uploading dataset:  72%|[34m███████▏  [0m| 143M/197M [00:08<00:03, 15.8MB/s]Uploading dataset:  73%|[34m███████▎  [0m| 145M/197M [00:09<00:03, 16.2MB/s]Uploading dataset:  74%|[34m███████▍  [0m| 147M/197M [00:09<00:02, 18.0MB/s]Uploading dataset:  76%|[34m███████▌  [0m| 149M/197M [00:09<00:02, 17.7MB/s]Uploading dataset:  77%|[34m███████▋  [0m| 151M/197M [00:09<00:02, 18.9MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 153M/197M [00:09<00:02, 18.4MB/s]Uploading dataset:  79%|[34m███████▊  [0m| 155M/197M [00:09<00:02, 17.4MB/s]Uploading dataset:  80%|[34m███████▉  [0m| 157M/197M [00:09<00:02, 17.1MB/s]Uploading dataset:  81%|[34m████████  [0m| 159M/197M [00:09<00:02, 18.4MB/s]Uploading dataset:  82%|[34m████████▏ [0m| 161M/197M [00:10<00:02, 18.6MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 163M/197M [00:10<00:02, 16.5MB/s]Uploading dataset:  84%|[34m████████▎ [0m| 165M/197M [00:10<00:02, 15.8MB/s]Uploading dataset:  85%|[34m████████▍ [0m| 167M/197M [00:10<00:01, 16.2MB/s]Uploading dataset:  86%|[34m████████▌ [0m| 170M/197M [00:10<00:01, 18.1MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 172M/197M [00:10<00:01, 18.1MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 173M/197M [00:10<00:01, 17.9MB/s]Uploading dataset:  89%|[34m████████▉ [0m| 175M/197M [00:10<00:01, 16.4MB/s]Uploading dataset:  90%|[34m████████▉ [0m| 177M/197M [00:11<00:01, 16.8MB/s]Uploading dataset:  91%|[34m█████████ [0m| 179M/197M [00:11<00:01, 17.1MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 182M/197M [00:11<00:00, 19.2MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 184M/197M [00:11<00:00, 20.2MB/s]Uploading dataset:  94%|[34m█████████▍[0m| 186M/197M [00:11<00:00, 20.3MB/s]Uploading dataset:  95%|[34m█████████▌[0m| 188M/197M [00:11<00:00, 20.2MB/s]Uploading dataset:  96%|[34m█████████▌[0m| 190M/197M [00:11<00:00, 18.5MB/s]Uploading dataset:  97%|[34m█████████▋[0m| 192M/197M [00:11<00:00, 18.9MB/s]Uploading dataset:  98%|[34m█████████▊[0m| 194M/197M [00:11<00:00, 18.3MB/s]Uploading dataset:  99%|[34m█████████▉[0m| 196M/197M [00:12<00:00, 18.0MB/s]Uploading dataset: 100%|[34m██████████[0m| 197M/197M [00:12<00:00, 16.8MB/s]
+Scheduled quantize job (jg96w8zmg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jg96w8zmg/
+
+quantize yolox_s focusconv jg96w8zmg
+Scheduled compile job (jp1re3nn5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp1re3nn5/
+
+compile yolox_s focusconv w8a8 S25 jp1re3nn5
+Scheduled compile job (jgdjo0d6g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjo0d6g/
+
+compile yolox_s focusconv w8a8 S24 jgdjo0d6g
+Scheduled compile job (j57qx6enp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j57qx6enp/
+
+compile yolox_s focusconv w8a8 S23 j57qx6enp
+Uploading qcm_yolox_m_stock.pt:   0%|[34m          [0m| 0.00/97.6M [00:00<?, ?B/s]Uploading qcm_yolox_m_stock.pt:   0%|[34m          [0m| 256k/97.6M [00:00<01:46, 963kB/s]Uploading qcm_yolox_m_stock.pt:   3%|[34m▎         [0m| 3.00M/97.6M [00:00<00:10, 9.51MB/s]Uploading qcm_yolox_m_stock.pt:   6%|[34m▌         [0m| 5.50M/97.6M [00:00<00:06, 14.6MB/s]Uploading qcm_yolox_m_stock.pt:   8%|[34m▊         [0m| 7.50M/97.6M [00:00<00:06, 15.4MB/s]Uploading qcm_yolox_m_stock.pt:  10%|[34m▉         [0m| 9.50M/97.6M [00:00<00:05, 15.9MB/s]Uploading qcm_yolox_m_stock.pt:  12%|[34m█▏        [0m| 11.2M/97.6M [00:00<00:05, 15.7MB/s]Uploading qcm_yolox_m_stock.pt:  13%|[34m█▎        [0m| 13.0M/97.6M [00:00<00:05, 15.8MB/s]Uploading qcm_yolox_m_stock.pt:  15%|[34m█▌        [0m| 14.8M/97.6M [00:01<00:05, 15.8MB/s]Uploading qcm_yolox_m_stock.pt:  17%|[34m█▋        [0m| 16.5M/97.6M [00:01<00:05, 14.9MB/s]Uploading qcm_yolox_m_stock.pt:  19%|[34m█▊        [0m| 18.2M/97.6M [00:01<00:05, 15.7MB/s]Uploading qcm_yolox_m_stock.pt:  20%|[34m██        [0m| 20.0M/97.6M [00:01<00:05, 13.9MB/s]Uploading qcm_yolox_m_stock.pt:  22%|[34m██▏       [0m| 21.5M/97.6M [00:01<00:05, 14.2MB/s]Uploading qcm_yolox_m_stock.pt:  24%|[34m██▎       [0m| 23.0M/97.6M [00:01<00:05, 14.1MB/s]Uploading qcm_yolox_m_stock.pt:  25%|[34m██▌       [0m| 24.5M/97.6M [00:01<00:05, 14.4MB/s]Uploading qcm_yolox_m_stock.pt:  27%|[34m██▋       [0m| 26.8M/97.6M [00:01<00:04, 16.4MB/s]Uploading qcm_yolox_m_stock.pt:  29%|[34m██▉       [0m| 28.5M/97.6M [00:02<00:04, 16.5MB/s]Uploading qcm_yolox_m_stock.pt:  31%|[34m███       [0m| 30.2M/97.6M [00:02<00:04, 15.1MB/s]Uploading qcm_yolox_m_stock.pt:  33%|[34m███▎      [0m| 32.0M/97.6M [00:02<00:04, 15.5MB/s]Uploading qcm_yolox_m_stock.pt:  35%|[34m███▍      [0m| 33.8M/97.6M [00:02<00:04, 15.3MB/s]Uploading qcm_yolox_m_stock.pt:  37%|[34m███▋      [0m| 35.8M/97.6M [00:02<00:04, 15.9MB/s]Uploading qcm_yolox_m_stock.pt:  38%|[34m███▊      [0m| 37.5M/97.6M [00:02<00:03, 16.1MB/s]Uploading qcm_yolox_m_stock.pt:  40%|[34m████      [0m| 39.5M/97.6M [00:02<00:03, 16.9MB/s]Uploading qcm_yolox_m_stock.pt:  42%|[34m████▏     [0m| 41.2M/97.6M [00:02<00:04, 13.8MB/s]Uploading qcm_yolox_m_stock.pt:  44%|[34m████▍     [0m| 43.2M/97.6M [00:03<00:03, 15.2MB/s]Uploading qcm_yolox_m_stock.pt:  47%|[34m████▋     [0m| 45.5M/97.6M [00:03<00:03, 15.9MB/s]Uploading qcm_yolox_m_stock.pt:  49%|[34m████▉     [0m| 47.8M/97.6M [00:03<00:03, 15.7MB/s]Uploading qcm_yolox_m_stock.pt:  51%|[34m█████     [0m| 49.8M/97.6M [00:03<00:02, 17.0MB/s]Uploading qcm_yolox_m_stock.pt:  53%|[34m█████▎    [0m| 51.5M/97.6M [00:03<00:02, 16.8MB/s]Uploading qcm_yolox_m_stock.pt:  55%|[34m█████▍    [0m| 53.5M/97.6M [00:03<00:02, 17.0MB/s]Uploading qcm_yolox_m_stock.pt:  57%|[34m█████▋    [0m| 55.5M/97.6M [00:03<00:02, 17.1MB/s]Uploading qcm_yolox_m_stock.pt:  59%|[34m█████▊    [0m| 57.2M/97.6M [00:03<00:02, 17.3MB/s]Uploading qcm_yolox_m_stock.pt:  60%|[34m██████    [0m| 59.0M/97.6M [00:04<00:02, 16.8MB/s]Uploading qcm_yolox_m_stock.pt:  63%|[34m██████▎   [0m| 61.2M/97.6M [00:04<00:02, 17.9MB/s]Uploading qcm_yolox_m_stock.pt:  65%|[34m██████▍   [0m| 63.0M/97.6M [00:04<00:02, 16.0MB/s]Uploading qcm_yolox_m_stock.pt:  67%|[34m██████▋   [0m| 65.0M/97.6M [00:04<00:01, 17.2MB/s]Uploading qcm_yolox_m_stock.pt:  68%|[34m██████▊   [0m| 66.8M/97.6M [00:04<00:02, 16.1MB/s]Uploading qcm_yolox_m_stock.pt:  70%|[34m███████   [0m| 68.8M/97.6M [00:04<00:01, 16.5MB/s]Uploading qcm_yolox_m_stock.pt:  73%|[34m███████▎  [0m| 71.0M/97.6M [00:04<00:01, 17.0MB/s]Uploading qcm_yolox_m_stock.pt:  75%|[34m███████▍  [0m| 73.0M/97.6M [00:04<00:01, 16.3MB/s]Uploading qcm_yolox_m_stock.pt:  77%|[34m███████▋  [0m| 74.8M/97.6M [00:05<00:01, 16.0MB/s]Uploading qcm_yolox_m_stock.pt:  79%|[34m███████▊  [0m| 76.8M/97.6M [00:05<00:01, 16.4MB/s]Uploading qcm_yolox_m_stock.pt:  80%|[34m████████  [0m| 78.5M/97.6M [00:05<00:01, 16.0MB/s]Uploading qcm_yolox_m_stock.pt:  82%|[34m████████▏ [0m| 80.2M/97.6M [00:05<00:01, 14.3MB/s]Uploading qcm_yolox_m_stock.pt:  84%|[34m████████▍ [0m| 82.0M/97.6M [00:05<00:01, 15.0MB/s]Uploading qcm_yolox_m_stock.pt:  86%|[34m████████▌ [0m| 84.0M/97.6M [00:05<00:01, 14.1MB/s]Uploading qcm_yolox_m_stock.pt:  88%|[34m████████▊ [0m| 85.5M/97.6M [00:05<00:00, 14.4MB/s]Uploading qcm_yolox_m_stock.pt:  89%|[34m████████▉ [0m| 87.0M/97.6M [00:05<00:00, 14.4MB/s]Uploading qcm_yolox_m_stock.pt:  91%|[34m█████████ [0m| 89.0M/97.6M [00:06<00:00, 16.0MB/s]Uploading qcm_yolox_m_stock.pt:  93%|[34m█████████▎[0m| 91.0M/97.6M [00:06<00:00, 16.5MB/s]Uploading qcm_yolox_m_stock.pt:  95%|[34m█████████▌[0m| 92.8M/97.6M [00:06<00:00, 16.9MB/s]Uploading qcm_yolox_m_stock.pt:  97%|[34m█████████▋[0m| 94.5M/97.6M [00:06<00:00, 17.2MB/s]Uploading qcm_yolox_m_stock.pt:  99%|[34m█████████▉[0m| 96.8M/97.6M [00:06<00:00, 18.9MB/s]Uploading qcm_yolox_m_stock.pt: 100%|[34m██████████[0m| 97.6M/97.6M [00:06<00:00, 15.2MB/s]
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jp4zv8y2g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp4zv8y2g/
+
+compile yolox_m stock float S25 jp4zv8y2g
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jpxwyml85) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpxwyml85/
+
+compile yolox_m stock float S24 jpxwyml85
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (j5mj34075) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5mj34075/
+
+compile yolox_m stock float S23 j5mj34075
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jgnj3xzjp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgnj3xzjp/
+
+Uploading dataset:   0%|[34m          [0m| 0.00/197M [00:00<?, ?B/s]Uploading dataset:   0%|[34m          [0m| 256k/197M [00:00<07:54, 435kB/s]Uploading dataset:   1%|[34m▏         [0m| 2.50M/197M [00:00<00:42, 4.85MB/s]Uploading dataset:   2%|[34m▏         [0m| 4.00M/197M [00:00<00:28, 7.18MB/s]Uploading dataset:   3%|[34m▎         [0m| 5.50M/197M [00:00<00:22, 8.82MB/s]Uploading dataset:   4%|[34m▍         [0m| 7.50M/197M [00:01<00:17, 11.3MB/s]Uploading dataset:   5%|[34m▍         [0m| 9.00M/197M [00:01<00:16, 11.8MB/s]Uploading dataset:   5%|[34m▌         [0m| 10.8M/197M [00:01<00:15, 12.7MB/s]Uploading dataset:   6%|[34m▌         [0m| 12.2M/197M [00:01<00:14, 13.1MB/s]Uploading dataset:   7%|[34m▋         [0m| 14.0M/197M [00:01<00:13, 14.3MB/s]Uploading dataset:   8%|[34m▊         [0m| 15.5M/197M [00:01<00:14, 13.3MB/s]Uploading dataset:   9%|[34m▊         [0m| 17.2M/197M [00:01<00:13, 14.3MB/s]Uploading dataset:  10%|[34m▉         [0m| 18.8M/197M [00:01<00:13, 14.4MB/s]Uploading dataset:  11%|[34m█         [0m| 21.0M/197M [00:01<00:11, 15.7MB/s]Uploading dataset:  12%|[34m█▏        [0m| 23.0M/197M [00:02<00:10, 17.1MB/s]Uploading dataset:  13%|[34m█▎        [0m| 24.8M/197M [00:02<00:10, 16.9MB/s]Uploading dataset:  13%|[34m█▎        [0m| 26.5M/197M [00:02<00:10, 17.2MB/s]Uploading dataset:  14%|[34m█▍        [0m| 28.2M/197M [00:02<00:10, 16.8MB/s]Uploading dataset:  15%|[34m█▌        [0m| 30.0M/197M [00:02<00:10, 16.6MB/s]Uploading dataset:  17%|[34m█▋        [0m| 32.8M/197M [00:02<00:08, 19.8MB/s]Uploading dataset:  18%|[34m█▊        [0m| 34.8M/197M [00:02<00:09, 18.4MB/s]Uploading dataset:  19%|[34m█▊        [0m| 36.8M/197M [00:02<00:10, 16.5MB/s]Uploading dataset:  20%|[34m██        [0m| 39.5M/197M [00:03<00:08, 19.3MB/s]Uploading dataset:  21%|[34m██        [0m| 41.5M/197M [00:03<00:09, 17.4MB/s]Uploading dataset:  22%|[34m██▏       [0m| 43.2M/197M [00:03<00:10, 15.6MB/s]Uploading dataset:  23%|[34m██▎       [0m| 45.0M/197M [00:03<00:10, 16.0MB/s]Uploading dataset:  24%|[34m██▎       [0m| 46.8M/197M [00:03<00:09, 15.9MB/s]Uploading dataset:  25%|[34m██▍       [0m| 48.5M/197M [00:03<00:09, 16.2MB/s]Uploading dataset:  25%|[34m██▌       [0m| 50.2M/197M [00:03<00:11, 13.9MB/s]Uploading dataset:  27%|[34m██▋       [0m| 52.8M/197M [00:03<00:09, 16.0MB/s]Uploading dataset:  28%|[34m██▊       [0m| 54.5M/197M [00:04<00:10, 14.1MB/s]Uploading dataset:  29%|[34m██▊       [0m| 56.2M/197M [00:04<00:10, 14.7MB/s]Uploading dataset:  29%|[34m██▉       [0m| 57.8M/197M [00:04<00:10, 14.6MB/s]Uploading dataset:  30%|[34m███       [0m| 59.5M/197M [00:04<00:09, 15.5MB/s]Uploading dataset:  31%|[34m███       [0m| 61.2M/197M [00:04<00:08, 16.2MB/s]Uploading dataset:  32%|[34m███▏      [0m| 63.2M/197M [00:04<00:08, 17.4MB/s]Uploading dataset:  33%|[34m███▎      [0m| 65.0M/197M [00:04<00:07, 17.4MB/s]Uploading dataset:  34%|[34m███▍      [0m| 66.8M/197M [00:04<00:07, 17.6MB/s]Uploading dataset:  35%|[34m███▍      [0m| 68.5M/197M [00:04<00:07, 17.6MB/s]Uploading dataset:  36%|[34m███▌      [0m| 70.2M/197M [00:05<00:08, 15.1MB/s]Uploading dataset:  37%|[34m███▋      [0m| 72.8M/197M [00:05<00:09, 14.3MB/s]Uploading dataset:  38%|[34m███▊      [0m| 75.5M/197M [00:05<00:07, 16.2MB/s]Uploading dataset:  40%|[34m███▉      [0m| 78.0M/197M [00:05<00:06, 18.2MB/s]Uploading dataset:  41%|[34m████      [0m| 80.0M/197M [00:05<00:06, 17.9MB/s]Uploading dataset:  42%|[34m████▏     [0m| 82.0M/197M [00:05<00:07, 17.0MB/s]Uploading dataset:  42%|[34m████▏     [0m| 83.8M/197M [00:05<00:07, 15.3MB/s]Uploading dataset:  43%|[34m████▎     [0m| 85.5M/197M [00:06<00:07, 15.9MB/s]Uploading dataset:  44%|[34m████▍     [0m| 87.2M/197M [00:06<00:07, 16.1MB/s]Uploading dataset:  45%|[34m████▌     [0m| 89.0M/197M [00:06<00:07, 14.8MB/s]Uploading dataset:  46%|[34m████▌     [0m| 90.5M/197M [00:06<00:08, 13.6MB/s]Uploading dataset:  47%|[34m████▋     [0m| 92.0M/197M [00:06<00:08, 12.5MB/s]Uploading dataset:  48%|[34m████▊     [0m| 94.5M/197M [00:06<00:06, 15.5MB/s]Uploading dataset:  49%|[34m████▉     [0m| 97.0M/197M [00:06<00:05, 17.7MB/s]Uploading dataset:  50%|[34m█████     [0m| 99.0M/197M [00:07<00:06, 15.9MB/s]Uploading dataset:  51%|[34m█████     [0m| 101M/197M [00:07<00:07, 14.2MB/s] Uploading dataset:  52%|[34m█████▏    [0m| 103M/197M [00:07<00:06, 16.1MB/s]Uploading dataset:  53%|[34m█████▎    [0m| 105M/197M [00:07<00:05, 16.5MB/s]Uploading dataset:  54%|[34m█████▍    [0m| 107M/197M [00:07<00:06, 14.9MB/s]Uploading dataset:  55%|[34m█████▍    [0m| 108M/197M [00:07<00:06, 13.6MB/s]Uploading dataset:  56%|[34m█████▌    [0m| 110M/197M [00:07<00:05, 15.8MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 112M/197M [00:07<00:06, 14.8MB/s]Uploading dataset:  58%|[34m█████▊    [0m| 114M/197M [00:08<00:05, 15.4MB/s]Uploading dataset:  59%|[34m█████▉    [0m| 116M/197M [00:08<00:05, 14.9MB/s]Uploading dataset:  60%|[34m█████▉    [0m| 118M/197M [00:08<00:05, 15.0MB/s]Uploading dataset:  60%|[34m██████    [0m| 119M/197M [00:08<00:05, 15.1MB/s]Uploading dataset:  61%|[34m██████▏   [0m| 121M/197M [00:08<00:04, 16.7MB/s]Uploading dataset:  62%|[34m██████▏   [0m| 123M/197M [00:08<00:04, 17.0MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 125M/197M [00:08<00:04, 18.7MB/s]Uploading dataset:  64%|[34m██████▍   [0m| 127M/197M [00:08<00:04, 18.1MB/s]Uploading dataset:  65%|[34m██████▌   [0m| 129M/197M [00:09<00:04, 16.6MB/s]Uploading dataset:  66%|[34m██████▋   [0m| 131M/197M [00:09<00:04, 16.7MB/s]Uploading dataset:  67%|[34m██████▋   [0m| 132M/197M [00:09<00:04, 15.2MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 134M/197M [00:09<00:05, 11.7MB/s]Uploading dataset:  69%|[34m██████▉   [0m| 136M/197M [00:09<00:04, 13.0MB/s]Uploading dataset:  70%|[34m██████▉   [0m| 138M/197M [00:09<00:04, 13.1MB/s]Uploading dataset:  70%|[34m███████   [0m| 139M/197M [00:09<00:04, 12.8MB/s]Uploading dataset:  71%|[34m███████   [0m| 140M/197M [00:09<00:04, 13.4MB/s]Uploading dataset:  72%|[34m███████▏  [0m| 142M/197M [00:10<00:04, 14.1MB/s]Uploading dataset:  73%|[34m███████▎  [0m| 144M/197M [00:10<00:03, 14.3MB/s]Uploading dataset:  74%|[34m███████▍  [0m| 146M/197M [00:10<00:03, 17.5MB/s]Uploading dataset:  75%|[34m███████▌  [0m| 148M/197M [00:10<00:03, 15.6MB/s]Uploading dataset:  76%|[34m███████▌  [0m| 150M/197M [00:10<00:03, 14.7MB/s]Uploading dataset:  77%|[34m███████▋  [0m| 152M/197M [00:10<00:03, 14.9MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 153M/197M [00:10<00:03, 14.4MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 155M/197M [00:10<00:03, 14.8MB/s]Uploading dataset:  79%|[34m███████▉  [0m| 156M/197M [00:11<00:02, 14.3MB/s]Uploading dataset:  80%|[34m████████  [0m| 158M/197M [00:11<00:02, 14.4MB/s]Uploading dataset:  81%|[34m████████  [0m| 160M/197M [00:11<00:02, 14.5MB/s]Uploading dataset:  82%|[34m████████▏ [0m| 161M/197M [00:11<00:02, 13.5MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 163M/197M [00:11<00:02, 14.6MB/s]Uploading dataset:  84%|[34m████████▎ [0m| 165M/197M [00:11<00:02, 13.7MB/s]Uploading dataset:  85%|[34m████████▍ [0m| 167M/197M [00:11<00:02, 14.6MB/s]Uploading dataset:  85%|[34m████████▌ [0m| 168M/197M [00:11<00:02, 14.3MB/s]Uploading dataset:  86%|[34m████████▌ [0m| 170M/197M [00:12<00:02, 14.0MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 171M/197M [00:12<00:01, 14.3MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 173M/197M [00:12<00:01, 13.8MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 174M/197M [00:12<00:01, 13.5MB/s]Uploading dataset:  89%|[34m████████▉ [0m| 176M/197M [00:12<00:01, 13.3MB/s]Uploading dataset:  90%|[34m████████▉ [0m| 178M/197M [00:12<00:01, 12.6MB/s]Uploading dataset:  91%|[34m█████████ [0m| 179M/197M [00:12<00:01, 13.9MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 181M/197M [00:12<00:01, 14.0MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 182M/197M [00:13<00:01, 13.1MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 184M/197M [00:13<00:01, 12.9MB/s]Uploading dataset:  94%|[34m█████████▍[0m| 185M/197M [00:13<00:00, 13.0MB/s]Uploading dataset:  95%|[34m█████████▍[0m| 187M/197M [00:13<00:00, 13.5MB/s]Uploading dataset:  96%|[34m█████████▌[0m| 189M/197M [00:13<00:00, 15.3MB/s]Uploading dataset:  97%|[34m█████████▋[0m| 191M/197M [00:13<00:00, 14.2MB/s]Uploading dataset:  98%|[34m█████████▊[0m| 194M/197M [00:13<00:00, 17.6MB/s]Uploading dataset:  99%|[34m█████████▉[0m| 196M/197M [00:13<00:00, 18.4MB/s]Uploading dataset: 100%|[34m██████████[0m| 197M/197M [00:14<00:00, 14.6MB/s]
+Scheduled quantize job (jprze9lk5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jprze9lk5/
+
+quantize yolox_m stock jprze9lk5
+Scheduled compile job (jp22ljr6p) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp22ljr6p/
+
+compile yolox_m stock w8a8 S25 jp22ljr6p
+Scheduled compile job (jpy96no05) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpy96no05/
+
+compile yolox_m stock w8a8 S24 jpy96no05
+Scheduled compile job (jp0nlko05) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp0nlko05/
+
+compile yolox_m stock w8a8 S23 jp0nlko05
+Uploading qcm_yolox_m_focusconv.pt:   0%|[34m          [0m| 0.00/97.6M [00:00<?, ?B/s]Uploading qcm_yolox_m_focusconv.pt:   0%|[34m          [0m| 256k/97.6M [00:00<01:48, 939kB/s]Uploading qcm_yolox_m_focusconv.pt:   1%|[34m▏         [0m| 1.25M/97.6M [00:00<00:24, 4.06MB/s]Uploading qcm_yolox_m_focusconv.pt:   3%|[34m▎         [0m| 2.75M/97.6M [00:00<00:13, 7.48MB/s]Uploading qcm_yolox_m_focusconv.pt:   5%|[34m▍         [0m| 4.50M/97.6M [00:00<00:09, 10.5MB/s]Uploading qcm_yolox_m_focusconv.pt:   6%|[34m▋         [0m| 6.25M/97.6M [00:00<00:07, 12.6MB/s]Uploading qcm_yolox_m_focusconv.pt:   8%|[34m▊         [0m| 8.25M/97.6M [00:00<00:06, 14.2MB/s]Uploading qcm_yolox_m_focusconv.pt:  11%|[34m█         [0m| 10.5M/97.6M [00:00<00:05, 16.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  13%|[34m█▎        [0m| 12.5M/97.6M [00:01<00:05, 17.8MB/s]Uploading qcm_yolox_m_focusconv.pt:  15%|[34m█▍        [0m| 14.5M/97.6M [00:01<00:04, 17.8MB/s]Uploading qcm_yolox_m_focusconv.pt:  17%|[34m█▋        [0m| 16.5M/97.6M [00:01<00:04, 17.4MB/s]Uploading qcm_yolox_m_focusconv.pt:  19%|[34m█▊        [0m| 18.2M/97.6M [00:01<00:05, 16.6MB/s]Uploading qcm_yolox_m_focusconv.pt:  21%|[34m██        [0m| 20.2M/97.6M [00:01<00:04, 16.7MB/s]Uploading qcm_yolox_m_focusconv.pt:  23%|[34m██▎       [0m| 22.2M/97.6M [00:01<00:04, 16.2MB/s]Uploading qcm_yolox_m_focusconv.pt:  25%|[34m██▍       [0m| 24.2M/97.6M [00:01<00:04, 17.1MB/s]Uploading qcm_yolox_m_focusconv.pt:  27%|[34m██▋       [0m| 26.0M/97.6M [00:01<00:04, 16.5MB/s]Uploading qcm_yolox_m_focusconv.pt:  28%|[34m██▊       [0m| 27.8M/97.6M [00:02<00:04, 16.1MB/s]Uploading qcm_yolox_m_focusconv.pt:  30%|[34m███       [0m| 29.5M/97.6M [00:02<00:04, 15.1MB/s]Uploading qcm_yolox_m_focusconv.pt:  33%|[34m███▎      [0m| 31.8M/97.6M [00:02<00:04, 16.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  35%|[34m███▍      [0m| 34.0M/97.6M [00:02<00:03, 18.4MB/s]Uploading qcm_yolox_m_focusconv.pt:  37%|[34m███▋      [0m| 36.0M/97.6M [00:02<00:03, 18.6MB/s]Uploading qcm_yolox_m_focusconv.pt:  39%|[34m███▉      [0m| 38.0M/97.6M [00:02<00:03, 16.7MB/s]Uploading qcm_yolox_m_focusconv.pt:  41%|[34m████      [0m| 39.8M/97.6M [00:02<00:03, 16.8MB/s]Uploading qcm_yolox_m_focusconv.pt:  43%|[34m████▎     [0m| 41.5M/97.6M [00:02<00:03, 15.1MB/s]Uploading qcm_yolox_m_focusconv.pt:  44%|[34m████▍     [0m| 43.0M/97.6M [00:03<00:03, 14.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  46%|[34m████▌     [0m| 45.0M/97.6M [00:03<00:03, 15.7MB/s]Uploading qcm_yolox_m_focusconv.pt:  48%|[34m████▊     [0m| 46.8M/97.6M [00:03<00:03, 16.4MB/s]Uploading qcm_yolox_m_focusconv.pt:  50%|[34m████▉     [0m| 48.5M/97.6M [00:03<00:03, 15.0MB/s]Uploading qcm_yolox_m_focusconv.pt:  51%|[34m█████     [0m| 50.0M/97.6M [00:03<00:03, 13.6MB/s]Uploading qcm_yolox_m_focusconv.pt:  54%|[34m█████▍    [0m| 52.8M/97.6M [00:03<00:03, 15.5MB/s]Uploading qcm_yolox_m_focusconv.pt:  56%|[34m█████▋    [0m| 55.0M/97.6M [00:03<00:02, 15.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  58%|[34m█████▊    [0m| 56.8M/97.6M [00:03<00:02, 16.4MB/s]Uploading qcm_yolox_m_focusconv.pt:  60%|[34m██████    [0m| 58.8M/97.6M [00:04<00:02, 16.7MB/s]Uploading qcm_yolox_m_focusconv.pt:  63%|[34m██████▎   [0m| 61.2M/97.6M [00:04<00:01, 19.1MB/s]Uploading qcm_yolox_m_focusconv.pt:  65%|[34m██████▍   [0m| 63.2M/97.6M [00:04<00:01, 19.4MB/s]Uploading qcm_yolox_m_focusconv.pt:  67%|[34m██████▋   [0m| 65.2M/97.6M [00:04<00:01, 17.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  69%|[34m██████▉   [0m| 67.2M/97.6M [00:04<00:01, 17.8MB/s]Uploading qcm_yolox_m_focusconv.pt:  71%|[34m███████   [0m| 69.2M/97.6M [00:04<00:01, 17.3MB/s]Uploading qcm_yolox_m_focusconv.pt:  73%|[34m███████▎  [0m| 71.0M/97.6M [00:04<00:01, 16.6MB/s]Uploading qcm_yolox_m_focusconv.pt:  75%|[34m███████▍  [0m| 73.0M/97.6M [00:04<00:01, 17.7MB/s]Uploading qcm_yolox_m_focusconv.pt:  77%|[34m███████▋  [0m| 74.8M/97.6M [00:04<00:01, 17.6MB/s]Uploading qcm_yolox_m_focusconv.pt:  78%|[34m███████▊  [0m| 76.5M/97.6M [00:05<00:01, 17.1MB/s]Uploading qcm_yolox_m_focusconv.pt:  80%|[34m████████  [0m| 78.2M/97.6M [00:05<00:01, 15.6MB/s]Uploading qcm_yolox_m_focusconv.pt:  82%|[34m████████▏ [0m| 80.0M/97.6M [00:05<00:01, 14.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  83%|[34m████████▎ [0m| 81.5M/97.6M [00:05<00:01, 14.7MB/s]Uploading qcm_yolox_m_focusconv.pt:  85%|[34m████████▌ [0m| 83.0M/97.6M [00:05<00:01, 14.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  87%|[34m████████▋ [0m| 84.5M/97.6M [00:05<00:00, 14.8MB/s]Uploading qcm_yolox_m_focusconv.pt:  88%|[34m████████▊ [0m| 86.0M/97.6M [00:05<00:00, 14.7MB/s]Uploading qcm_yolox_m_focusconv.pt:  90%|[34m████████▉ [0m| 87.5M/97.6M [00:05<00:00, 14.3MB/s]Uploading qcm_yolox_m_focusconv.pt:  92%|[34m█████████▏[0m| 89.5M/97.6M [00:06<00:00, 15.1MB/s]Uploading qcm_yolox_m_focusconv.pt:  94%|[34m█████████▍[0m| 91.8M/97.6M [00:06<00:00, 15.0MB/s]Uploading qcm_yolox_m_focusconv.pt:  96%|[34m█████████▋[0m| 94.0M/97.6M [00:06<00:00, 16.9MB/s]Uploading qcm_yolox_m_focusconv.pt:  98%|[34m█████████▊[0m| 95.8M/97.6M [00:06<00:00, 15.5MB/s]Uploading qcm_yolox_m_focusconv.pt: 100%|[34m█████████▉[0m| 97.5M/97.6M [00:06<00:00, 14.6MB/s]Uploading qcm_yolox_m_focusconv.pt: 100%|[34m██████████[0m| 97.6M/97.6M [00:06<00:00, 15.1MB/s]
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jp8lz8jqg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp8lz8jqg/
+
+compile yolox_m focusconv float S25 jp8lz8jqg
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jgkj3d6vp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgkj3d6vp/
+
+compile yolox_m focusconv float S24 jgkj3d6vp
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (j5qj3w4eg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5qj3w4eg/
+
+compile yolox_m focusconv float S23 j5qj3w4eg
+[31m
+===WARNING===
+
+Submitting a compile job with a Torchscript model is deprecated and will be removed in a future release. Please use torch.export.export instead of torch.jit.trace (see https://docs.pytorch.org/docs/2.12/user_guide/torch_compiler/export/api_reference.html#torch.export.export).
+
+===WARNING===
+[0m
+Scheduled compile job (jglj37w25) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jglj37w25/
+
+Uploading dataset:   0%|[34m          [0m| 0.00/197M [00:00<?, ?B/s]Uploading dataset:   0%|[34m          [0m| 256k/197M [00:00<06:56, 497kB/s]Uploading dataset:   0%|[34m          [0m| 512k/197M [00:00<03:41, 934kB/s]Uploading dataset:   0%|[34m          [0m| 768k/197M [00:00<02:36, 1.32MB/s]Uploading dataset:   1%|[34m          [0m| 1.00M/197M [00:00<02:05, 1.63MB/s]Uploading dataset:   1%|[34m          [0m| 1.50M/197M [00:01<01:43, 1.98MB/s]Uploading dataset:   1%|[34m          [0m| 1.75M/197M [00:01<01:37, 2.10MB/s]Uploading dataset:   1%|[34m          [0m| 2.25M/197M [00:01<01:15, 2.71MB/s]Uploading dataset:   1%|[34m▏         [0m| 2.75M/197M [00:01<01:04, 3.18MB/s]Uploading dataset:   2%|[34m▏         [0m| 3.25M/197M [00:01<00:58, 3.48MB/s]Uploading dataset:   2%|[34m▏         [0m| 4.00M/197M [00:01<00:51, 3.92MB/s]Uploading dataset:   2%|[34m▏         [0m| 4.50M/197M [00:01<00:54, 3.70MB/s]Uploading dataset:   3%|[34m▎         [0m| 5.00M/197M [00:01<00:49, 4.04MB/s]Uploading dataset:   3%|[34m▎         [0m| 5.75M/197M [00:02<00:41, 4.86MB/s]Uploading dataset:   3%|[34m▎         [0m| 6.50M/197M [00:02<00:36, 5.42MB/s]Uploading dataset:   4%|[34m▍         [0m| 7.50M/197M [00:02<00:31, 6.32MB/s]Uploading dataset:   4%|[34m▍         [0m| 8.50M/197M [00:02<00:28, 6.92MB/s]Uploading dataset:   5%|[34m▍         [0m| 9.50M/197M [00:02<00:26, 7.40MB/s]Uploading dataset:   5%|[34m▌         [0m| 10.5M/197M [00:02<00:25, 7.81MB/s]Uploading dataset:   6%|[34m▌         [0m| 11.5M/197M [00:02<00:23, 8.29MB/s]Uploading dataset:   6%|[34m▋         [0m| 12.8M/197M [00:02<00:21, 8.95MB/s]Uploading dataset:   7%|[34m▋         [0m| 14.0M/197M [00:03<00:19, 9.65MB/s]Uploading dataset:   8%|[34m▊         [0m| 15.2M/197M [00:03<00:18, 10.2MB/s]Uploading dataset:   8%|[34m▊         [0m| 16.5M/197M [00:03<00:17, 10.7MB/s]Uploading dataset:   9%|[34m▉         [0m| 17.8M/197M [00:03<00:17, 11.0MB/s]Uploading dataset:  10%|[34m▉         [0m| 19.0M/197M [00:03<00:16, 11.2MB/s]Uploading dataset:  10%|[34m█         [0m| 20.2M/197M [00:03<00:16, 11.6MB/s]Uploading dataset:  11%|[34m█         [0m| 21.5M/197M [00:03<00:15, 11.6MB/s]Uploading dataset:  12%|[34m█▏        [0m| 22.8M/197M [00:03<00:15, 12.0MB/s]Uploading dataset:  12%|[34m█▏        [0m| 24.0M/197M [00:03<00:15, 12.1MB/s]Uploading dataset:  13%|[34m█▎        [0m| 25.2M/197M [00:04<00:17, 10.5MB/s]Uploading dataset:  13%|[34m█▎        [0m| 26.5M/197M [00:04<00:17, 10.4MB/s]Uploading dataset:  14%|[34m█▍        [0m| 27.8M/197M [00:04<00:16, 10.9MB/s]Uploading dataset:  15%|[34m█▍        [0m| 29.0M/197M [00:04<00:15, 11.3MB/s]Uploading dataset:  15%|[34m█▌        [0m| 30.2M/197M [00:04<00:15, 11.3MB/s]Uploading dataset:  16%|[34m█▌        [0m| 31.5M/197M [00:04<00:15, 11.0MB/s]Uploading dataset:  17%|[34m█▋        [0m| 33.0M/197M [00:04<00:14, 11.6MB/s]Uploading dataset:  17%|[34m█▋        [0m| 34.2M/197M [00:04<00:14, 11.9MB/s]Uploading dataset:  18%|[34m█▊        [0m| 35.8M/197M [00:04<00:13, 12.3MB/s]Uploading dataset:  19%|[34m█▉        [0m| 37.0M/197M [00:05<00:13, 12.3MB/s]Uploading dataset:  20%|[34m█▉        [0m| 38.5M/197M [00:05<00:13, 12.6MB/s]Uploading dataset:  20%|[34m██        [0m| 39.8M/197M [00:05<00:14, 11.6MB/s]Uploading dataset:  21%|[34m██        [0m| 41.2M/197M [00:05<00:13, 12.2MB/s]Uploading dataset:  22%|[34m██▏       [0m| 43.0M/197M [00:05<00:12, 13.2MB/s]Uploading dataset:  23%|[34m██▎       [0m| 44.5M/197M [00:05<00:11, 13.8MB/s]Uploading dataset:  23%|[34m██▎       [0m| 46.0M/197M [00:05<00:11, 14.2MB/s]Uploading dataset:  24%|[34m██▍       [0m| 47.5M/197M [00:05<00:10, 14.5MB/s]Uploading dataset:  25%|[34m██▍       [0m| 49.0M/197M [00:05<00:10, 14.8MB/s]Uploading dataset:  26%|[34m██▌       [0m| 50.5M/197M [00:06<00:10, 14.7MB/s]Uploading dataset:  26%|[34m██▋       [0m| 52.0M/197M [00:06<00:10, 13.9MB/s]Uploading dataset:  27%|[34m██▋       [0m| 53.8M/197M [00:06<00:10, 14.9MB/s]Uploading dataset:  28%|[34m██▊       [0m| 55.2M/197M [00:06<00:10, 14.5MB/s]Uploading dataset:  29%|[34m██▉       [0m| 56.8M/197M [00:06<00:11, 13.3MB/s]Uploading dataset:  30%|[34m██▉       [0m| 58.5M/197M [00:06<00:10, 14.2MB/s]Uploading dataset:  30%|[34m███       [0m| 60.0M/197M [00:06<00:09, 14.4MB/s]Uploading dataset:  31%|[34m███       [0m| 61.5M/197M [00:06<00:09, 14.4MB/s]Uploading dataset:  32%|[34m███▏      [0m| 63.0M/197M [00:07<00:09, 14.6MB/s]Uploading dataset:  33%|[34m███▎      [0m| 64.5M/197M [00:07<00:09, 14.6MB/s]Uploading dataset:  33%|[34m███▎      [0m| 66.0M/197M [00:07<00:10, 13.6MB/s]Uploading dataset:  34%|[34m███▍      [0m| 67.8M/197M [00:07<00:09, 14.0MB/s]Uploading dataset:  35%|[34m███▌      [0m| 69.5M/197M [00:07<00:09, 14.2MB/s]Uploading dataset:  36%|[34m███▌      [0m| 71.0M/197M [00:07<00:09, 14.4MB/s]Uploading dataset:  37%|[34m███▋      [0m| 72.5M/197M [00:07<00:09, 14.3MB/s]Uploading dataset:  38%|[34m███▊      [0m| 74.0M/197M [00:07<00:08, 14.5MB/s]Uploading dataset:  38%|[34m███▊      [0m| 75.8M/197M [00:07<00:08, 15.3MB/s]Uploading dataset:  39%|[34m███▉      [0m| 77.2M/197M [00:08<00:08, 15.1MB/s]Uploading dataset:  40%|[34m███▉      [0m| 78.8M/197M [00:08<00:08, 15.3MB/s]Uploading dataset:  41%|[34m████      [0m| 80.2M/197M [00:08<00:08, 14.9MB/s]Uploading dataset:  42%|[34m████▏     [0m| 82.0M/197M [00:08<00:07, 15.6MB/s]Uploading dataset:  42%|[34m████▏     [0m| 83.5M/197M [00:08<00:07, 15.4MB/s]Uploading dataset:  43%|[34m████▎     [0m| 85.2M/197M [00:08<00:07, 15.2MB/s]Uploading dataset:  44%|[34m████▍     [0m| 86.8M/197M [00:08<00:07, 15.2MB/s]Uploading dataset:  45%|[34m████▍     [0m| 88.5M/197M [00:08<00:07, 15.2MB/s]Uploading dataset:  46%|[34m████▌     [0m| 90.2M/197M [00:08<00:07, 15.9MB/s]Uploading dataset:  47%|[34m████▋     [0m| 92.0M/197M [00:09<00:06, 16.0MB/s]Uploading dataset:  48%|[34m████▊     [0m| 93.8M/197M [00:09<00:06, 16.3MB/s]Uploading dataset:  48%|[34m████▊     [0m| 95.5M/197M [00:09<00:06, 16.5MB/s]Uploading dataset:  49%|[34m████▉     [0m| 97.2M/197M [00:09<00:06, 16.0MB/s]Uploading dataset:  50%|[34m█████     [0m| 99.0M/197M [00:09<00:06, 15.7MB/s]Uploading dataset:  51%|[34m█████     [0m| 100M/197M [00:09<00:06, 15.6MB/s] Uploading dataset:  52%|[34m█████▏    [0m| 102M/197M [00:09<00:07, 13.9MB/s]Uploading dataset:  52%|[34m█████▏    [0m| 104M/197M [00:09<00:06, 14.2MB/s]Uploading dataset:  53%|[34m█████▎    [0m| 105M/197M [00:09<00:06, 15.1MB/s]Uploading dataset:  54%|[34m█████▍    [0m| 107M/197M [00:10<00:06, 15.3MB/s]Uploading dataset:  55%|[34m█████▍    [0m| 108M/197M [00:10<00:06, 14.2MB/s]Uploading dataset:  56%|[34m█████▌    [0m| 110M/197M [00:10<00:06, 14.8MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 112M/197M [00:10<00:05, 15.5MB/s]Uploading dataset:  57%|[34m█████▋    [0m| 113M/197M [00:10<00:05, 15.5MB/s]Uploading dataset:  58%|[34m█████▊    [0m| 115M/197M [00:10<00:05, 15.2MB/s]Uploading dataset:  59%|[34m█████▉    [0m| 116M/197M [00:10<00:05, 15.0MB/s]Uploading dataset:  60%|[34m█████▉    [0m| 118M/197M [00:10<00:05, 14.8MB/s]Uploading dataset:  60%|[34m██████    [0m| 119M/197M [00:10<00:05, 14.3MB/s]Uploading dataset:  61%|[34m██████    [0m| 121M/197M [00:11<00:05, 14.2MB/s]Uploading dataset:  62%|[34m██████▏   [0m| 122M/197M [00:11<00:05, 14.0MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 124M/197M [00:11<00:06, 12.6MB/s]Uploading dataset:  63%|[34m██████▎   [0m| 125M/197M [00:11<00:05, 13.4MB/s]Uploading dataset:  64%|[34m██████▍   [0m| 127M/197M [00:11<00:06, 12.2MB/s]Uploading dataset:  65%|[34m██████▌   [0m| 128M/197M [00:11<00:05, 12.8MB/s]Uploading dataset:  66%|[34m██████▌   [0m| 130M/197M [00:11<00:05, 13.8MB/s]Uploading dataset:  67%|[34m██████▋   [0m| 132M/197M [00:11<00:05, 12.0MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 133M/197M [00:12<00:05, 12.9MB/s]Uploading dataset:  68%|[34m██████▊   [0m| 135M/197M [00:12<00:04, 13.6MB/s]Uploading dataset:  69%|[34m██████▉   [0m| 136M/197M [00:12<00:04, 14.0MB/s]Uploading dataset:  70%|[34m██████▉   [0m| 138M/197M [00:12<00:04, 13.5MB/s]Uploading dataset:  71%|[34m███████   [0m| 140M/197M [00:12<00:04, 13.4MB/s]Uploading dataset:  72%|[34m███████▏  [0m| 142M/197M [00:12<00:03, 15.1MB/s]Uploading dataset:  73%|[34m███████▎  [0m| 144M/197M [00:12<00:03, 16.2MB/s]Uploading dataset:  74%|[34m███████▍  [0m| 147M/197M [00:12<00:03, 17.5MB/s]Uploading dataset:  75%|[34m███████▌  [0m| 148M/197M [00:13<00:03, 16.7MB/s]Uploading dataset:  76%|[34m███████▌  [0m| 150M/197M [00:13<00:03, 15.8MB/s]Uploading dataset:  77%|[34m███████▋  [0m| 152M/197M [00:13<00:02, 17.4MB/s]Uploading dataset:  78%|[34m███████▊  [0m| 154M/197M [00:13<00:02, 17.5MB/s]Uploading dataset:  79%|[34m███████▉  [0m| 156M/197M [00:13<00:02, 17.6MB/s]Uploading dataset:  80%|[34m███████▉  [0m| 158M/197M [00:13<00:02, 17.8MB/s]Uploading dataset:  81%|[34m████████  [0m| 160M/197M [00:13<00:02, 17.4MB/s]Uploading dataset:  82%|[34m████████▏ [0m| 161M/197M [00:13<00:02, 16.5MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 163M/197M [00:13<00:02, 16.1MB/s]Uploading dataset:  83%|[34m████████▎ [0m| 165M/197M [00:14<00:02, 13.1MB/s]Uploading dataset:  84%|[34m████████▍ [0m| 166M/197M [00:14<00:02, 13.8MB/s]Uploading dataset:  86%|[34m████████▌ [0m| 169M/197M [00:14<00:01, 16.1MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 171M/197M [00:14<00:01, 16.0MB/s]Uploading dataset:  87%|[34m████████▋ [0m| 172M/197M [00:14<00:01, 16.6MB/s]Uploading dataset:  88%|[34m████████▊ [0m| 174M/197M [00:14<00:01, 17.6MB/s]Uploading dataset:  89%|[34m████████▉ [0m| 176M/197M [00:14<00:01, 15.7MB/s]Uploading dataset:  90%|[34m█████████ [0m| 178M/197M [00:15<00:01, 15.3MB/s]Uploading dataset:  91%|[34m█████████ [0m| 180M/197M [00:15<00:01, 14.9MB/s]Uploading dataset:  92%|[34m█████████▏[0m| 181M/197M [00:15<00:01, 15.1MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 183M/197M [00:15<00:01, 15.0MB/s]Uploading dataset:  93%|[34m█████████▎[0m| 184M/197M [00:15<00:00, 15.2MB/s]Uploading dataset:  95%|[34m█████████▍[0m| 186M/197M [00:15<00:00, 16.7MB/s]Uploading dataset:  95%|[34m█████████▌[0m| 188M/197M [00:15<00:00, 16.2MB/s]Uploading dataset:  96%|[34m█████████▋[0m| 190M/197M [00:15<00:00, 16.6MB/s]Uploading dataset:  97%|[34m█████████▋[0m| 192M/197M [00:15<00:00, 17.7MB/s]Uploading dataset:  98%|[34m█████████▊[0m| 194M/197M [00:16<00:00, 17.6MB/s]Uploading dataset:  99%|[34m█████████▉[0m| 196M/197M [00:16<00:00, 17.7MB/s]Uploading dataset: 100%|[34m██████████[0m| 197M/197M [00:16<00:00, 12.6MB/s]
+Scheduled quantize job (j56knvong) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j56knvong/
+
+quantize yolox_m focusconv j56knvong
+Scheduled compile job (jp3ye8omg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp3ye8omg/
+
+compile yolox_m focusconv w8a8 S25 jp3ye8omg
+Scheduled compile job (jgoj3md15) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgoj3md15/
+
+compile yolox_m focusconv w8a8 S24 jgoj3md15
+Scheduled compile job (jpvjv42zp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpvjv42zp/
+
+compile yolox_m focusconv w8a8 S23 jpvjv42zp
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgjje131g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgjje131g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpejk2685) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpejk2685/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgz1rwz4p) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgz1rwz4p/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5wjqxy4g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5wjqxy4g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jg96w8omg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jg96w8omg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp1re3on5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp1re3on5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgdjo066g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjo066g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5wjqxyzg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5wjqxyzg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jg96w8oqg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jg96w8oqg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp1re3ok5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp1re3ok5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgdjo06kg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjo06kg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j57qx6oqp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j57qx6oqp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp4zv8eqg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp4zv8eqg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpxwym0j5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpxwym0j5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5mj349y5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5mj349y5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgnj3xqvp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgnj3xqvp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jprze9dv5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jprze9dv5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp22ljdxp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp22ljdxp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpy96n2r5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpy96n2r5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp0nlk925) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp0nlk925/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp8lz8rzg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp8lz8rzg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgkj3d0yp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgkj3d0yp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5qj3w17g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5qj3w17g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jglj378e5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jglj378e5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j56knvmvg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j56knvmvg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp3ye87xg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp3ye87xg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgoj3mw45) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgoj3mw45/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpvjv4m7p) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpvjv4m7p/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgjje1y7g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgjje1y7g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpejk2x75) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpejk2x75/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgz1rwyzp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgz1rwyzp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5wjqxzzg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5wjqxzzg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jg96w82qg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jg96w82qg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp1re31k5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp1re31k5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgdjo04kg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjo04kg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j57qx6nqp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j57qx6nqp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp4zv84qg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp4zv84qg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpxwymrj5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpxwymrj5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5mj34ky5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5mj34ky5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgnj3xwvp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgnj3xwvp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jprze97v5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jprze97v5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp22ljzxp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp22ljzxp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpy96nyr5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpy96nyr5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp0nlkx25) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp0nlkx25/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp8lz8kzg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp8lz8kzg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgkj3dkyp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgkj3dkyp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5qj3wd7g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5qj3wd7g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jglj37qe5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jglj37qe5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j56knv0vg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j56knv0vg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp3ye8rxg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp3ye8rxg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgoj3m945) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgoj3m945/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpvjv4n7p) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpvjv4n7p/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgjje187g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgjje187g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpejk2n75) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpejk2n75/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgz1rw0zp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgz1rw0zp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5wjqxrzg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5wjqxrzg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jg96w8qqg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jg96w8qqg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgdjo0mkg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgdjo0mkg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j57qx68qp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j57qx68qp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp4zv82qg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp4zv82qg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpxwymzj5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpxwymzj5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5mj34ly5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5mj34ly5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgnj3xdvp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgnj3xdvp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jprze9mv5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jprze9mv5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp22ljqxp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp22ljqxp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jpy96nkr5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jpy96nkr5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp0nlk825) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp0nlk825/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jp8lz8dzg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jp8lz8dzg/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jgkj3dwyp) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jgkj3dwyp/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j5qj3wx7g) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j5qj3wx7g/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (jglj379e5) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/jglj379e5/
+
+[31m
+===WARNING===
+
+submit_profile_job is deprecated and will be removed in a future release. Use submit_inference_job(..., profile=True) going forward. submit_profile_job now returns an InferenceJob.
+
+===WARNING===
+[0m
+Input data was not specified. Random data will be used for inputs.
+Scheduled inference job (j56knv9vg) successfully. To see the status and results:
+    https://workbench.aihub.qualcomm.com/jobs/j56knv9vg/
+
+SUBMIT_DONE

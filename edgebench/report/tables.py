@@ -182,10 +182,17 @@ def table4(df):
     return "\n".join(out) + ("\n\nAI Hub statistic: minimum over the on-device runs of one job (`estimated_inference_time`); "
                              "the spread is over 3 jobs; the median is the median of `all_inference_times`. Not comparable to a GPU p50 without that label.")
 
+def stages(df, model, prec, var, scope):
+    r = sel(df, model=model, backend="trt_python_graph", precision=prec, variant=var, scope=scope)
+    if r.empty:
+        return DASH
+    return " / ".join(f"{r[c].median():.2f}" for c in ("s3_decode_p50_ms", "s3_pre_p50_ms", "s3_infer_p50_ms", "s3_post_p50_ms"))
+
+
 def table6(df, model="yolox_s"):
     """Measurement scopes on the same engines (python harness, CUDA graph + spin-wait)."""
-    out = ["| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end | S3 stages: decode / preprocess / infer+copies / NMS |",
-           "|---|---|---|---|---|---|---|"]
+    out = ["| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end (CPU decode + NMS) | S3 stages: decode / preprocess / infer+copies / NMS | S3-gpu (nvJPEG decode, GPU letterbox + NMS) | S3-gpu stages | S3-hybrid (CPU decode, GPU letterbox + NMS) |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
     for label, prec, var in (("FP32", "fp32", ""), ("FP16", "fp16", ""), ("INT8 entropy", "int8", "entropy"), ("INT8 head FP16", "int8", "headfp16")):
         s3 = sel(df, model=model, backend="trt_python_graph", precision=prec, variant=var, scope="S3")
         st = DASH
@@ -193,9 +200,12 @@ def table6(df, model="yolox_s"):
             st = " / ".join(f"{s3[c].median():.2f}" for c in ("s3_decode_p50_ms", "s3_pre_p50_ms", "s3_infer_p50_ms", "s3_post_p50_ms"))
         out.append(f"| {label} | {f_lat(lat(df, model, 'trt_trtexec', prec, var))} | {f_lat(lat(df, model, 'trt_python_graph', prec, var))} | "
                    f"{f_lat(lat(df, model, 'trt_python', prec, var))} | {f_lat(lat(df, model, 'trt_python', prec, var, scope='S2'))} | "
-                   f"{f_lat(lat(df, model, 'trt_python_graph', prec, var, scope='S3'))} | {st} |")
+                   f"{f_lat(lat(df, model, 'trt_python_graph', prec, var, scope='S3'))} | {st} | "
+                   f"{f_lat(lat(df, model, 'trt_python_graph', prec, var, scope='S3-gpu'))} | {stages(df, model, prec, var, 'S3-gpu')} | "
+                   f"{f_lat(lat(df, model, 'trt_python_graph', prec, var, scope='S3-hybrid'))} |")
     return "\n".join(out) + ("\n\nAll ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (from RAM) + letterbox + H2D + engine + D2H + "
-                             "decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process.")
+                             "decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process. S3-gpu keeps the image on the GPU from nvJPEG decode to "
+                             "NMS (only the JPEG bytes go up and the kept boxes come back); S3-hybrid decodes on the CPU with OpenCV and does the rest on the GPU.")
 
 
 def table7(df, model="lraspp_mnv3"):
@@ -204,7 +214,11 @@ def table7(df, model="lraspp_mnv3"):
     base = acc(df, model, "trt_python", "fp32", "", "mIoU")
     for label, prec, var in (("FP32 (reference)", "fp32", ""), ("FP16", "fp16", ""), ("INT8 entropy, full", "int8", "entropy"),
                              ("INT8 max, full", "int8", "max"), ("INT8, head FP16", "int8", "headfp16"),
-                             ("INT8, squeeze-excite FP16", "int8", "sefp16"), ("INT8, SE + head FP16", "int8", "sehead")):
+                             ("INT8, squeeze-excite FP16", "int8", "sefp16"), ("INT8, SE + head FP16", "int8", "sehead"),
+                             ("INT8, QAT weights, re-quantized (same Q/DQ placement as the rows above)", "int8", "qatw"),
+                             ("INT8, QAT weights, re-quantized, squeeze-excite FP16", "int8", "qatw_sefp16"),
+                             ("INT8, QAT graph as trained (Q/DQ at conv inputs, rest FP32)", "int8", "qat"),
+                             ("INT8, QAT graph as trained, squeeze-excite unquantized", "int8", "qat_sefp")):
         a, f1 = acc(df, model, "trt_python", prec, var, "mIoU"), acc(df, model, "trt_python", prec, var, "mF1")
         L = la.get(f"{model}.{prec}{('_' + var) if var else ''}.b1", {})
         dt = L.get("dtype_counts", {})
@@ -212,7 +226,13 @@ def table7(df, model="lraspp_mnv3"):
         out.append(f"| {label} | {f_acc(a, 2)} | {f_acc(f1, 2)} | {d} | {f_lat(lat(df, model, 'trt_trtexec', prec, var))} | "
                    f"{('%.1f%%' % L['reformat_time_pct']) if 'reformat_time_pct' in L else DASH} | "
                    + (f"{dt.get('Int8', 0)} / {dt.get('Half', 0)} / {dt.get('Float', 0)} |" if L else f"{DASH} |"))
-    return "\n".join(out)
+    foot = ["QAT = 3 epochs of self-distillation from the FP32 model on VOC JPEGs outside the validation set (no labels used); "
+            "validation mIoU was only used for reporting."]
+    a0, a1 = acc(df, model, "ort_trt", "int8", "entropy", "mIoU"), acc(df, model, "ort_trt", "int8", "entropy_noopt", "mIoU")
+    if a1 is not None:
+        foot.append(f"ORT TensorRT EP on the INT8 entropy file: mIoU {f_acc(a0, 2)} with ORT defaults, {f_acc(a1, 2)} with ORT graph "
+                    f"optimization disabled (S1 p50 {f_lat(lat(df, model, 'ort_trt', 'int8', 'entropy_noopt'))} ms); see Known issues.")
+    return "\n".join(out) + "\n\n" + " ".join(foot)
 
 def table0(df):
     """Headline: one row per step of the optimisation path."""

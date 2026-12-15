@@ -23,6 +23,7 @@ GPU rows: scope S1 (model compute, tensors on device), median of 3 fresh-process
 | TensorRT 10 (trtexec) `10.16.1` | 2.27 (2.27–2.27) | 0.94 (0.94–0.94) | 0.73 (0.73–0.73) | 0.81 (0.81–0.81) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | — | 42.3 / 20.0 / 10.2 |
 | TensorRT 10 (python, CUDA graph + spin-wait) `10.16.1.11` | 2.27 (2.27–2.28) | 0.94 (0.94–0.94) | 0.73 (0.73–0.73) | 0.81 (0.81–0.81) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 239 | 42.3 / 20.0 / 10.2 |
 | TensorRT 10 (python, plain enqueue) `10.16.1.11` | 2.60 (2.57–2.63) | 1.33 (1.33–1.85) | 1.78 (1.76–2.99) | 1.98 (1.93–2.00) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 239 | 42.3 / 20.0 / 10.2 |
+| TensorRT 11 (trtexec) `11.5.0` | 2.28 (2.27–2.28) | 0.91 (0.91–0.91) | 0.64 (0.64–0.64) | 0.75 (0.75–0.75) | — → — → — | — | 125.6 / 45.6 / 18.9 |
 | ORT TensorRT EP `1.32.0` | 2.58 (2.56–2.59) | 1.81 (1.81–1.81) | 1.66 (1.64–1.68) | 1.79 (1.76–1.87) | 40.5 / 59.3 → 40.5 / 59.3 → 39.7 / 58.7 | 263 | 34.3 / 34.3 / 17.5 |
 | ORT CUDA EP `1.32.0` | 3.85 (3.78–3.90) | 4.41 (4.39–4.41) | 7.59 (7.53–7.63) | 6.86 (6.84–6.88) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 251 | 34.3 / 17.2 / 17.5 |
 | ORT CPU EP `1.32.0` | 52.45 (51.82–52.70) | N/A | 87.00 (86.72–87.52) | N/A | 40.5 / 59.3 → N/A → 37.2 / 56.0 | RSS 202 | 34.3 / — / 9.1 |
@@ -74,6 +75,7 @@ AI Hub statistic: minimum over the on-device runs of one job (`estimated_inferen
 | TensorRT 10 (trtexec) `10.16.1` | 1.00 (0.99–1.00) | 0.59 (0.59–0.59) | 0.81 (0.81–0.81) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | — | 14.1 / 7.6 / 5.6 |
 | TensorRT 10 (python, CUDA graph + spin-wait) `10.16.1.11` | 1.00 (1.00–1.00) | 0.60 (0.60–0.61) | 0.81 (0.81–0.81) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | 235 | 14.1 / 7.6 / 5.6 |
 | TensorRT 10 (python, plain enqueue) `10.16.1.11` | 1.53 (1.53–2.41) | 1.01 (0.92–1.23) | 2.13 (2.08–2.16) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | 235 | 14.1 / 7.6 / 5.6 |
+| TensorRT 11 (trtexec) `11.5.0` | 1.02 (1.02–1.02) | 0.60 (0.60–0.60) | 0.66 (0.66–0.66) | — → — → — | — | 82.3 / 77.7 / 85.5 |
 | ORT TensorRT EP `1.32.0` | 1.30 (1.29–1.31) | 1.06 (0.94–1.26) | 11.16 (11.16–11.16)* | 69.1 / 80.4 → 69.1 / 80.4 → 0.0 / 0.1 | 257 | 12.3 / 12.3 / 6.5 |
 | ORT CUDA EP `1.32.0` | 2.67 (2.64–2.73) | 2.63 (2.62–2.65) | 10.10 (10.01–10.20)* | 69.1 / 80.4 → 69.1 / 80.4 → 58.9 / 72.2 | 247 | 12.3 / 6.2 / 6.5 |
 | ORT CPU EP `1.32.0` | 14.09 (14.05–14.40) | N/A | 32.15 (31.97–32.16) | 69.1 / 80.4 → N/A → 44.8 / 59.1 | RSS 185 | 12.3 / — / 3.6 |
@@ -82,14 +84,14 @@ Latency = scope S1 (model compute, device-resident tensors), batch 1, ms: median
 
 ## Table 6: measurement scopes, YOLOX-s, TensorRT 10, batch 1
 
-| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end | S3 stages: decode / preprocess / infer+copies / NMS |
-|---|---|---|---|---|---|---|
-| FP32 | 2.27 (2.27–2.27) | 2.27 (2.27–2.28) | 2.60 (2.57–2.63) | 3.18 (3.12–3.65) | 5.60 (5.59–5.63) | 1.25 / 0.48 / 2.89 / 0.84 |
-| FP16 | 0.94 (0.94–0.94) | 0.94 (0.94–0.94) | 1.33 (1.33–1.85) | 2.36 (2.35–2.37) | 4.51 (4.43–4.55) | 1.28 / 0.51 / 1.74 / 0.90 |
-| INT8 entropy | 0.73 (0.73–0.73) | 0.73 (0.73–0.73) | 1.78 (1.76–2.99) | 2.28 (2.26–2.31) | 4.24 (4.00–4.29) | 1.26 / 0.51 / 1.49 / 0.90 |
-| INT8 head FP16 | 0.81 (0.81–0.81) | 0.81 (0.81–0.81) | 1.98 (1.93–2.00) | 2.52 (2.51–2.53) | 4.21 (4.12–4.39) | 1.25 / 0.47 / 1.58 / 0.82 |
+| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end (CPU decode + NMS) | S3 stages: decode / preprocess / infer+copies / NMS | S3-gpu (nvJPEG decode, GPU letterbox + NMS) | S3-gpu stages | S3-hybrid (CPU decode, GPU letterbox + NMS) |
+|---|---|---|---|---|---|---|---|---|---|
+| FP32 | 2.27 (2.27–2.27) | 2.27 (2.27–2.28) | 2.60 (2.57–2.63) | 3.18 (3.12–3.65) | 5.60 (5.59–5.63) | 1.25 / 0.48 / 2.89 / 0.84 | 4.81 (4.68–4.89) | 1.24 / 0.13 / 2.27 / 1.29 | 4.96 (4.72–4.98) |
+| FP16 | 0.94 (0.94–0.94) | 0.94 (0.94–0.94) | 1.33 (1.33–1.85) | 2.36 (2.35–2.37) | 4.51 (4.43–4.55) | 1.28 / 0.51 / 1.74 / 0.90 | 3.45 (3.25–3.48) | 1.22 / 0.12 / 1.04 / 0.94 | 3.55 (3.52–3.59)* |
+| INT8 entropy | 0.73 (0.73–0.73) | 0.73 (0.73–0.73) | 1.78 (1.76–2.99) | 2.28 (2.26–2.31) | 4.24 (4.00–4.29) | 1.26 / 0.51 / 1.49 / 0.90 | 3.31 (3.26–3.39) | 1.24 / 0.12 / 0.89 / 0.93 | 3.17 (3.16–3.29) |
+| INT8 head FP16 | 0.81 (0.81–0.81) | 0.81 (0.81–0.81) | 1.98 (1.93–2.00) | 2.52 (2.51–2.53) | 4.21 (4.12–4.39) | 1.25 / 0.47 / 1.58 / 0.82 | 3.45 (3.24–3.59) | 1.28 / 0.14 / 0.99 / 1.27 | 3.34 (3.27–3.67) |
 
-All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (from RAM) + letterbox + H2D + engine + D2H + decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process.
+All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (from RAM) + letterbox + H2D + engine + D2H + decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process. S3-gpu keeps the image on the GPU from nvJPEG decode to NMS (only the JPEG bytes go up and the kept boxes come back); S3-hybrid decodes on the CPU with OpenCV and does the rest on the GPU.
 
 ## Table 7: INT8 ablations, LRASPP-MobileNetV3-Large, TensorRT 10, batch 1
 
@@ -102,3 +104,9 @@ All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (fro
 | INT8, head FP16 | 64.69 | 77.14 | -4.41 | 0.81 (0.81–0.81) | 38.7% | 124 / 93 / 1 |
 | INT8, squeeze-excite FP16 | 66.27 | 78.26 | -2.83 | 0.75 (0.75–0.75) | 32.9% | 73 / 147 / 1 |
 | INT8, SE + head FP16 | 66.00 | 78.04 | -3.10 | 0.75 (0.75–0.75) | 31.9% | 68 / 154 / 1 |
+| INT8, QAT weights, re-quantized (same Q/DQ placement as the rows above) | 66.26 | 78.48 | -2.85 | 0.81 (0.81–0.81) | 38.9% | 135 / 80 / 1 |
+| INT8, QAT weights, re-quantized, squeeze-excite FP16 | 67.04 | 78.98 | -2.07 | 0.75 (0.75–0.75) | 33.2% | 73 / 147 / 1 |
+| INT8, QAT graph as trained (Q/DQ at conv inputs, rest FP32) | 68.43 | 79.96 | -0.68 | 1.33 (1.33–1.33) | 30.1% | 89 / 0 / 117 |
+| INT8, QAT graph as trained, squeeze-excite unquantized | 68.46 | 79.92 | -0.64 | 1.42 (1.42–1.42) | 32.5% | 74 / 0 / 150 |
+
+QAT = 3 epochs of self-distillation from the FP32 model on VOC JPEGs outside the validation set (no labels used); validation mIoU was only used for reporting. ORT TensorRT EP on the INT8 entropy file: mIoU 0.04 with ORT defaults, 64.99 with ORT graph optimization disabled (S1 p50 1.41 (0.98–1.43) ms); see Known issues.

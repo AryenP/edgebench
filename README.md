@@ -39,12 +39,20 @@ GPU rows: scope S1 (model compute, tensors on device), median of 3 fresh-process
    strided slices of the Focus stem dominating. Replacing Focus with an exactly equivalent 2×2
    stride-2 convolution (max output difference 0.0) cut Galaxy S25 latency from 9.3 ms to
    3.1 ms (float) and from 5.5 ms to 0.98 ms (8-bit).
-4. **On a depthwise model, fewer INT8 layers is faster.** For LRASPP-MobileNetV3 the full INT8
-   engine is slower than FP16 and loses 4.2 mIoU; leaving squeeze-excite blocks in FP16 is both
-   faster and more accurate (Table 7).
+4. **On a depthwise model, fewer INT8 layers is faster, and training does not rescue INT8.**
+   For LRASPP-MobileNetV3 the full INT8 engine is slower than FP16 and loses 4.2 mIoU; leaving
+   squeeze-excite blocks in FP16 is both faster and more accurate. Quantization-aware training
+   brings the loss down to 0.7 mIoU, but only with a Q/DQ layout that TensorRT runs slower than
+   FP32; at the fast layout it recovers about one point. FP16 stays the best row (Table 7).
 5. **How you call the engine matters as much as its precision.** The same engine measured from
    a plain Python loop vs with CUDA graphs and spin-wait differs by more than the FP16→INT8
-   gap (Table 6). End to end, the network is under half of the per-image time.
+   gap (Table 6). End to end, the network is under half of the per-image time; moving JPEG
+   decode, letterbox and NMS onto the GPU takes FP16 end to end from 4.5 ms to 3.5 ms with the
+   same mAP.
+6. **A "wrong output" bug was ONNX Runtime rewriting the model.** The quantized segmentation
+   model scored mIoU 0.0 on ONNX Runtime's TensorRT provider. Cause: ORT's graph optimizer adds
+   46 bias-dequantize nodes that TensorRT's parser rejects, which splits the model into 47
+   subgraphs. With the optimizer off the whole model runs on TensorRT and scores 65.0.
 
 ## Results
 
@@ -60,6 +68,7 @@ written by `make report` from [`results/results.csv`](results/results.csv); the 
 | TensorRT 10 (trtexec) `10.16.1` | 2.27 (2.27–2.27) | 0.94 (0.94–0.94) | 0.73 (0.73–0.73) | 0.81 (0.81–0.81) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | — | 42.3 / 20.0 / 10.2 |
 | TensorRT 10 (python, CUDA graph + spin-wait) `10.16.1.11` | 2.27 (2.27–2.28) | 0.94 (0.94–0.94) | 0.73 (0.73–0.73) | 0.81 (0.81–0.81) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 239 | 42.3 / 20.0 / 10.2 |
 | TensorRT 10 (python, plain enqueue) `10.16.1.11` | 2.60 (2.57–2.63) | 1.33 (1.33–1.85) | 1.78 (1.76–2.99) | 1.98 (1.93–2.00) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 239 | 42.3 / 20.0 / 10.2 |
+| TensorRT 11 (trtexec) `11.5.0` | 2.28 (2.27–2.28) | 0.91 (0.91–0.91) | 0.64 (0.64–0.64) | 0.75 (0.75–0.75) | — → — → — | — | 125.6 / 45.6 / 18.9 |
 | ORT TensorRT EP `1.32.0` | 2.58 (2.56–2.59) | 1.81 (1.81–1.81) | 1.66 (1.64–1.68) | 1.79 (1.76–1.87) | 40.5 / 59.3 → 40.5 / 59.3 → 39.7 / 58.7 | 263 | 34.3 / 34.3 / 17.5 |
 | ORT CUDA EP `1.32.0` | 3.85 (3.78–3.90) | 4.41 (4.39–4.41) | 7.59 (7.53–7.63) | 6.86 (6.84–6.88) | 40.5 / 59.3 → 40.5 / 59.3 → 39.8 / 58.8 | 251 | 34.3 / 17.2 / 17.5 |
 | ORT CPU EP `1.32.0` | 52.45 (51.82–52.70) | N/A | 87.00 (86.72–87.52) | N/A | 40.5 / 59.3 → N/A → 37.2 / 56.0 | RSS 202 | 34.3 / — / 9.1 |
@@ -118,6 +127,18 @@ AI Hub statistic: minimum over the on-device runs of one job (`estimated_inferen
 convolution. The "Qualcomm published" column is taken from Qualcomm's model card as an outside
 reference; it was not measured here.
 
+**Why the stock export is so slow here, and what Qualcomm's own recipe does.** The rows above
+compile a channels-first (NCHW) ONNX file. Qualcomm's recipe for this model adds
+`--force_channel_last_input`, which removes most of the Focus cost on its own. A follow-up test
+on Qualcomm's own YOLOX-s and YOLOX-m with their recipe (72 profile jobs: stock vs Focus→conv,
+float and w8a8, Galaxy S25 / S24 / S23, 3 jobs per cell;
+[`results/raw/qc_focus_matrix.json`](results/raw/qc_focus_matrix.json),
+`edgebench/hub/qc_focus_matrix.py`) found the conv form faster in all 12 cells, but by much
+less: 9 to 10% for float YOLOX-s on S25 and S24, and 1.4 to 3.7% in the other ten cells. So
+there are two fixes for the slow stock export: channel-last input (most of the gain) or the
+conv stem (all of it, and independent of input layout). Reported upstream as
+[qualcomm/ai-hub-models#386](https://github.com/qualcomm/ai-hub-models/issues/386).
+
 ### Table 5 — LRASPP-MobileNetV3-Large (segmentation), batch 1, RTX 4070
 <!-- BEGIN:table5 -->
 | Backend | FP32 (TF32) | FP16 | INT8 (entropy) | mIoU / mF1: FP32 → FP16 → INT8 | GPU mem MB (FP16) | Artifact MB FP32 / FP16 / INT8 |
@@ -126,6 +147,7 @@ reference; it was not measured here.
 | TensorRT 10 (trtexec) `10.16.1` | 1.00 (0.99–1.00) | 0.59 (0.59–0.59) | 0.81 (0.81–0.81) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | — | 14.1 / 7.6 / 5.6 |
 | TensorRT 10 (python, CUDA graph + spin-wait) `10.16.1.11` | 1.00 (1.00–1.00) | 0.60 (0.60–0.61) | 0.81 (0.81–0.81) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | 235 | 14.1 / 7.6 / 5.6 |
 | TensorRT 10 (python, plain enqueue) `10.16.1.11` | 1.53 (1.53–2.41) | 1.01 (0.92–1.23) | 2.13 (2.08–2.16) | 69.1 / 80.4 → 69.1 / 80.4 → 64.9 / 77.3 | 235 | 14.1 / 7.6 / 5.6 |
+| TensorRT 11 (trtexec) `11.5.0` | 1.02 (1.02–1.02) | 0.60 (0.60–0.60) | 0.66 (0.66–0.66) | — → — → — | — | 82.3 / 77.7 / 85.5 |
 | ORT TensorRT EP `1.32.0` | 1.30 (1.29–1.31) | 1.06 (0.94–1.26) | 11.16 (11.16–11.16)* | 69.1 / 80.4 → 69.1 / 80.4 → 0.0 / 0.1 | 257 | 12.3 / 12.3 / 6.5 |
 | ORT CUDA EP `1.32.0` | 2.67 (2.64–2.73) | 2.63 (2.62–2.65) | 10.10 (10.01–10.20)* | 69.1 / 80.4 → 69.1 / 80.4 → 58.9 / 72.2 | 247 | 12.3 / 6.2 / 6.5 |
 | ORT CPU EP `1.32.0` | 14.09 (14.05–14.40) | N/A | 32.15 (31.97–32.16) | 69.1 / 80.4 → N/A → 44.8 / 59.1 | RSS 185 | 12.3 / — / 3.6 |
@@ -135,14 +157,14 @@ Latency = scope S1 (model compute, device-resident tensors), batch 1, ms: median
 
 ### Table 6 — measurement scopes
 <!-- BEGIN:table6 -->
-| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end | S3 stages: decode / preprocess / infer+copies / NMS |
-|---|---|---|---|---|---|---|
-| FP32 | 2.27 (2.27–2.27) | 2.27 (2.27–2.28) | 2.60 (2.57–2.63) | 3.18 (3.12–3.65) | 5.60 (5.59–5.63) | 1.25 / 0.48 / 2.89 / 0.84 |
-| FP16 | 0.94 (0.94–0.94) | 0.94 (0.94–0.94) | 1.33 (1.33–1.85) | 2.36 (2.35–2.37) | 4.51 (4.43–4.55) | 1.28 / 0.51 / 1.74 / 0.90 |
-| INT8 entropy | 0.73 (0.73–0.73) | 0.73 (0.73–0.73) | 1.78 (1.76–2.99) | 2.28 (2.26–2.31) | 4.24 (4.00–4.29) | 1.26 / 0.51 / 1.49 / 0.90 |
-| INT8 head FP16 | 0.81 (0.81–0.81) | 0.81 (0.81–0.81) | 1.98 (1.93–2.00) | 2.52 (2.51–2.53) | 4.21 (4.12–4.39) | 1.25 / 0.47 / 1.58 / 0.82 |
+| Precision | S1 compute (trtexec) | S1 compute (python, CUDA graph) | S1 (python, plain enqueue) | S2 = S1 + H2D/D2H (plain enqueue) | S3 end-to-end (CPU decode + NMS) | S3 stages: decode / preprocess / infer+copies / NMS | S3-gpu (nvJPEG decode, GPU letterbox + NMS) | S3-gpu stages | S3-hybrid (CPU decode, GPU letterbox + NMS) |
+|---|---|---|---|---|---|---|---|---|---|
+| FP32 | 2.27 (2.27–2.27) | 2.27 (2.27–2.28) | 2.60 (2.57–2.63) | 3.18 (3.12–3.65) | 5.60 (5.59–5.63) | 1.25 / 0.48 / 2.89 / 0.84 | 4.81 (4.68–4.89) | 1.24 / 0.13 / 2.27 / 1.29 | 4.96 (4.72–4.98) |
+| FP16 | 0.94 (0.94–0.94) | 0.94 (0.94–0.94) | 1.33 (1.33–1.85) | 2.36 (2.35–2.37) | 4.51 (4.43–4.55) | 1.28 / 0.51 / 1.74 / 0.90 | 3.45 (3.25–3.48) | 1.22 / 0.12 / 1.04 / 0.94 | 3.55 (3.52–3.59)* |
+| INT8 entropy | 0.73 (0.73–0.73) | 0.73 (0.73–0.73) | 1.78 (1.76–2.99) | 2.28 (2.26–2.31) | 4.24 (4.00–4.29) | 1.26 / 0.51 / 1.49 / 0.90 | 3.31 (3.26–3.39) | 1.24 / 0.12 / 0.89 / 0.93 | 3.17 (3.16–3.29) |
+| INT8 head FP16 | 0.81 (0.81–0.81) | 0.81 (0.81–0.81) | 1.98 (1.93–2.00) | 2.52 (2.51–2.53) | 4.21 (4.12–4.39) | 1.25 / 0.47 / 1.58 / 0.82 | 3.45 (3.24–3.59) | 1.28 / 0.14 / 0.99 / 1.27 | 3.34 (3.27–3.67) |
 
-All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (from RAM) + letterbox + H2D + engine + D2H + decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process.
+All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (from RAM) + letterbox + H2D + engine + D2H + decode/NMS at conf 0.25, single host thread, 1,000 COCO images per process. S3-gpu keeps the image on the GPU from nvJPEG decode to NMS (only the JPEG bytes go up and the kept boxes come back); S3-hybrid decodes on the CPU with OpenCV and does the rest on the GPU.
 <!-- END:table6 -->
 
 ### Table 7 — segmentation INT8 ablations
@@ -156,6 +178,12 @@ All ms, batch 1, median of 3 per-process p50s (min–max). S3 = JPEG decode (fro
 | INT8, head FP16 | 64.69 | 77.14 | -4.41 | 0.81 (0.81–0.81) | 38.7% | 124 / 93 / 1 |
 | INT8, squeeze-excite FP16 | 66.27 | 78.26 | -2.83 | 0.75 (0.75–0.75) | 32.9% | 73 / 147 / 1 |
 | INT8, SE + head FP16 | 66.00 | 78.04 | -3.10 | 0.75 (0.75–0.75) | 31.9% | 68 / 154 / 1 |
+| INT8, QAT weights, re-quantized (same Q/DQ placement as the rows above) | 66.26 | 78.48 | -2.85 | 0.81 (0.81–0.81) | 38.9% | 135 / 80 / 1 |
+| INT8, QAT weights, re-quantized, squeeze-excite FP16 | 67.04 | 78.98 | -2.07 | 0.75 (0.75–0.75) | 33.2% | 73 / 147 / 1 |
+| INT8, QAT graph as trained (Q/DQ at conv inputs, rest FP32) | 68.43 | 79.96 | -0.68 | 1.33 (1.33–1.33) | 30.1% | 89 / 0 / 117 |
+| INT8, QAT graph as trained, squeeze-excite unquantized | 68.46 | 79.92 | -0.64 | 1.42 (1.42–1.42) | 32.5% | 74 / 0 / 150 |
+
+QAT = 3 epochs of self-distillation from the FP32 model on VOC JPEGs outside the validation set (no labels used); validation mIoU was only used for reporting. ORT TensorRT EP on the INT8 entropy file: mIoU 0.04 with ORT defaults, 64.99 with ORT graph optimization disabled (S1 p50 1.41 (0.98–1.43) ms); see Known issues.
 <!-- END:table7 -->
 
 ## Qualcomm AI Hub jobs
@@ -182,9 +210,18 @@ inference job IDs are in [`results/raw/hub_jobs.csv`](results/raw/hub_jobs.csv).
 
 ## Known issues (reported, not hidden)
 
-- **ONNX Runtime TensorRT EP + quantized LRASPP gives wrong output** (mIoU 0.0, Table 5). The
-  same Q/DQ file is correct in native TensorRT and in the CUDA EP. The number is left in the
-  table as measured and excluded from every conclusion; root cause not yet found.
+- **ONNX Runtime TensorRT EP + quantized LRASPP gives wrong output with ORT defaults** (mIoU
+  0.0, Table 5). Root cause, from `scripts/debug_ort_trt_seg.py` and `debug_ort_trt_seg2.py`
+  (evidence in `results/env/ort_trt_lraspp_debug.json`): the ONNX file has no bias Q/DQ nodes,
+  but ORT's own graph optimizer (level "basic" and above) inserts 46 int32
+  `<conv>_bias_dq` DequantizeLinear nodes before the TensorRT EP sees the graph. TensorRT's
+  parser rejects them ("only activation datatypes allowed as input to this layer"), they fall
+  back to the CPU EP, and the model is cut into 47 TensorRT subgraphs with 138 host copies whose
+  combined output is NaN. With CPU fallback disabled the session refuses to start, which is
+  how the harness caught it. Workaround: `graph_optimization_level = ORT_DISABLE_ALL`
+  (`EDGEBENCH_ORT_DISABLE_OPT=1` in this harness). The whole graph then runs on TensorRT and
+  scores mIoU 64.99 on the full validation set, against 64.90 for native TensorRT (footnote of
+  Table 7). The 0.0 stays in Table 5 because it is what the default configuration produces.
 - **ONNX Runtime CUDA EP and CPU EP are slower in INT8 than in FP32.** Neither has fused
   integer kernels for these graphs, so Q/DQ pairs are executed as extra work. This is expected
   behaviour for Q/DQ models outside TensorRT, and is why the INT8 columns for those providers
@@ -192,7 +229,12 @@ inference job IDs are in [`results/raw/hub_jobs.csv`](results/raw/hub_jobs.csv).
 - **Plain-enqueue Python timings are noisy at batch 1** (sub-millisecond engines, host wake-up
   jitter). Their spread is printed; the CUDA-graph rows are the stable ones.
 - GPU clocks were not locked; drift is logged per run and filtered (see METHOD).
-- TensorRT 11 was not run.
+- **TensorRT 11 engine files are larger for some precisions** (FP32 YOLOX-s: 126 MB vs 42 MB on
+  TensorRT 10, and FP16 LRASPP 78 MB vs 8 MB, from the same ONNX files; artifact columns of
+  Tables 1 and 5). The build log reports 130 MB of weights memory for a
+  36 MB model, so the builder chose tactics that store expanded weights; `--noTF32` on the
+  same file gives a 44 MB engine. Latency is in Tables 1 and 5; accuracy was not re-measured
+  on TensorRT 11 engines.
 
 ## Layout
 

@@ -1,0 +1,31 @@
+Waiting for inference job (jp1re3on5) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jgdjo066g) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (j5wjqxyzg) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jg96w8oqg) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jp1re3ok5) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jp4zv8eqg) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (j5mj349y5) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jpvjv4m7p) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jgjje1y7g) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jgz1rwyzp) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (j5wjqxzzg) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jgkj3dkyp) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (j5qj3wd7g) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jpvjv4n7p) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jgjje187g) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jprze9mv5) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jp22ljqxp) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jp0nlk825) completion. Type Ctrl+C to stop waiting at any time.
+Waiting for inference job (jp8lz8dzg) completion. Type Ctrl+C to stop waiting at any time.
+yolox_s float S25: stock 3.784 (3.783-3.801)  conv 3.449 (3.442-3.454)  -8.9%
+yolox_s float S24: stock 4.915 (4.903-4.918)  conv 4.439 (4.426-4.452)  -9.7%
+yolox_s float S23: stock 6.105 (6.096-6.108)  conv 6.015 (6.015-6.020)  -1.5%
+yolox_s w8a8 S25: stock 1.149 (1.146-1.152)  conv 1.114 (1.110-1.114)  -3.0%
+yolox_s w8a8 S24: stock 1.579 (1.579-1.580)  conv 1.542 (1.531-1.546)  -2.3%
+yolox_s w8a8 S23: stock 2.348 (2.342-2.348)  conv 2.299 (2.286-2.303)  -2.1%
+yolox_m float S25: stock 7.509 (7.508-7.532)  conv 7.331 (7.322-7.354)  -2.4%
+yolox_m float S24: stock 9.807 (9.793-9.811)  conv 9.496 (9.483-9.501)  -3.2%
+yolox_m float S23: stock 13.094 (13.081-13.169)  conv 12.614 (12.567-12.660)  -3.7%
+yolox_m w8a8 S25: stock 2.282 (2.264-2.284)  conv 2.246 (2.244-2.246)  -1.6%
+yolox_m w8a8 S24: stock 2.957 (2.947-2.959)  conv 2.916 (2.906-2.917)  -1.4%
+yolox_m w8a8 S23: stock 4.234 (4.229-4.281)  conv 4.175 (4.170-4.184)  -1.4%

@@ -1,0 +1,1 @@
+qat_sefp built from artifacts/lraspp_mnv3.int8_qat_sefp.onnx (fp32rest)

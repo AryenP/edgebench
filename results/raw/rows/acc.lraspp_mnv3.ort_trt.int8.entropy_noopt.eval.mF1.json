@@ -1,0 +1,16 @@
+{
+ "model": "lraspp_mnv3",
+ "backend": "ort_trt",
+ "backend_version": "1.32.0",
+ "precision": "int8",
+ "variant": "entropy_noopt",
+ "batch": 1,
+ "scope": "accuracy",
+ "device": "RTX 4070",
+ "eval_n": 1449,
+ "split": "voc2012_val",
+ "timestamp": "2026-12-15T00:29:39+0000",
+ "notes": "ort_graph_optimization=disabled",
+ "metric": "mF1",
+ "metric_value": 0.77398811563967
+}

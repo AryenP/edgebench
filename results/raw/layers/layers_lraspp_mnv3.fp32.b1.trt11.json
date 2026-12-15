@@ -1,0 +1,4780 @@
+{"Layers": [{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.0/backbone.0.0/Conv",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "input",
+    "Location": "Device",
+    "Dimensions": [1,3,520,520],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.0/backbone.0.0/Conv",
+    "Location": "Device",
+    "Dimensions": [1,3,520,520],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x00000000000003ea",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.0/backbone.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.0/backbone.0.0/Conv",
+    "Location": "Device",
+    "Dimensions": [1,3,520,520],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.0/backbone.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,16,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 16,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 432},
+  "Bias": {"Type": "Float", "Count": 16},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x16x32_stage1_warpsize4x1x1_g1_tensor16x8x8_alignc8",
+  "TacticValue": "0x96467934a22da27d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.0/backbone.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl2_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.0/backbone.0.0/Conv_output_0",
+    "Dimensions": [1,16,260,260],
+    "Strides": [1081600,1,4160,16],
+    "StrideOrder": [3,0,2,1],
+    "Datatype": "Float",
+    "Format": "(NHWC4) Channel major format where channel % 4 == 0"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl2",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0",
+    "Dimensions": [1,16,260,260],
+    "Strides": [1081600,1,4160,16],
+    "StrideOrder": [3,0,2,1],
+    "Datatype": "Float",
+    "Format": "(NHWC4) Channel major format where channel % 4 == 0"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xd706f2a8b8e586ab5a11588b04ea1f47",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.0/backbone.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.1/block/block.0/block.0.0/Conv + /m/backbone/backbone.1/block/block.0/block.0.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,16,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.1/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,16,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 16,
+  "Groups": 16,
+  "Weights": {"Type": "Float", "Count": 144},
+  "Bias": {"Type": "Float", "Count": 16},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_convolution_trt_depthwiseFP32NHWC4_fp32nhwcx4_fp32nhwcx4_fp32kcrs",
+  "TacticValue": "0x2cac8ad6921b6398",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.1/block/block.0/block.0.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.1/block/block.0/block.0.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.1/block/block.1/block.1.0/Conv + /m/backbone/backbone.1/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.1/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,16,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.0/backbone.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,16,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.1/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,16,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 16,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 256},
+  "Bias": {"Type": "Float", "Count": 16},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x16x32_stage1_warpsize4x1x1_g1_tensor16x8x8",
+  "TacticValue": "0xae48d3ccfe1edfcd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.1/block/block.1/block.1.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.1/Add]"
+},{
+  "Name": "/m/backbone/backbone.2/block/block.0/block.0.0/Conv + /m/backbone/backbone.2/block/block.0/block.0.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.1/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,16,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.2/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1024},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8_aligna4",
+  "TacticValue": "0x570667f2a28165a0",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.2/block/block.0/block.0.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.2/block/block.0/block.0.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.2/block/block.1/block.1.0/Conv + /m/backbone/backbone.2/block/block.1/block.1.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.2/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,260,260],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.2/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 64,
+  "Weights": {"Type": "Float", "Count": 576},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_convolution_trt_depthwiseFP32NHWC4_fp32nhwcx4_fp32nhwcx4_fp32kcrs",
+  "TacticValue": "0x2cac8ad6921b6398",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.2/block/block.1/block.1.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.2/block/block.1/block.1.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.2/block/block.2/block.2.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.2/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.2/block/block.2/block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 24,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1536},
+  "Bias": {"Type": "Float", "Count": 24},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x8",
+  "TacticValue": "0xb33296dda7141c64",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.2/block/block.2/block.2.0/Conv]"
+},{
+  "Name": "/m/backbone/backbone.3/block/block.0/block.0.0/Conv + /m/backbone/backbone.3/block/block.0/block.0.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.2/block/block.2/block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.3/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 72,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1728},
+  "Bias": {"Type": "Float", "Count": 72},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x8",
+  "TacticValue": "0x9cb304e2edbc1221",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.3/block/block.0/block.0.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.3/block/block.0/block.0.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.3/block/block.1/block.1.0/Conv + /m/backbone/backbone.3/block/block.1/block.1.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.3/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.3/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 72,
+  "Groups": 72,
+  "Weights": {"Type": "Float", "Count": 648},
+  "Bias": {"Type": "Float", "Count": 72},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_convolution_trt_depthwiseFP32NHWC4_fp32nhwcx4_fp32nhwcx4_fp32kcrs",
+  "TacticValue": "0x2cac8ad6921b6398",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.3/block/block.1/block.1.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.3/block/block.1/block.1.2/Relu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.3/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.2/block/block.2/block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to /m/backbone/backbone.3/block/block.2/block.2.0/Conv + /m/backbone/backbone.3/Add",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.3/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 24,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1728},
+  "Bias": {"Type": "Float", "Count": 24},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x32x8_stage1_warpsize2x2x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xe5e256a48aae2e77",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.3/block/block.2/block.2.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.3/Add]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.3/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.4/block/block.0/block.0.0/Conv + /m/backbone/backbone.4/block/block.0/block.0.2/Relu",
+    "Location": "Device",
+    "Dimensions": [1,24,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 72,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1728},
+  "Bias": {"Type": "Float", "Count": 72},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_alignc4",
+  "TacticValue": "0x440241d9c93d605d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.4/block/block.0/block.0.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.4/block/block.0/block.0.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.4/block/block.1/block.1.0/Conv + /m/backbone/backbone.4/block/block.1/block.1.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,130,130],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [5,5],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [2,2],
+  "PostPadding": [2,2],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 72,
+  "Groups": 72,
+  "Weights": {"Type": "Float", "Count": 1800},
+  "Bias": {"Type": "Float", "Count": 72},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x10x8_threadsize2x2_r5s5_u2v2_xcorr_zerobeta",
+  "TacticValue": "0x64127c7a764bd12f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.4/block/block.1/block.1.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.4/block/block.1/block.1.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.4/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [65,65],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.4/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "/m/backbone/backbone.4/block/block.2/fc1/Conv + /m/backbone/backbone.4/block/block.2/activation/Relu",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,24,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 24,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1728},
+  "Bias": {"Type": "Float", "Count": 24},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param32x4x1_strided_unit_stride",
+  "TacticValue": "0x000000000002063f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.4/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.4/block/block.2/activation/Relu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.4/block/block.2/fc2/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,24,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.4/block/block.2/fc2/Conv",
+    "Location": "Device",
+    "Dimensions": [1,24,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.4/block/block.2/fc2/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.4/block/block.2/fc2/Conv",
+    "Location": "Device",
+    "Dimensions": [1,24,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 72,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 1728},
+  "Bias": {"Type": "Float", "Count": 72},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x32_sliced1x4_ldg4_relu_exp_interior_nhwc_tn_v1",
+  "TacticValue": "0xc7feb33970feefa7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.4/block/block.2/fc2/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.4/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.4/block/block.2/Mul))",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.4/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.4/block/block.2/Mul))",
+    "Location": "Device",
+    "Dimensions": [1,72,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl21_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.4/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.4/block/block.2/Mul))",
+    "Dimensions": [1,72,1,1],
+    "Strides": [72,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "/m/backbone/backbone.4/block/block.1/block.1.2/Relu_output_0",
+    "Dimensions": [1,72,65,65],
+    "Strides": [304200,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl21",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/Mul_output_0",
+    "Dimensions": [1,72,65,65],
+    "Strides": [304200,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0xfe9f3ad1a9222fdf4fe1d37164623416",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.4/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.4/block/block.2/Mul]"
+},{
+  "Name": "/m/backbone/backbone.4/block/block.3/block.3.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,72,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 40,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2880},
+  "Bias": {"Type": "Float", "Count": 40},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x1fc87d7eb370bb7a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.4/block/block.3/block.3.0/Conv]"
+},{
+  "Name": "/m/backbone/backbone.5/block/block.0/block.0.0/Conv + /m/backbone/backbone.5/block/block.0/block.0.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 120,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 4800},
+  "Bias": {"Type": "Float", "Count": 120},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "ampere_scudnn_128x128_relu_interior_nn_v1",
+  "TacticValue": "0xa8ef60e712f8ad24",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.5/block/block.0/block.0.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.5/block/block.0/block.0.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.5/block/block.1/block.1.0/Conv + /m/backbone/backbone.5/block/block.1/block.1.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [5,5],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [2,2],
+  "PostPadding": [2,2],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 120,
+  "Groups": 120,
+  "Weights": {"Type": "Float", "Count": 3000},
+  "Bias": {"Type": "Float", "Count": 120},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x40x8_threadsize4x4_r5s5_u1v1_xcorr_zerobeta",
+  "TacticValue": "0xf13abf266a9216f5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.5/block/block.1/block.1.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.5/block/block.1/block.1.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.5/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [65,65],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.5/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "/m/backbone/backbone.5/block/block.2/fc1/Conv + /m/backbone/backbone.5/block/block.2/activation/Relu",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 3840},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_cublas_smallN_NN_f32f32_f32_f32_nn_n_thread_count256threads_per_row16b_elems_per_thread2bias_or_reluTrue",
+  "TacticValue": "0x00000000000203d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.5/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.5/block/block.2/activation/Relu]"
+},{
+  "Name": "/m/backbone/backbone.5/block/block.2/fc2/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 120,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 3840},
+  "Bias": {"Type": "Float", "Count": 120},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_conv1x1_f32f32_f32_f32_nchwkcrs_nchw_simt_small_batch_bias_relu",
+  "TacticValue": "0xaa0953b1a73b0b9b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.5/block/block.2/fc2/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl30_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))",
+    "Dimensions": [1,120,1,1],
+    "Strides": [120,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(PWN(/m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.5/block/block.2/Mul))",
+    "Dimensions": [1,120,65,65],
+    "Strides": [507000,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl30",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/Mul_output_0",
+    "Dimensions": [1,120,65,65],
+    "Strides": [507000,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0xf9bbde7d63484a436074ec2df5e0a43a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.5/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.5/block/block.2/Mul]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.5/block/block.3/block.3.0/Conv + /m/backbone/backbone.5/Add",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.4/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.5/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 40,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 4800},
+  "Bias": {"Type": "Float", "Count": 40},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x1fc87d7eb370bb7a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.5/block/block.3/block.3.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.5/Add]"
+},{
+  "Name": "/m/backbone/backbone.6/block/block.0/block.0.0/Conv + /m/backbone/backbone.6/block/block.0/block.0.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.5/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 120,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 4800},
+  "Bias": {"Type": "Float", "Count": 120},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "ampere_scudnn_128x128_relu_interior_nn_v1",
+  "TacticValue": "0xa8ef60e712f8ad24",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.6/block/block.0/block.0.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.6/block/block.0/block.0.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.6/block/block.1/block.1.0/Conv + /m/backbone/backbone.6/block/block.1/block.1.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.0/block.0.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [5,5],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [2,2],
+  "PostPadding": [2,2],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 120,
+  "Groups": 120,
+  "Weights": {"Type": "Float", "Count": 3000},
+  "Bias": {"Type": "Float", "Count": 120},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x40x8_threadsize4x4_r5s5_u1v1_xcorr_zerobeta",
+  "TacticValue": "0xf13abf266a9216f5",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.6/block/block.1/block.1.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.6/block/block.1/block.1.2/Relu]"
+},{
+  "Name": "/m/backbone/backbone.6/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [65,65],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.6/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "/m/backbone/backbone.6/block/block.2/fc1/Conv + /m/backbone/backbone.6/block/block.2/activation/Relu",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 32,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 3840},
+  "Bias": {"Type": "Float", "Count": 32},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_cublas_smallN_NN_f32f32_f32_f32_nn_n_thread_count256threads_per_row16b_elems_per_thread2bias_or_reluTrue",
+  "TacticValue": "0x00000000000203d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.6/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.6/block/block.2/activation/Relu]"
+},{
+  "Name": "/m/backbone/backbone.6/block/block.2/fc2/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,32,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 120,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 3840},
+  "Bias": {"Type": "Float", "Count": 120},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_conv1x1_f32f32_f32_f32_nchwkcrs_nchw_simt_small_batch_bias_relu",
+  "TacticValue": "0xaa0953b1a73b0b9b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.6/block/block.2/fc2/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.1/block.1.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl40_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))",
+    "Dimensions": [1,120,1,1],
+    "Strides": [120,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(PWN(/m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid), PWN(/m/backbone/backbone.6/block/block.2/Mul))",
+    "Dimensions": [1,120,65,65],
+    "Strides": [507000,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl40",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/Mul_output_0",
+    "Dimensions": [1,120,65,65],
+    "Strides": [507000,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0xf9bbde7d63484a436074ec2df5e0a43a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.6/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.6/block/block.2/Mul]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.6/block/block.3/block.3.0/Conv + /m/backbone/backbone.6/Add",
+    "Location": "Device",
+    "Dimensions": [1,120,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.5/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.6/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 40,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 4800},
+  "Bias": {"Type": "Float", "Count": 40},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x1fc87d7eb370bb7a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.6/block/block.3/block.3.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.6/Add]"
+},{
+  "Name": "/m/backbone/backbone.7/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.6/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 240,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 9600},
+  "Bias": {"Type": "Float", "Count": 240},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x64_relu_interior_nn_v1",
+  "TacticValue": "0xc3cf6e1d1c6aff27",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.7/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish), PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_1))",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish), PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_1))",
+    "Location": "Device",
+    "Dimensions": [1,240,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl45_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish), PWN(/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_1))",
+    "Dimensions": [1,240,65,65],
+    "Strides": [1014000,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl45",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,240,65,65],
+    "Strides": [1014000,4225,65,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x34631d69dcdbf82d51a9020577f16b58",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.7/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.7/block/block.1/block.1.0/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.7/block/block.1/block.1.0/Conv",
+    "Location": "Device",
+    "Dimensions": [1,240,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.7/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.7/block/block.1/block.1.0/Conv",
+    "Location": "Device",
+    "Dimensions": [1,240,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [2,2],
+  "Dilation": [1,1],
+  "OutMaps": 240,
+  "Groups": 240,
+  "Weights": {"Type": "Float", "Count": 2160},
+  "Bias": {"Type": "Float", "Count": 240},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_convolution_depthwiseConv_fp32fp32_trt_kernel_fp32_TR3_TS3",
+  "TacticValue": "0xeaf02fc80b49ef92",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.7/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl48_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,240,33,33],
+    "Strides": [261360,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl48",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,240,33,33],
+    "Strides": [261360,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xbcf672a4425f95dd8306af9fd3abce4f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.7/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.7/block/block.2/block.2.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.2/block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 80,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 19200},
+  "Bias": {"Type": "Float", "Count": 80},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x16x8_stage3_warpsize4x1x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0x9d9fdb5fd9945f64",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.7/block/block.2/block.2.0/Conv]"
+},{
+  "Name": "/m/backbone/backbone.8/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.7/block/block.2/block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,200,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 200,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 16000},
+  "Bias": {"Type": "Float", "Count": 200},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage1_warpsize1x4x1_g1_ffma_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xa3cd285aae791bdd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.8/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl51_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,200,33,33],
+    "Strides": [217800,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl51",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,200,33,33],
+    "Strides": [217800,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x4986afbf3856b6d2852551713e1039e7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.8/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.8/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,200,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,200,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 200,
+  "Groups": 200,
+  "Weights": {"Type": "Float", "Count": 1800},
+  "Bias": {"Type": "Float", "Count": 200},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x40x8_threadsize4x4_r3s3_u1v1_xcorr_zerobeta",
+  "TacticValue": "0x4feac5abcfa42e8c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.8/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl53_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,200,33,33],
+    "Strides": [217800,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl53",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,200,33,33],
+    "Strides": [217800,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x4986afbf3856b6d2852551713e1039e7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.8/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.8/block/block.2/block.2.0/Conv + /m/backbone/backbone.8/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.8/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,200,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.7/block/block.2/block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.8/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 80,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 16000},
+  "Bias": {"Type": "Float", "Count": 80},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage1_warpsize1x2x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0xf7a98be0a08d77c4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.8/block/block.2/block.2.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.8/Add]"
+},{
+  "Name": "/m/backbone/backbone.9/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.8/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 184,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 14720},
+  "Bias": {"Type": "Float", "Count": 184},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage1_warpsize1x4x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0xd1338f4b38d341e2",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.9/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl56_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl56",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x223ab49ffabfbdf9fb715cbc7ade919c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.9/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.9/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 184,
+  "Groups": 184,
+  "Weights": {"Type": "Float", "Count": 1656},
+  "Bias": {"Type": "Float", "Count": 184},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x10x8_threadsize2x2_r3s3_u1v1_xcorr_zerobeta",
+  "TacticValue": "0x564762188abba2be",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.9/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl58_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl58",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x223ab49ffabfbdf9fb715cbc7ade919c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.9/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.9/block/block.2/block.2.0/Conv + /m/backbone/backbone.9/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.9/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.8/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.9/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 80,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 14720},
+  "Bias": {"Type": "Float", "Count": 80},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x865894c4635db7fd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.9/block/block.2/block.2.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.9/Add]"
+},{
+  "Name": "/m/backbone/backbone.10/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.9/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 184,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 14720},
+  "Bias": {"Type": "Float", "Count": 184},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x128x8_stage1_warpsize1x4x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0xd1338f4b38d341e2",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.10/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl61_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl61",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x223ab49ffabfbdf9fb715cbc7ade919c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.10/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.10/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 184,
+  "Groups": 184,
+  "Weights": {"Type": "Float", "Count": 1656},
+  "Bias": {"Type": "Float", "Count": 184},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x10x8_threadsize2x2_r3s3_u1v1_xcorr_zerobeta",
+  "TacticValue": "0x564762188abba2be",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.10/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl63_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl63",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,184,33,33],
+    "Strides": [200376,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x223ab49ffabfbdf9fb715cbc7ade919c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.10/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.10/block/block.2/block.2.0/Conv + /m/backbone/backbone.10/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.10/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,184,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.9/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.10/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 80,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 14720},
+  "Bias": {"Type": "Float", "Count": 80},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x865894c4635db7fd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.10/block/block.2/block.2.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.10/Add]"
+},{
+  "Name": "/m/backbone/backbone.11/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.10/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,80,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 480,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 38400},
+  "Bias": {"Type": "Float", "Count": 480},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x128_relu_medium_nn_v1",
+  "TacticValue": "0xf067e6205da31c2e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl66_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,480,33,33],
+    "Strides": [522720,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl66",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,480,33,33],
+    "Strides": [522720,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xb0d2079b4292e8cf4144cdb070387c71",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.11/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 480,
+  "Groups": 480,
+  "Weights": {"Type": "Float", "Count": 4320},
+  "Bias": {"Type": "Float", "Count": 480},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x10x8_threadsize2x2_r3s3_u1v1_xcorr_zerobeta",
+  "TacticValue": "0x564762188abba2be",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl68_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,480,33,33],
+    "Strides": [522720,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl68",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,480,33,33],
+    "Strides": [522720,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xb0d2079b4292e8cf4144cdb070387c71",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.11/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [33,33],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "/m/backbone/backbone.11/block/block.2/fc1/Conv + /m/backbone/backbone.11/block/block.2/activation/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 120,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 57600},
+  "Bias": {"Type": "Float", "Count": 120},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm70_xmma_fprop_conv1x1_f32f32_f32_f32_nchwkcrs_nchw_simt_small_batch_bias_relu",
+  "TacticValue": "0xaa0953b1a73b0b9b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.11/block/block.2/activation/Relu]"
+},{
+  "Name": "/m/backbone/backbone.11/block/block.2/fc2/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,120,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 480,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 57600},
+  "Bias": {"Type": "Float", "Count": 480},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_nn_n_int32_unit_n_launch_param16x32x32_strided_unit_stride",
+  "TacticValue": "0x000000000002066a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.2/fc2/Conv]"
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl72_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/fc2/Conv_output_0",
+    "Dimensions": [1,480,1,1],
+    "Strides": [480,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "/m/backbone/backbone.11/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,480,33,33],
+    "Strides": [522720,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl72",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/Mul_output_0",
+    "Dimensions": [1,480,33,33],
+    "Strides": [522720,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0x97524fc0a337f8d2f4c9e755222c22de",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.11/block/block.2/Mul]"
+},{
+  "Name": "/m/backbone/backbone.11/block/block.3/block.3.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,480,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,112,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 112,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 53760},
+  "Bias": {"Type": "Float", "Count": 112},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x865894c4635db7fd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.11/block/block.3/block.3.0/Conv]"
+},{
+  "Name": "/m/backbone/backbone.12/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.11/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,112,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 672,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 75264},
+  "Bias": {"Type": "Float", "Count": 672},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x64x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xe52b0ddb126aa135",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl75_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl75",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x3ba30eadd174b43f80726b6001cfb15b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.12/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 672,
+  "Groups": 672,
+  "Weights": {"Type": "Float", "Count": 6048},
+  "Bias": {"Type": "Float", "Count": 672},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f32f32_f32_f32_nchwkcrs_nchw_tilesize10x40x8_threadsize4x4_r3s3_u1v1_xcorr_zerobeta",
+  "TacticValue": "0x4feac5abcfa42e8c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl77_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl77",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x3ba30eadd174b43f80726b6001cfb15b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.12/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [33,33],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "/m/backbone/backbone.12/block/block.2/fc1/Conv + /m/backbone/backbone.12/block/block.2/activation/Relu",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,168,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 168,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 112896},
+  "Bias": {"Type": "Float", "Count": 168},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x8x8_strided_unit_stride",
+  "TacticValue": "0x0000000000020414",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.12/block/block.2/activation/Relu]"
+},{
+  "Name": "/m/backbone/backbone.12/block/block.2/fc2/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,168,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 672,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 112896},
+  "Bias": {"Type": "Float", "Count": 672},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param32x4x4_strided_unit_stride",
+  "TacticValue": "0x000000000002093c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.2/fc2/Conv]"
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl81_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/fc2/Conv_output_0",
+    "Dimensions": [1,672,1,1],
+    "Strides": [672,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "/m/backbone/backbone.12/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl81",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/Mul_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0xf30019933f01ba341cdbbe2ed23a88cb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.12/block/block.2/Mul]"
+},{
+  "Name": "/m/backbone/backbone.12/block/block.3/block.3.0/Conv + /m/backbone/backbone.12/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.11/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,112,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.12/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,112,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 112,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 75264},
+  "Bias": {"Type": "Float", "Count": 112},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x1fc87d7eb370bb7a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.12/block/block.3/block.3.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.12/Add]"
+},{
+  "Name": "/m/backbone/backbone.13/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.12/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,112,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 672,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 75264},
+  "Bias": {"Type": "Float", "Count": 672},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x64x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xe52b0ddb126aa135",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl84_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl84",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x3ba30eadd174b43f80726b6001cfb15b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.13/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [5,5],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [4,4],
+  "PostPadding": [4,4],
+  "Stride": [1,1],
+  "Dilation": [2,2],
+  "OutMaps": 672,
+  "Groups": 672,
+  "Weights": {"Type": "Float", "Count": 16800},
+  "Bias": {"Type": "Float", "Count": 672},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv3d_c1_k1_f32f32_f32_f32_ncdhwkctrs_ncdhw_tilesize32x8_threadsize32x4_general",
+  "TacticValue": "0x93ba18009b18a330",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl86_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl86",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0x3ba30eadd174b43f80726b6001cfb15b",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.13/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [33,33],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "/m/backbone/backbone.13/block/block.2/fc1/Conv + /m/backbone/backbone.13/block/block.2/activation/Relu",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,168,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 168,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 112896},
+  "Bias": {"Type": "Float", "Count": 168},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x8x8_strided_unit_stride",
+  "TacticValue": "0x0000000000020414",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.13/block/block.2/activation/Relu]"
+},{
+  "Name": "/m/backbone/backbone.13/block/block.2/fc2/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,168,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 672,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 112896},
+  "Bias": {"Type": "Float", "Count": 672},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param32x4x4_strided_unit_stride",
+  "TacticValue": "0x000000000002093c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.2/fc2/Conv]"
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl90_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/fc2/Conv_output_0",
+    "Dimensions": [1,672,1,1],
+    "Strides": [672,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "/m/backbone/backbone.13/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl90",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/Mul_output_0",
+    "Dimensions": [1,672,33,33],
+    "Strides": [731808,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0xf30019933f01ba341cdbbe2ed23a88cb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.13/block/block.2/Mul]"
+},{
+  "Name": "/m/backbone/backbone.13/block/block.3/block.3.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,672,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 160,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 107520},
+  "Bias": {"Type": "Float", "Count": 160},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x32x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xb2c8ebee321e63d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.13/block/block.3/block.3.0/Conv]"
+},{
+  "Name": "/m/backbone/backbone.14/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.13/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 960,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 153600},
+  "Bias": {"Type": "Float", "Count": 960},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x32x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xb2c8ebee321e63d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl93_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl93",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xa9fb255bbfa2a850e0e652d910e16a9e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.14/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [5,5],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [4,4],
+  "PostPadding": [4,4],
+  "Stride": [1,1],
+  "Dilation": [2,2],
+  "OutMaps": 960,
+  "Groups": 960,
+  "Weights": {"Type": "Float", "Count": 24000},
+  "Bias": {"Type": "Float", "Count": 960},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv3d_c1_k1_f32f32_f32_f32_ncdhwkctrs_ncdhw_tilesize64x8_threadsize64x2_general",
+  "TacticValue": "0x00753944b0df80b7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl95_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl95",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xa9fb255bbfa2a850e0e652d910e16a9e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [33,33],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc1/Conv + /m/backbone/backbone.14/block/block.2/activation/Relu",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc1/Conv + /m/backbone/backbone.14/block/block.2/activation/Relu",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.14/block/block.2/fc1/Conv + /m/backbone/backbone.14/block/block.2/activation/Relu",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc1/Conv + /m/backbone/backbone.14/block/block.2/activation/Relu",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 240,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 230400},
+  "Bias": {"Type": "Float", "Count": 240},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize64x32x64_stage4_warpsize2x1x2_tensor16x8x8",
+  "TacticValue": "0x0000000000020271",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.14/block/block.2/activation/Relu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc2/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc2/Conv",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.14/block/block.2/fc2/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.14/block/block.2/fc2/Conv",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 960,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 230400},
+  "Bias": {"Type": "Float", "Count": 960},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_nn_n_int32_unit_n_launch_param8x32x1_strided_unit_stride",
+  "TacticValue": "0x0000000000020772",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.2/fc2/Conv]"
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl101_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/fc2/Conv_output_0",
+    "Dimensions": [1,960,1,1],
+    "Strides": [960,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "/m/backbone/backbone.14/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl101",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/Mul_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0xf3181d50d0378942e4b0e84cee9b62d4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.14/block/block.2/Mul]"
+},{
+  "Name": "/m/backbone/backbone.14/block/block.3/block.3.0/Conv + /m/backbone/backbone.14/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.13/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.14/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 160,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 153600},
+  "Bias": {"Type": "Float", "Count": 160},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x32x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xb2c8ebee321e63d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.14/block/block.3/block.3.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.14/Add]"
+},{
+  "Name": "/m/backbone/backbone.15/block/block.0/block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.14/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.0/block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 960,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 153600},
+  "Bias": {"Type": "Float", "Count": 960},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x32x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xb2c8ebee321e63d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.0/block.0.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl104_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.0/block.0.0/Conv_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl104",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.0/block.0.2/HardSwish_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xa9fb255bbfa2a850e0e652d910e16a9e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.0/block.0.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.15/block/block.1/block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.0/block.0.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.1/block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [5,5],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [4,4],
+  "PostPadding": [4,4],
+  "Stride": [1,1],
+  "Dilation": [2,2],
+  "OutMaps": 960,
+  "Groups": 960,
+  "Weights": {"Type": "Float", "Count": 24000},
+  "Bias": {"Type": "Float", "Count": 960},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_fprop_conv3d_c1_k1_f32f32_f32_f32_ncdhwkctrs_ncdhw_tilesize64x8_threadsize64x2_general",
+  "TacticValue": "0x00753944b0df80b7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.1/block.1.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl106_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.1/block.1.0/Conv_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl106",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xa9fb255bbfa2a850e0e652d910e16a9e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.1/block.1.2/HardSwish]"
+},{
+  "Name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.1/block.1.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [33,33],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc1/Conv + /m/backbone/backbone.15/block/block.2/activation/Relu",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/avgpool/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc1/Conv + /m/backbone/backbone.15/block/block.2/activation/Relu",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.15/block/block.2/fc1/Conv + /m/backbone/backbone.15/block/block.2/activation/Relu",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc1/Conv + /m/backbone/backbone.15/block/block.2/activation/Relu",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 240,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 230400},
+  "Bias": {"Type": "Float", "Count": 240},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize64x32x64_stage4_warpsize2x1x2_tensor16x8x8",
+  "TacticValue": "0x0000000000020271",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.2/fc1/Conv]\u001e[ONNX Layer: /m/backbone/backbone.15/block/block.2/activation/Relu]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc2/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/activation/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc2/Conv",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/m/backbone/backbone.15/block/block.2/fc2/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /m/backbone/backbone.15/block/block.2/fc2/Conv",
+    "Location": "Device",
+    "Dimensions": [1,240,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/fc2/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 960,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 230400},
+  "Bias": {"Type": "Float", "Count": 960},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_nn_n_int32_unit_n_launch_param8x32x1_strided_unit_stride",
+  "TacticValue": "0x0000000000020772",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.2/fc2/Conv]"
+},{
+  "Name": "__myl_MulAddMinMaxMul_myl112_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/fc2/Conv_output_0",
+    "Dimensions": [1,960,1,1],
+    "Strides": [960,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "/m/backbone/backbone.15/block/block.1/block.1.2/HardSwish_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye64_dconst_myl112",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/Mul_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MulAddMinMaxMul_0xf3181d50d0378942e4b0e84cee9b62d4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.2/scale_activation/HardSigmoid]\u001e[ONNX Layer: /m/backbone/backbone.15/block/block.2/Mul]"
+},{
+  "Name": "/m/backbone/backbone.15/block/block.3/block.3.0/Conv + /m/backbone/backbone.15/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/block/block.2/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/backbone/backbone.14/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.15/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 160,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 153600},
+  "Bias": {"Type": "Float", "Count": 160},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x32x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xb2c8ebee321e63d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.15/block/block.3/block.3.0/Conv]\u001e[ONNX Layer: /m/backbone/backbone.15/Add]"
+},{
+  "Name": "/m/backbone/backbone.16/backbone.16.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.15/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,160,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.16/backbone.16.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 960,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 153600},
+  "Bias": {"Type": "Float", "Count": 960},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nchwkrsc_nchw_tilesize128x32x16_stage2_warpsize2x2x1_g1_tensor16x8x8_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xb2c8ebee321e63d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.16/backbone.16.0/Conv]"
+},{
+  "Name": "__myl_MoveMulAddMinMaxMul_myl115_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.16/backbone.16.0/Conv_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [
+  {
+    "Name": "__mye62_dconst_myl115",
+    "Dimensions": [1,1,1,1],
+    "Strides": [1,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/backbone/backbone.16/backbone.16.2/HardSwish_output_0",
+    "Dimensions": [1,960,33,33],
+    "Strides": [1045440,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_MoveMulAddMinMaxMul_0xa9fb255bbfa2a850e0e652d910e16a9e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/backbone/backbone.16/backbone.16.2/HardSwish]"
+},{
+  "Name": "/m/classifier/cbr/cbr.0/Conv + /m/classifier/cbr/cbr.2/Relu",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.16/backbone.16.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/classifier/cbr/cbr.2/Relu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 122880},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 1,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "RELU",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x1fc87d7eb370bb7a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/classifier/cbr/cbr.0/Conv]\u001e[ONNX Layer: /m/classifier/cbr/cbr.2/Relu]"
+},{
+  "Name": "/m/classifier/scale/scale.0/GlobalAveragePool",
+  "LayerType": "CaskPooling",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.16/backbone.16.2/HardSwish_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/classifier/scale/scale.0/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Pooling",
+  "PoolingType": "AVERAGE",
+  "WindowSize": [33,33],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "BlendFactor": 0,
+  "AverageCountExcludesPadding": 1,
+  "TacticName": "sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Average_FastDiv",
+  "TacticValue": "0x933eceba7b866d59",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/classifier/scale/scale.0/GlobalAveragePool]"
+},{
+  "Name": "/m/classifier/scale/scale.1/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/classifier/scale/scale.0/GlobalAveragePool_output_0",
+    "Location": "Device",
+    "Dimensions": [1,960,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/classifier/scale/scale.1/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,1,1],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 122880},
+  "Bias": {"Type": "Float", "Count": 0},
+  "HasBias": 0,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param8x32x32_strided_unit_stride",
+  "TacticValue": "0x00000000000204d6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/classifier/scale/scale.1/Conv]"
+},{
+  "Name": "__myl_NegExpAddDivMul_myl119_0",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/m/classifier/cbr/cbr.2/Relu_output_0",
+    "Dimensions": [1,128,33,33],
+    "Strides": [139392,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  },
+  {
+    "Name": "/m/classifier/scale/scale.1/Conv_output_0",
+    "Dimensions": [1,128,1,1],
+    "Strides": [128,1,1,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "Constants": [],
+  "Outputs": [
+  {
+    "Name": "/m/classifier/Mul_output_0",
+    "Dimensions": [1,128,33,33],
+    "Strides": [139392,1089,33,1],
+    "StrideOrder": [3,2,1,0],
+    "Datatype": "Float",
+    "Format": "(Linear) Row major linear format"
+  }],
+  "TacticName": "__myl_NegExpAddDivMul_0x8f66f936fffbbbe1585b234ffe0c816e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/classifier/scale/scale.2/Sigmoid]\u001e[ONNX Layer: /m/classifier/Mul]"
+},{
+  "Name": "/m/classifier/Resize",
+  "LayerType": "Resize",
+  "Inputs": [
+  {
+    "Name": "/m/classifier/Mul_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,33,33],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/classifier/Resize_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Resize",
+  "InterpolationMode": "LINEAR",
+  "ResizeScales": [0, 0, 0, 0, 0, 0, 0, 0],
+  "ExcludeOutside": 0,
+  "CubicCoeff": -0.75,
+  "CoordTransform": "kHALF_PIXEL",
+  "ResizeSelector": "kFORMULA",
+  "NNRounding": "kFLOOR",
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/classifier/Resize]"
+},{
+  "Name": "/m/classifier/high_classifier/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/classifier/Resize_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/classifier/high_classifier/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,21,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 21,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 2688},
+  "Bias": {"Type": "Float", "Count": 21},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm70_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize32x32x8_stage1_warpsize1x2x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0xdea3e6d42c847a68",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/classifier/high_classifier/Conv]"
+},{
+  "Name": "/m/classifier/low_classifier/Conv + /m/classifier/Add",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/m/backbone/backbone.4/block/block.3/block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,40,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  },
+  {
+    "Name": "/m/classifier/high_classifier/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,21,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "/m/classifier/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,21,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 21,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 840},
+  "Bias": {"Type": "Float", "Count": 21},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 1,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x64_relu_medium_nn_v1",
+  "TacticValue": "0xf64396b97c889179",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/classifier/low_classifier/Conv]\u001e[ONNX Layer: /m/classifier/Add]"
+},{
+  "Name": "/m/Resize",
+  "LayerType": "Resize",
+  "Inputs": [
+  {
+    "Name": "/m/classifier/Add_output_0",
+    "Location": "Device",
+    "Dimensions": [1,21,65,65],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "Outputs": [
+  {
+    "Name": "logits",
+    "Location": "Device",
+    "Dimensions": [1,21,520,520],
+    "Datatype": "Float",
+    "Format": "Format not available due to dynamic shapes"
+  }],
+  "ParameterType": "Resize",
+  "InterpolationMode": "LINEAR",
+  "ResizeScales": [0, 0, 0, 0, 0, 0, 0, 0],
+  "ExcludeOutside": 0,
+  "CubicCoeff": -0.75,
+  "CoordTransform": "kHALF_PIXEL",
+  "ResizeSelector": "kFORMULA",
+  "NNRounding": "kFLOOR",
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /m/Resize]"
+}],
+"I/O Tensors": [
+{
+  "Name": "input",
+  "IOMode": "Input",
+  "DataType": "Float",
+  "Dimensions": [1,3,520,520],
+  "Location": "Device",
+  "IsShapeInferenceIO": false,
+  "ProfileInfo": [
+  {
+    "MinShape": [1,3,520,520],
+    "OptShape": [1,3,520,520],
+    "MaxShape": [1,3,520,520],
+    "Format": "Row major linear FP32 format (kLINEAR)"
+  }]
+},
+{
+  "Name": "logits",
+  "IOMode": "Output",
+  "DataType": "Float",
+  "Dimensions": [1,21,520,520],
+  "Location": "Device",
+  "IsShapeInferenceIO": false,
+  "ProfileInfo": [
+  {
+    "Format": "Row major linear FP32 format (kLINEAR)"
+  }]
+}],
+"Engine Metadata": {
+  "Multi-Device": "Disabled"
+}}
