@@ -1,0 +1,91 @@
+{
+ "model": "qai_hub_models mobilesam encoder, stock, float, TFLite, Samsung Galaxy S25 (Family)",
+ "compile_job": "j5qj3434g",
+ "profile_job": "jpvjv2vjp",
+ "reshapes_to_1x16384x128": [
+  {
+   "reshape": "model/tf.reshape_10/Reshape",
+   "in": [
+    1,
+    128,
+    128,
+    128
+   ],
+   "producer": "DEPTHWISE_CONV_2D",
+   "producer_inputs": [
+    [
+     1,
+     128,
+     128,
+     128
+    ],
+    [
+     1,
+     3,
+     3,
+     128
+    ],
+    [
+     128
+    ]
+   ],
+   "profiled_ms": 137.896
+  },
+  {
+   "reshape": "model/tf.reshape_18/Reshape",
+   "in": [
+    1,
+    128,
+    128,
+    128
+   ],
+   "producer": "STRIDED_SLICE",
+   "producer_inputs": [
+    [
+     1,
+     133,
+     133,
+     128
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   "profiled_ms": 0.586
+  },
+  {
+   "reshape": "model/tf.reshape_20/Reshape",
+   "in": [
+    1,
+    128,
+    128,
+    128
+   ],
+   "producer": "DEPTHWISE_CONV_2D",
+   "producer_inputs": [
+    [
+     1,
+     128,
+     128,
+     128
+    ],
+    [
+     1,
+     3,
+     3,
+     128
+    ],
+    [
+     128
+    ]
+   ],
+   "profiled_ms": 139.83
+  }
+ ]
+}
