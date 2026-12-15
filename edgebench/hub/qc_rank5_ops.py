@@ -10,7 +10,7 @@ of elements laid out as:
 
 Inputs and outputs are forced channel-last so the compiled graph contains no layout transposes.
 `tflite_npu` profiles the TFLite model with `--compute_unit npu`, for when the delegate would
-otherwise place the op on the GPU.
+otherwise place the op on the GPU; `tflite_cpu` with `--compute_unit cpu`, as a reference.
 
 Usage (in .venv-qaihm):  python -m edgebench.hub.qc_rank5_ops submit|collect [--wait]
 """
@@ -39,6 +39,7 @@ PROFILES = {
     "tflite": ("tflite", ""),
     "qnn_dlc": ("qnn_dlc", ""),
     "tflite_npu": ("tflite", "--compute_unit npu"),
+    "tflite_cpu": ("tflite", "--compute_unit cpu"),
 }
 
 
@@ -68,6 +69,7 @@ RUNS = [
     ("pad4c", "qnn_dlc", "S25"),
     ("pad4d", "tflite_npu", "S25"),
     ("pad4c", "tflite_npu", "S25"),
+    ("pad5d", "tflite_cpu", "S25"),
 ]
 
 

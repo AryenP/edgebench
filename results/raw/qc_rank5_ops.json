@@ -50,6 +50,11 @@
     "jp1reoyl5",
     "jgdjo6elg",
     "j57qxolrp"
+   ],
+   "profile.tflite_cpu.S25": [
+    "jg964x2qg",
+    "jp1r8v1k5",
+    "jgdjvz4kg"
    ]
   },
   "pad4d": {
@@ -1072,7 +1077,15 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "j5mj3rx75",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.732,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.281
+    ]
+   ]
   },
   {
    "cell": "pad4c",
@@ -1080,7 +1093,15 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jgnj32vjp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.707,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.294
+    ]
+   ]
   },
   {
    "cell": "pad4c",
@@ -1088,7 +1109,15 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jprzek3k5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.726,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.291
+    ]
+   ]
   },
   {
    "cell": "pad4c",
@@ -1096,7 +1125,8 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jpy96e305",
-   "status": "CREATED"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4c",
@@ -1104,7 +1134,8 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jp0nlyz05",
-   "status": "CREATED"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4c",
@@ -1112,7 +1143,8 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jp8lzoqqg",
-   "status": "CREATED"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4d",
@@ -1120,7 +1152,15 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "j5qj386eg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 0.356,
+   "layers": [
+    [
+     "PAD",
+     "CPU",
+     0.434
+    ]
+   ]
   },
   {
    "cell": "pad4d",
@@ -1128,7 +1168,15 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jglj3nv25",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 0.353,
+   "layers": [
+    [
+     "PAD",
+     "CPU",
+     0.474
+    ]
+   ]
   },
   {
    "cell": "pad4d",
@@ -1136,7 +1184,15 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jp3yekjmg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 0.422,
+   "layers": [
+    [
+     "PAD",
+     "CPU",
+     0.345
+    ]
+   ]
   },
   {
    "cell": "pad4c",
@@ -1144,7 +1200,15 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jgoj3y215",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 0.2,
+   "layers": [
+    [
+     "PAD",
+     "CPU",
+     0.224
+    ]
+   ]
   },
   {
    "cell": "pad4c",
@@ -1152,7 +1216,15 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jpvjv36zp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 0.291,
+   "layers": [
+    [
+     "PAD",
+     "CPU",
+     0.227
+    ]
+   ]
   },
   {
    "cell": "pad4c",
@@ -1160,6 +1232,38 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jgjjexv1g",
+   "status": "SUCCESS",
+   "min_ms": 0.21,
+   "layers": [
+    [
+     "PAD",
+     "CPU",
+     0.193
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite_cpu",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jg964x2qg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite_cpu",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp1r8v1k5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite_cpu",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgdjvz4kg",
    "status": "CREATED"
   }
  ]

@@ -234,19 +234,31 @@ neighbouring frames stacked on channels. Equivalence: float64 unit tests against
 
 ### Table 9 — one rank-5 op vs the same data as rank 4
 <!-- BEGIN:table9 -->
-| Op | Layout | Device | TFLite op layer | TFLite whole model | TFLite op layer, `--compute_unit npu` | QNN DLC whole model |
-|---|---|---|---|---|---|---|
-| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | 99.035 (96.539–100.552) NPU | 85.749 (84.546–86.863) | — | 91.293 (89.005–91.446) |
-| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | 97.328 (96.329–98.046) NPU | 93.046 (91.768–93.824) | — | 93.475 (93.033–94.453) |
-| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | 0.189 (0.187–0.189) GPU | 2.494 (2.490–2.547) | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
-| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | 0.248 (0.248–0.271) GPU | 3.034 (2.933–3.107) | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
-| PAD | 4-D, D in C (1, 1024, 56, 56) | Galaxy S25 | — | — | — | — |
-| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | 2.005 (1.998–2.009) NPU | 2.151 (2.143–2.175) | — | 2.164 (2.142–2.170) |
-| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | 1.828 (1.824–1.872) NPU | 2.340 (2.271–2.402) | — | 2.413 (2.376–2.433) |
-| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | 1.441 (1.441–1.448) NPU | 2.094 (2.089–2.182) | — | 2.097 (2.093–2.110) |
-| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | 1.444 (1.443–1.448) NPU | 2.198 (2.193–2.231) | — | 2.298 (2.212–2.332) |
+| Op | Layout | Device | Runtime | Op layer (ran on) | Whole model |
+|---|---|---|---|---|---|
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | TFLite | 99.035 (96.539–100.552) (NPU) | 85.749 (84.546–86.863) |
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | TFLite, `--compute_unit cpu` | — | — |
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | QNN DLC | — | 91.293 (89.005–91.446) |
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | TFLite | 97.328 (96.329–98.046) (NPU) | 93.046 (91.768–93.824) |
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | QNN DLC | — | 93.475 (93.033–94.453) |
+| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | TFLite | 0.189 (0.187–0.189) (GPU) | 2.494 (2.490–2.547) |
+| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | TFLite, `--compute_unit npu` | 0.434 (0.345–0.474) (CPU) | 0.356 (0.353–0.422) |
+| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | QNN DLC | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
+| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | TFLite | 0.248 (0.248–0.271) (GPU) | 3.034 (2.933–3.107) |
+| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | QNN DLC | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
+| PAD | 4-D, D in C (1, 1024, 56, 56) | Galaxy S25 | TFLite | 0.291 (0.281–0.294) (GPU) | 2.726 (2.707–2.732) |
+| PAD | 4-D, D in C (1, 1024, 56, 56) | Galaxy S25 | TFLite, `--compute_unit npu` | 0.224 (0.193–0.227) (CPU) | 0.210 (0.200–0.291) |
+| PAD | 4-D, D in C (1, 1024, 56, 56) | Galaxy S25 | QNN DLC | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
+| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | TFLite | 2.005 (1.998–2.009) (NPU) | 2.151 (2.143–2.175) |
+| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | QNN DLC | — | 2.164 (2.142–2.170) |
+| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | TFLite | 1.828 (1.824–1.872) (NPU) | 2.340 (2.271–2.402) |
+| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | QNN DLC | — | 2.413 (2.376–2.433) |
+| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | TFLite | 1.441 (1.441–1.448) (NPU) | 2.094 (2.089–2.182) |
+| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | QNN DLC | — | 2.097 (2.093–2.110) |
+| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | TFLite | 1.444 (1.443–1.448) (NPU) | 2.198 (2.193–2.231) |
+| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | QNN DLC | — | 2.298 (2.212–2.332) |
 
-Same number of elements in every layout. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). The op-layer columns give the compute unit the op ran on. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)
+Same number of elements in every layout. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). QNN DLC profiles give no per-op time here, so only the whole model is shown. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)
 <!-- END:table9 -->
 
 ### Table 10 — YOLOX, Focus stem run as a conv
@@ -273,8 +285,8 @@ TFLite, channel-last input, as in `Model.get_hub_compile_options`. AI Hub statis
 <!-- BEGIN:table11 -->
 | Variant | TFLite | Change | QNN DLC | Change |
 |---|---|---|---|---|
-| Stock | 544.62 (541.61–545.25) | — | — | — |
-| Window partition in rank 4 (`windows`) | 543.88 (536.35–549.57) | 0.1% faster | 47.70 (46.82–47.92) | — |
+| Stock | 544.62 (541.61–545.25) | — | 48.29 (47.82–49.34) | — |
+| Window partition in rank 4 (`windows`) | 543.88 (536.35–549.57) | 0.1% faster | 47.70 (46.82–47.92) | 1.2% faster |
 | MLP on the map, flatten after it (`mlp_on_map`) | — | — | — | — |
 
 Galaxy S25, float, 1024×1024 input, qai_hub_models 0.68.0 recipe; every variant's output is identical to stock ([`tinyvit_rank4.py`](edgebench/hub/tinyvit_rank4.py)). Published in perf.yaml for this device: TFLite 428.939 ms, QNN DLC 48.886 ms. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)

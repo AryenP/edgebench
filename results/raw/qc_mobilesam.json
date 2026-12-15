@@ -221,14 +221,68 @@
    "runtime": "QNN_DLC",
    "repeat": 1,
    "job_id": "j5wjqy96g",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 49.342,
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
    "runtime": "QNN_DLC",
    "repeat": 2,
    "job_id": "jg96wo4lg",
-   "status": "PROVISIONING_DEVICE"
+   "status": "SUCCESS",
+   "min_ms": 47.817,
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "rank4",
@@ -439,14 +493,14 @@
    "runtime": "TFLITE",
    "repeat": 0,
    "job_id": "jgjjl1q1g",
-   "status": "CREATED"
+   "status": "MEASURING_PERFORMANCE"
   },
   {
    "variant": "mlpmap",
    "runtime": "TFLITE",
    "repeat": 1,
    "job_id": "jpejv2y85",
-   "status": "CREATED"
+   "status": "MEASURING_PERFORMANCE"
   },
   {
    "variant": "mlpmap",

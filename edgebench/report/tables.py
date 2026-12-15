@@ -306,31 +306,28 @@ def table9():
         return "_not run_"
     runs = d["runs"]
     layouts = {"5d": "5-D (1, 64, 16, 56, 56)", "4d": "4-D, D in N (16, 64, 56, 56)", "4c": "4-D, D in C (1, 1024, 56, 56)"}
-
-    def cell(cellname, kind, dev, layer=None):
-        rows = [r for r in runs if (r["cell"], r["runtime"], r["device"]) == (cellname, kind, dev)]
-        if rows and all(r["status"] == "FAILED" for r in rows):
-            code = re.search(r"QNN_[A-Z_]+|[A-Z][A-Z_]{6,}", rows[0].get("message", ""))
-            return "failed: " + (f"`{code.group(0)}`" if code else rows[0].get("message", "")[:60])
-        if layer is None:
-            return f_lat(_qc_cell(rows), 3)
-        x = _qc_cell(rows, value=lambda r: max(t for typ, _, t in r["layers"] if typ == layer))
-        units = sorted({u for r in rows if "layers" in r for typ, u, _ in r["layers"] if typ == layer})
-        return f_lat(x, 3) + (f" {'/'.join(units)}" if x else "")
-
-    out = ["| Op | Layout | Device | TFLite op layer | TFLite whole model | TFLite op layer, `--compute_unit npu` | QNN DLC whole model |",
-           "|---|---|---|---|---|---|---|"]
-    seen = {(r["cell"], r["device"]) for r in runs}
+    kinds = {"tflite": "TFLite", "tflite_npu": "TFLite, `--compute_unit npu`", "tflite_cpu": "TFLite, `--compute_unit cpu`",
+             "qnn_dlc": "QNN DLC"}
+    out = ["| Op | Layout | Device | Runtime | Op layer (ran on) | Whole model |", "|---|---|---|---|---|---|"]
     for cellname in ("pad5d", "pad4d", "pad4c", "add5d", "add4d"):
         for dev in ("S25", "S24"):
-            if (cellname, dev) not in seen:
-                continue
-            op = cellname[:3].upper()
-            out.append(f"| {op} | {layouts[cellname[3:]]} | {QC_DEVICES[dev]} | {cell(cellname, 'tflite', dev, op)} | "
-                       f"{cell(cellname, 'tflite', dev)} | {cell(cellname, 'tflite_npu', dev, op)} | {cell(cellname, 'qnn_dlc', dev)} |")
+            for kind, label in kinds.items():
+                rows = [r for r in runs if (r["cell"], r["runtime"], r["device"]) == (cellname, kind, dev)]
+                if not rows:
+                    continue
+                op = cellname[:3].upper()
+                if all(r["status"] == "FAILED" for r in rows):
+                    code = re.search(r"QNN_[A-Z_]+|[A-Z][A-Z_]{6,}", rows[0].get("message", ""))
+                    layer, whole = DASH, "failed: " + (f"`{code.group(0)}`" if code else rows[0].get("message", "")[:60])
+                else:
+                    x = _qc_cell(rows, value=lambda r, o=op: max((t for typ, _, t in r["layers"] if typ == o), default=float("nan")))
+                    units = sorted({u for r in rows if "layers" in r for typ, u, _ in r["layers"] if typ == op})
+                    layer = f"{f_lat(x, 3)} ({'/'.join(units)})" if x and units else DASH
+                    whole = f_lat(_qc_cell(rows), 3)
+                out.append(f"| {op} | {layouts[cellname[3:]]} | {QC_DEVICES[dev]} | {label} | {layer} | {whole} |")
     return "\n".join(out) + ("\n\nSame number of elements in every layout. Channel-last input and output, so the compiled graph is the op "
-                             "alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). The op-layer columns give the compute unit "
-                             "the op ran on. " + QC_FOOT + " [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)")
+                             "alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). QNN DLC profiles give no per-op time here, "
+                             "so only the whole model is shown. " + QC_FOOT + " [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)")
 
 
 def table10():
