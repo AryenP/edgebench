@@ -195,7 +195,7 @@ TFLite, channel-last input, as in `Model.get_hub_compile_options`. AI Hub statis
 |---|---|---|---|---|---|---|
 | Galaxy S25 | TFLite | 428.939 | 544.62 (541.61–545.25) | 543.88 (536.35–549.57) | 41.40 (41.22–41.57) | 13× faster |
 | Galaxy S25 | QNN DLC | 48.886 | 48.29 (47.82–49.34) | 47.70 (46.82–47.92) | 41.49 (41.40–42.23) | 14.1% faster |
-| Galaxy S25 | ONNX | 380.233 | — | — | — | — |
+| Galaxy S25 | ONNX | 380.233 | 381.60 (377.48–383.46) | — | — | — |
 | Galaxy S24 | TFLite | 490.256 | — | — | — | — |
 | Galaxy S24 | QNN DLC | 79.943 | — | — | — | — |
 | Galaxy S23 | TFLite | — | — | — | — | — |

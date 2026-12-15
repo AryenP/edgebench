@@ -203,6 +203,31 @@
    },
    "inference.float.TFLITE.S25": "j5mjz8075",
    "inference.float.QNN_DLC.S25": "jprzywlk5"
+  },
+  "c2dlinear": {
+   "max_abs_diff_vs_stock": 5.960464477539062e-07,
+   "ops_by_rank": {
+    "rank<=4": 1058,
+    "Reshape@6": 40,
+    "Transpose@6": 20
+   },
+   "model_id": "mqkkdr55w",
+   "options": {
+    "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
+    "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
+   },
+   "compile.float.TFLITE.S25": "jprzywrv5",
+   "compile.float.QNN_DLC.S25": "jp0nr6w25",
+   "profile.float.TFLITE.S25": [
+    "j5qj2vn7g",
+    "j56k1wxvg",
+    "jp3ym6dxg"
+   ],
+   "profile.float.QNN_DLC.S25": [
+    "jpvjw787p",
+    "jgjjlq97g",
+    "jgz17n6zp"
+   ]
   }
  },
  "runs": [
@@ -891,12 +916,91 @@
    ]
   },
   {
+   "variant": "c2dlinear",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j5qj2vn7g",
+   "status": "CREATED"
+  },
+  {
+   "variant": "c2dlinear",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "j56k1wxvg",
+   "status": "CREATED"
+  },
+  {
+   "variant": "c2dlinear",
+   "runtime": "TFLITE",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp3ym6dxg",
+   "status": "CREATED"
+  },
+  {
+   "variant": "c2dlinear",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpvjw787p",
+   "status": "CREATED"
+  },
+  {
+   "variant": "c2dlinear",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgjjlq97g",
+   "status": "CREATED"
+  },
+  {
+   "variant": "c2dlinear",
+   "runtime": "QNN_DLC",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgz17n6zp",
+   "status": "CREATED"
+  },
+  {
    "variant": "stock",
    "runtime": "ONNX",
    "device": "S25",
    "repeat": 0,
    "job_id": "jgjjlqweg",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 381.603,
+   "layers": {
+    "NPU": 415,
+    "CPU": 50
+   },
+   "time_share_by_type": [
+    [
+     "image",
+     0.886
+    ],
+    [
+     "Gemm",
+     0.055
+    ],
+    [
+     "gemm",
+     0.018
+    ],
+    [
+     "Output",
+     0.012
+    ],
+    [
+     "Input",
+     0.008
+    ],
+    [
+     "Transpose",
+     0.007
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -904,7 +1008,38 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jpejvylv5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 377.482,
+   "layers": {
+    "NPU": 415,
+    "CPU": 50
+   },
+   "time_share_by_type": [
+    [
+     "image",
+     0.889
+    ],
+    [
+     "Gemm",
+     0.054
+    ],
+    [
+     "gemm",
+     0.016
+    ],
+    [
+     "Output",
+     0.011
+    ],
+    [
+     "Input",
+     0.008
+    ],
+    [
+     "Sub",
+     0.006
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -912,7 +1047,38 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jgz17n4xp",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 383.461,
+   "layers": {
+    "NPU": 415,
+    "CPU": 50
+   },
+   "time_share_by_type": [
+    [
+     "image",
+     0.888
+    ],
+    [
+     "Gemm",
+     0.053
+    ],
+    [
+     "gemm",
+     0.018
+    ],
+    [
+     "Output",
+     0.011
+    ],
+    [
+     "Input",
+     0.008
+    ],
+    [
+     "Sub",
+     0.006
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1064,7 +1230,37 @@
    "device": "S23",
    "repeat": 0,
    "job_id": "jgojv88k5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 89.885,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1072,7 +1268,7 @@
    "device": "S23",
    "repeat": 1,
    "job_id": "jpvjw77rp",
-   "status": "CREATED"
+   "status": "PROVISIONING_DEVICE"
   },
   {
    "variant": "stock",
@@ -1080,7 +1276,7 @@
    "device": "S23",
    "repeat": 2,
    "job_id": "jgjjlqqeg",
-   "status": "CREATED"
+   "status": "MEASURING_PERFORMANCE"
   },
   {
    "variant": "mlpmap",
