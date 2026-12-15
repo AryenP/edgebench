@@ -426,8 +426,15 @@ def mobilesam_finding():
     profiles = {v: _load_raw(f"qc_mobilesam_{v}_tflite_s25_profile.json") for v in ("stock", "mlpmap")}
     if d is None or None in profiles.values():
         return ""
-    cell = {(v, rt): _qc_cell(d["runs"], variant=v, runtime=rt, device="S25") for v in ("stock", "mlpmap") for rt in ("TFLITE", "QNN_DLC")}
-    if None in cell.values():
+
+    def ratio(rt, dev):
+        a = _qc_cell(d["runs"], variant="stock", runtime=rt, device=dev)
+        b = _qc_cell(d["runs"], variant="mlpmap", runtime=rt, device=dev)
+        return a["med"] / b["med"] if a and b else None
+
+    tfl = {dev: ratio("TFLITE", dev) for dev in ("S25", "S24", "S23", "S22")}
+    qnn = {dev: ratio("QNN_DLC", dev) for dev in ("S25", "S24", "S23", "S22")}
+    if None in tfl.values() or None in qnn.values():
         return ""
 
     def ms(v, kind):
@@ -435,14 +442,18 @@ def mobilesam_finding():
 
     total = sum(x["execution_time"] for x in profiles["stock"]["execution_detail"]) / 1000
     hot = ms("stock", "RESHAPE") + ms("stock", "FULLY_CONNECTED")
-    speedup = cell["stock", "TFLITE"]["med"] / cell["mlpmap", "TFLITE"]["med"]
-    return (f"\n8. **Qualcomm's Segment Anything encoder runs {speedup:.0f}× faster on TFLite, and faster on QNN DLC too, after an exact rewrite.** "
-            f"In qai_hub_models' MobileSAM encoder on TFLite, RESHAPE and FULLY_CONNECTED layers take {hot:.0f} of {total:.0f} ms of "
-            "layer time: two reshapes that flatten a depthwise conv output, and MLP Linear layers fed rank-3 input. Running each "
-            "TinyViT block's MLP on the (B, H, W, C) map and flattening after it (same outputs) takes Galaxy S25 TFLite from "
-            f"{cell['stock', 'TFLITE']['med']:.0f} to {cell['mlpmap', 'TFLITE']['med']:.1f} ms and QNN DLC from "
-            f"{cell['stock', 'QNN_DLC']['med']:.1f} to {cell['mlpmap', 'QNN_DLC']['med']:.1f} ms (Table 11).")
-
+    newer = [tfl[k] for k in ("S25", "S24", "S23")]
+    s22_stock = _qc_cell(d["runs"], variant="stock", runtime="TFLITE", device="S22")["med"]
+    s25_stock = _qc_cell(d["runs"], variant="stock", runtime="TFLITE", device="S25")["med"]
+    qnn_txt = "faster on QNN DLC on all four" if min(qnn.values()) > 1 else "mixed on QNN DLC"
+    return (f"\n8. **Qualcomm's Segment Anything encoder runs {min(newer):.0f}–{max(newer):.0f}× faster on TFLite on Galaxy S23–S25 after an "
+            "exact rewrite.** In qai_hub_models' MobileSAM encoder on TFLite (Galaxy S25), RESHAPE and FULLY_CONNECTED layers take "
+            f"{hot:.0f} of {total:.0f} ms of layer time: two reshapes that flatten a depthwise conv output, and MLP Linear layers fed "
+            "rank-3 input. Running each TinyViT block's MLP on the (B, H, W, C) map and flattening after it (same outputs) makes TFLite "
+            f"{tfl['S25']:.1f}× faster on Galaxy S25, {tfl['S24']:.1f}× on S24 and {tfl['S23']:.1f}× on S23. On Galaxy S22, whose stock "
+            f"TFLite run is already {s25_stock / s22_stock:.1f}× faster than the S25's, the gain is {(1 - 1 / tfl['S22']) * 100:.0f}%. "
+            f"The same graph is {qnn_txt} devices: {', '.join(f'{(1 - 1 / v) * 100:.0f}%' for v in qnn.values())} less time "
+            "(S25, S24, S23, S22; Table 11).")
 
 def table0(df):
     """Headline: one row per step of the optimisation path."""

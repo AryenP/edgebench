@@ -55,7 +55,7 @@ GPU rows: scope S1 (model compute, tensors on device), median of 3 fresh-process
    subgraphs. With the optimizer off the whole model runs on TensorRT and scores 65.0.
 <!-- BEGIN:qcfinding -->
 7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** In qai_hub_models' ResNet-(2+1)D compiled for TFLite, 92 of 95 ops run on rank-5 tensors, and each rank-5 `PAD` costs 26–31 ns per output element ([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json)); the QNN DLC build of the same model folds that padding into its convolutions and has no `PAD` among its 88 layers. Running each `Conv3d` as one `Conv2d` over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite 12–22× faster in float on Galaxy S25 / S24 / S23, and 48–180× faster in w8a8 on Galaxy S25 (Table 8). QNN DLC gets slower with the rewritten graph, so it is a TFLite-only change. The same check on Qualcomm's YOLOX recipe found a smaller 1.4–9.7% gain from running the Focus stem as a conv (Table 10).
-8. **Qualcomm's Segment Anything encoder runs 13× faster on TFLite, and faster on QNN DLC too, after an exact rewrite.** In qai_hub_models' MobileSAM encoder on TFLite, RESHAPE and FULLY_CONNECTED layers take 576 of 740 ms of layer time: two reshapes that flatten a depthwise conv output, and MLP Linear layers fed rank-3 input. Running each TinyViT block's MLP on the (B, H, W, C) map and flattening after it (same outputs) takes Galaxy S25 TFLite from 545 to 41.4 ms and QNN DLC from 48.3 to 41.5 ms (Table 11).
+8. **Qualcomm's Segment Anything encoder runs 10–13× faster on TFLite on Galaxy S23–S25 after an exact rewrite.** In qai_hub_models' MobileSAM encoder on TFLite (Galaxy S25), RESHAPE and FULLY_CONNECTED layers take 576 of 740 ms of layer time: two reshapes that flatten a depthwise conv output, and MLP Linear layers fed rank-3 input. Running each TinyViT block's MLP on the (B, H, W, C) map and flattening after it (same outputs) makes TFLite 13.2× faster on Galaxy S25, 10.8× on S24 and 9.8× on S23. On Galaxy S22, whose stock TFLite run is already 2.1× faster than the S25's, the gain is 9%. The same graph is faster on QNN DLC on all four devices: 14%, 3%, 12%, 32% less time (S25, S24, S23, S22; Table 11).
 <!-- END:qcfinding -->
 
 ## Results
@@ -288,13 +288,13 @@ TFLite, channel-last input, as in `Model.get_hub_compile_options`. AI Hub statis
 |---|---|---|---|---|---|---|
 | Galaxy S25 | TFLite | 428.939 | 544.62 (541.61–545.25) | 543.88 (536.35–549.57) | 41.40 (41.22–41.57) | 13× faster |
 | Galaxy S25 | QNN DLC | 48.886 | 48.29 (47.82–49.34) | 47.70 (46.82–47.92) | 41.49 (41.40–42.23) | 14.1% faster |
-| Galaxy S25 | ONNX | 380.233 | 381.60 (377.48–383.46) | — | — | — |
-| Galaxy S24 | TFLite | 490.256 | — | — | — | — |
-| Galaxy S24 | QNN DLC | 79.943 | — | — | — | — |
-| Galaxy S23 | TFLite | — | — | — | — | — |
-| Galaxy S23 | QNN DLC | — | — | — | — | — |
-| Galaxy S22 | TFLite | 195.122 | — | — | — | — |
-| Galaxy S22 | QNN DLC | 301.859 | — | — | — | — |
+| Galaxy S25 | ONNX | 380.233 | 381.60 (377.48–383.46) | — | 118.60 (117.71–119.37) | 3.2× faster |
+| Galaxy S24 | TFLite | 490.256 | 601.03 (588.88–601.85) | — | 55.76 (55.42–55.95) | 11× faster |
+| Galaxy S24 | QNN DLC | 79.943 | 58.64 (58.47–58.69) | — | 56.65 (56.07–56.77) | 3.4% faster |
+| Galaxy S23 | TFLite | — | 766.32 (765.46–772.65) | — | 78.42 (77.81–78.64) | 9.8× faster |
+| Galaxy S23 | QNN DLC | — | 89.89 (89.56–89.95) | — | 79.09 (78.74–79.41) | 12.0% faster |
+| Galaxy S22 | TFLite | 195.122 | 260.53 (260.01–260.99) | — | 236.45 (235.51–236.78) | 9.2% faster |
+| Galaxy S22 | QNN DLC | 301.859 | 302.49 (302.43–303.71) | — | 206.25 (205.92–207.23) | 31.8% faster |
 
 Float, 1024×1024 input, qai_hub_models 0.68.0 recipe; the variants apply [`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py), whose PyTorch output differs from stock by at most 0.0. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)
 <!-- END:table11 -->

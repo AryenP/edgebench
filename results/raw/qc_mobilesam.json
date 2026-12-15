@@ -1086,7 +1086,38 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "j5wj941mg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 117.711,
+   "layers": {
+    "NPU": 388,
+    "CPU": 50
+   },
+   "time_share_by_type": [
+    [
+     "image",
+     0.791
+    ],
+    [
+     "Gemm",
+     0.11
+    ],
+    [
+     "gemm",
+     0.035
+    ],
+    [
+     "Transpose",
+     0.013
+    ],
+    [
+     "Sub",
+     0.012
+    ],
+    [
+     "Output",
+     0.011
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1094,7 +1125,38 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jg964dx8g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 118.6,
+   "layers": {
+    "NPU": 388,
+    "CPU": 50
+   },
+   "time_share_by_type": [
+    [
+     "image",
+     0.805
+    ],
+    [
+     "Gemm",
+     0.096
+    ],
+    [
+     "gemm",
+     0.035
+    ],
+    [
+     "Transpose",
+     0.013
+    ],
+    [
+     "Sub",
+     0.012
+    ],
+    [
+     "Output",
+     0.011
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1102,7 +1164,38 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jp1r86v75",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 119.372,
+   "layers": {
+    "NPU": 388,
+    "CPU": 50
+   },
+   "time_share_by_type": [
+    [
+     "image",
+     0.806
+    ],
+    [
+     "Gemm",
+     0.095
+    ],
+    [
+     "gemm",
+     0.033
+    ],
+    [
+     "Transpose",
+     0.013
+    ],
+    [
+     "Sub",
+     0.012
+    ],
+    [
+     "Output",
+     0.011
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1110,7 +1203,37 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jgdjv2zzg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 588.882,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.398
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.388
+    ],
+    [
+     "BATCH_MATMUL",
+     0.062
+    ],
+    [
+     "SOFTMAX",
+     0.037
+    ],
+    [
+     "ADD",
+     0.032
+    ],
+    [
+     "MUL",
+     0.021
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1118,7 +1241,37 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "j57qd979p",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 601.03,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.399
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.388
+    ],
+    [
+     "BATCH_MATMUL",
+     0.062
+    ],
+    [
+     "SOFTMAX",
+     0.036
+    ],
+    [
+     "ADD",
+     0.032
+    ],
+    [
+     "MUL",
+     0.021
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1126,7 +1279,37 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jp4zw391g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 601.847,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.398
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.389
+    ],
+    [
+     "BATCH_MATMUL",
+     0.062
+    ],
+    [
+     "SOFTMAX",
+     0.036
+    ],
+    [
+     "ADD",
+     0.032
+    ],
+    [
+     "MUL",
+     0.021
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1134,7 +1317,37 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jpxw1xdl5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 58.47,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1142,7 +1355,37 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "j5mjz8d95",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 58.644,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1150,7 +1393,37 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jgnjek7qp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 58.685,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1158,7 +1431,37 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jprzywn75",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 55.763,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.273
+    ],
+    [
+     "SOFTMAX",
+     0.153
+    ],
+    [
+     "MUL",
+     0.114
+    ],
+    [
+     "ADD",
+     0.088
+    ],
+    [
+     "SUB",
+     0.082
+    ],
+    [
+     "GELU",
+     0.081
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1166,7 +1469,37 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jpy9dm7l5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 55.95,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.273
+    ],
+    [
+     "SOFTMAX",
+     0.153
+    ],
+    [
+     "MUL",
+     0.115
+    ],
+    [
+     "ADD",
+     0.088
+    ],
+    [
+     "SUB",
+     0.082
+    ],
+    [
+     "GELU",
+     0.08
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1174,7 +1507,37 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jp0nr6vn5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 55.423,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.273
+    ],
+    [
+     "SOFTMAX",
+     0.153
+    ],
+    [
+     "MUL",
+     0.114
+    ],
+    [
+     "ADD",
+     0.088
+    ],
+    [
+     "SUB",
+     0.082
+    ],
+    [
+     "GELU",
+     0.08
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1182,7 +1545,37 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jp8l714og",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 56.767,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1190,7 +1583,37 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jgkjy89np",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 56.648,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1198,7 +1621,37 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "j5qj2vmog",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 56.067,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1206,7 +1659,37 @@
    "device": "S23",
    "repeat": 0,
    "job_id": "jgljkllm5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 766.316,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.386
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.371
+    ],
+    [
+     "BATCH_MATMUL",
+     0.073
+    ],
+    [
+     "ADD",
+     0.041
+    ],
+    [
+     "SOFTMAX",
+     0.039
+    ],
+    [
+     "SUB",
+     0.022
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1214,7 +1697,37 @@
    "device": "S23",
    "repeat": 1,
    "job_id": "j56k1wwyg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 772.654,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.388
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.373
+    ],
+    [
+     "BATCH_MATMUL",
+     0.073
+    ],
+    [
+     "SOFTMAX",
+     0.04
+    ],
+    [
+     "ADD",
+     0.037
+    ],
+    [
+     "SUB",
+     0.022
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1222,7 +1735,37 @@
    "device": "S23",
    "repeat": 2,
    "job_id": "jp3ym66ng",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 765.46,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.386
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.373
+    ],
+    [
+     "BATCH_MATMUL",
+     0.073
+    ],
+    [
+     "SOFTMAX",
+     0.04
+    ],
+    [
+     "ADD",
+     0.038
+    ],
+    [
+     "SUB",
+     0.022
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1268,7 +1811,37 @@
    "device": "S23",
    "repeat": 1,
    "job_id": "jpvjw77rp",
-   "status": "PROVISIONING_DEVICE"
+   "status": "SUCCESS",
+   "min_ms": 89.949,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1276,7 +1849,37 @@
    "device": "S23",
    "repeat": 2,
    "job_id": "jgjjlqqeg",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 89.555,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1284,7 +1887,37 @@
    "device": "S23",
    "repeat": 0,
    "job_id": "jpejvyyv5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 78.423,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.281
+    ],
+    [
+     "SOFTMAX",
+     0.15
+    ],
+    [
+     "MUL",
+     0.1
+    ],
+    [
+     "ADD",
+     0.094
+    ],
+    [
+     "SUB",
+     0.083
+    ],
+    [
+     "GELU",
+     0.077
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1292,7 +1925,37 @@
    "device": "S23",
    "repeat": 1,
    "job_id": "jgz17nnxp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 78.637,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.282
+    ],
+    [
+     "SOFTMAX",
+     0.15
+    ],
+    [
+     "MUL",
+     0.1
+    ],
+    [
+     "ADD",
+     0.094
+    ],
+    [
+     "SUB",
+     0.083
+    ],
+    [
+     "GELU",
+     0.076
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1300,7 +1963,37 @@
    "device": "S23",
    "repeat": 2,
    "job_id": "j5wj944mg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 77.808,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.281
+    ],
+    [
+     "SOFTMAX",
+     0.151
+    ],
+    [
+     "MUL",
+     0.1
+    ],
+    [
+     "ADD",
+     0.095
+    ],
+    [
+     "SUB",
+     0.083
+    ],
+    [
+     "GELU",
+     0.077
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1308,7 +2001,37 @@
    "device": "S23",
    "repeat": 0,
    "job_id": "jg964dd8g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 78.737,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1316,7 +2039,37 @@
    "device": "S23",
    "repeat": 1,
    "job_id": "jp1r86675",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 79.406,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1324,7 +2077,37 @@
    "device": "S23",
    "repeat": 2,
    "job_id": "j57qd999p",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 79.086,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1332,7 +2115,37 @@
    "device": "S22",
    "repeat": 0,
    "job_id": "jp4zw331g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 260.527,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.44
+    ],
+    [
+     "BATCH_MATMUL",
+     0.146
+    ],
+    [
+     "SOFTMAX",
+     0.079
+    ],
+    [
+     "ADD",
+     0.063
+    ],
+    [
+     "RESHAPE",
+     0.051
+    ],
+    [
+     "SUB",
+     0.046
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1340,7 +2153,37 @@
    "device": "S22",
    "repeat": 1,
    "job_id": "jpxw1xxl5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 260.989,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.44
+    ],
+    [
+     "BATCH_MATMUL",
+     0.146
+    ],
+    [
+     "SOFTMAX",
+     0.079
+    ],
+    [
+     "ADD",
+     0.063
+    ],
+    [
+     "RESHAPE",
+     0.051
+    ],
+    [
+     "MUL",
+     0.046
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1348,7 +2191,37 @@
    "device": "S22",
    "repeat": 2,
    "job_id": "j5mjz8895",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 260.011,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.44
+    ],
+    [
+     "BATCH_MATMUL",
+     0.146
+    ],
+    [
+     "SOFTMAX",
+     0.079
+    ],
+    [
+     "ADD",
+     0.063
+    ],
+    [
+     "RESHAPE",
+     0.052
+    ],
+    [
+     "SUB",
+     0.046
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1356,7 +2229,37 @@
    "device": "S22",
    "repeat": 0,
    "job_id": "jgnjekkqp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 303.71,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1364,7 +2267,37 @@
    "device": "S22",
    "repeat": 1,
    "job_id": "jprzyww75",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 302.488,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -1372,7 +2305,37 @@
    "device": "S22",
    "repeat": 2,
    "job_id": "jp22meeqp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 302.43,
+   "layers": {
+    "NPU": 519
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1380,7 +2343,37 @@
    "device": "S22",
    "repeat": 0,
    "job_id": "jpy9dmml5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 235.511,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.459
+    ],
+    [
+     "BATCH_MATMUL",
+     0.15
+    ],
+    [
+     "SOFTMAX",
+     0.083
+    ],
+    [
+     "ADD",
+     0.056
+    ],
+    [
+     "SUB",
+     0.048
+    ],
+    [
+     "MUL",
+     0.047
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1388,7 +2381,37 @@
    "device": "S22",
    "repeat": 1,
    "job_id": "jp0nr66n5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 236.777,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.456
+    ],
+    [
+     "BATCH_MATMUL",
+     0.152
+    ],
+    [
+     "SOFTMAX",
+     0.083
+    ],
+    [
+     "ADD",
+     0.056
+    ],
+    [
+     "MUL",
+     0.048
+    ],
+    [
+     "SUB",
+     0.047
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1396,7 +2419,37 @@
    "device": "S22",
    "repeat": 2,
    "job_id": "jp8l711og",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 236.451,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "GELU",
+     0.458
+    ],
+    [
+     "BATCH_MATMUL",
+     0.151
+    ],
+    [
+     "SOFTMAX",
+     0.083
+    ],
+    [
+     "ADD",
+     0.056
+    ],
+    [
+     "SUB",
+     0.047
+    ],
+    [
+     "MUL",
+     0.047
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1404,7 +2457,37 @@
    "device": "S22",
    "repeat": 0,
    "job_id": "jgkjy88np",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 207.234,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1412,7 +2495,37 @@
    "device": "S22",
    "repeat": 1,
    "job_id": "j5qj2vvog",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 206.251,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -1420,7 +2533,37 @@
    "device": "S22",
    "repeat": 2,
    "job_id": "jgljklxm5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 205.922,
+   "layers": {
+    "NPU": 459
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Mul",
+     0.0
+    ],
+    [
+     "/image",
+     0.0
+    ],
+    [
+     "Transpose",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ]
+   ]
   }
  ],
  "outputs": {}

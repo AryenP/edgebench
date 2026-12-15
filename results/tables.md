@@ -195,12 +195,12 @@ TFLite, channel-last input, as in `Model.get_hub_compile_options`. AI Hub statis
 |---|---|---|---|---|---|---|
 | Galaxy S25 | TFLite | 428.939 | 544.62 (541.61–545.25) | 543.88 (536.35–549.57) | 41.40 (41.22–41.57) | 13× faster |
 | Galaxy S25 | QNN DLC | 48.886 | 48.29 (47.82–49.34) | 47.70 (46.82–47.92) | 41.49 (41.40–42.23) | 14.1% faster |
-| Galaxy S25 | ONNX | 380.233 | 381.60 (377.48–383.46) | — | — | — |
-| Galaxy S24 | TFLite | 490.256 | — | — | — | — |
-| Galaxy S24 | QNN DLC | 79.943 | — | — | — | — |
-| Galaxy S23 | TFLite | — | — | — | — | — |
-| Galaxy S23 | QNN DLC | — | — | — | — | — |
-| Galaxy S22 | TFLite | 195.122 | — | — | — | — |
-| Galaxy S22 | QNN DLC | 301.859 | — | — | — | — |
+| Galaxy S25 | ONNX | 380.233 | 381.60 (377.48–383.46) | — | 118.60 (117.71–119.37) | 3.2× faster |
+| Galaxy S24 | TFLite | 490.256 | 601.03 (588.88–601.85) | — | 55.76 (55.42–55.95) | 11× faster |
+| Galaxy S24 | QNN DLC | 79.943 | 58.64 (58.47–58.69) | — | 56.65 (56.07–56.77) | 3.4% faster |
+| Galaxy S23 | TFLite | — | 766.32 (765.46–772.65) | — | 78.42 (77.81–78.64) | 9.8× faster |
+| Galaxy S23 | QNN DLC | — | 89.89 (89.56–89.95) | — | 79.09 (78.74–79.41) | 12.0% faster |
+| Galaxy S22 | TFLite | 195.122 | 260.53 (260.01–260.99) | — | 236.45 (235.51–236.78) | 9.2% faster |
+| Galaxy S22 | QNN DLC | 301.859 | 302.49 (302.43–303.71) | — | 206.25 (205.92–207.23) | 31.8% faster |
 
 Float, 1024×1024 input, qai_hub_models 0.68.0 recipe; the variants apply [`patch_tinyvit`](edgebench/hub/tinyvit_rank4.py), whose PyTorch output differs from stock by at most 0.0. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_mobilesam.json`](results/raw/qc_mobilesam.json)
