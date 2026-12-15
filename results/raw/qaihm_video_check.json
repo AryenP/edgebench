@@ -1,0 +1,62 @@
+{
+ "clip_shape": [
+  1,
+  3,
+  16,
+  112,
+  112
+ ],
+ "models": {
+  "resnet_2plus1d": {
+   "top5_stock": [
+    "surfing water",
+    "kitesurfing",
+    "windsurfing",
+    "jetskiing",
+    "catching or throwing frisbee"
+   ],
+   "top5_rewritten": [
+    "surfing water",
+    "kitesurfing",
+    "windsurfing",
+    "jetskiing",
+    "catching or throwing frisbee"
+   ],
+   "max_abs_prob_diff": 1.7881393432617188e-07
+  },
+  "resnet_mixed": {
+   "top5_stock": [
+    "windsurfing",
+    "kitesurfing",
+    "surfing water",
+    "jetskiing",
+    "sailing"
+   ],
+   "top5_rewritten": [
+    "windsurfing",
+    "kitesurfing",
+    "surfing water",
+    "jetskiing",
+    "sailing"
+   ],
+   "max_abs_prob_diff": 2.1827872842550278e-10
+  },
+  "resnet_3d": {
+   "top5_stock": [
+    "surfing water",
+    "kitesurfing",
+    "windsurfing",
+    "jetskiing",
+    "water sliding"
+   ],
+   "top5_rewritten": [
+    "surfing water",
+    "kitesurfing",
+    "windsurfing",
+    "jetskiing",
+    "water sliding"
+   ],
+   "max_abs_prob_diff": 1.7881393432617188e-07
+  }
+ }
+}
