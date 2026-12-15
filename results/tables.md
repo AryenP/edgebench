@@ -121,16 +121,16 @@ QAT = 3 epochs of self-distillation from the FP32 model on VOC JPEGs outside the
 | ResNet-(2+1)D | w8a8 | TFLite | Galaxy S25 | 496.83 (492.62–497.32) | 2.75 (2.75–2.76) | 180× faster |
 | ResNet-(2+1)D | float | QNN DLC | Galaxy S25 | 7.08 (7.08–7.09) | 11.82 (11.64–11.84) | 1.67× slower |
 | ResNet-(2+1)D | w8a8 | QNN DLC | Galaxy S25 | 2.20 (2.19–2.23) | 6.02 (6.01–6.05) | 2.74× slower |
-| ResNet-(2+1)D | float | ONNX | Galaxy S25 | — | — | — |
-| ResNet-(2+1)D | w8a8 | ONNX | Galaxy S25 | — | — | — |
+| ResNet-(2+1)D | float | ONNX | Galaxy S25 | 7.02 (7.01–7.03) | — | — |
+| ResNet-(2+1)D | w8a8 | ONNX | Galaxy S25 | 2.15 (2.14–2.19) | 3.30 (3.30–3.33) | 1.54× slower |
 | ResNet-Mixed | float | TFLite | Galaxy S25 | 177.70 (172.21–177.71) | 8.42 (8.41–8.43) | 21× faster |
 | ResNet-Mixed | float | TFLite | Galaxy S24 | 201.79 (200.04–203.91) | 9.82 (9.82–9.82) | 21× faster |
 | ResNet-Mixed | float | TFLite | Galaxy S23 | 247.05 (246.74–256.94) | 13.19 (13.15–13.26) | 19× faster |
 | ResNet-Mixed | w8a8 | TFLite | Galaxy S25 | 327.93 (327.87–328.65) | 2.19 (2.19–2.19) | 150× faster |
 | ResNet-Mixed | float | QNN DLC | Galaxy S25 | 7.47 (7.47–7.48) | 7.67 (7.66–7.68) | 2.6% slower |
 | ResNet-Mixed | w8a8 | QNN DLC | Galaxy S25 | 2.18 (2.18–2.19) | 3.51 (3.49–3.51) | 1.61× slower |
-| ResNet-Mixed | float | ONNX | Galaxy S25 | — | — | — |
-| ResNet-Mixed | w8a8 | ONNX | Galaxy S25 | — | — | — |
+| ResNet-Mixed | float | ONNX | Galaxy S25 | 7.68 (7.68–7.68) | 7.52 (7.52–7.53) | 2.1% faster |
+| ResNet-Mixed | w8a8 | ONNX | Galaxy S25 | 2.24 (2.23–2.24) | — | — |
 | ResNet-3D | float | TFLite | Galaxy S25 | 163.74 (162.51–164.85) | 10.75 (10.75–10.75) | 15× faster |
 | ResNet-3D | float | TFLite | Galaxy S24 | 170.82 (162.25–171.10) | 13.90 (13.60–14.05) | 12× faster |
 | ResNet-3D | float | TFLite | Galaxy S23 | 230.10 (227.53–231.73) | 19.34 (19.18–19.48) | 12× faster |
