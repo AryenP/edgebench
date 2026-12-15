@@ -1,0 +1,660 @@
+{
+ "ops_by_type_and_rank": {
+  "SUB@4": 3,
+  "MUL@4": 19,
+  "PAD@4": 14,
+  "CONV_2D@4": 14,
+  "GELU@4": 13,
+  "DEPTHWISE_CONV_2D@4": 15,
+  "ADD@4": 21,
+  "RESHAPE@4": 94,
+  "TRANSPOSE@4": 60,
+  "MEAN@3": 40,
+  "SQUARED_DIFFERENCE@3": 20,
+  "ADD@3": 57,
+  "RSQRT@3": 20,
+  "MUL@3": 60,
+  "SUB@3": 20,
+  "FULLY_CONNECTED@3": 40,
+  "STRIDED_SLICE@4": 40,
+  "BATCH_MATMUL@4": 20,
+  "SOFTMAX@4": 10,
+  "GELU@3": 10,
+  "MEAN@4": 4,
+  "SQUARED_DIFFERENCE@4": 2,
+  "RSQRT@4": 2
+ },
+ "ms_by_type_and_rank": {
+  "RESHAPE@4": 291.875,
+  "BATCH_MATMUL@4": 48.357,
+  "SOFTMAX@4": 26.916,
+  "ADD@3": 19.334,
+  "MUL@4": 17.38,
+  "SUB@4": 15.215,
+  "STRIDED_SLICE@4": 11.448,
+  "ADD@4": 6.573,
+  "TRANSPOSE@4": 5.585,
+  "CONV_2D@4": 0.366,
+  "PAD@4": 0.0,
+  "MEAN@3": 0.0,
+  "SQUARED_DIFFERENCE@3": 0.0,
+  "RSQRT@3": 0.0,
+  "MUL@3": 0.0,
+  "SUB@3": 0.0,
+  "MEAN@4": 0.0,
+  "SQUARED_DIFFERENCE@4": 0.0,
+  "RSQRT@4": 0.0
+ },
+ "slowest_ops": [
+  {
+   "op": "RESHAPE@4",
+   "tensor": "model/tf.reshape_20/Reshape",
+   "in": [
+    [
+     1,
+     128,
+     128,
+     128
+    ],
+    [
+     3
+    ]
+   ],
+   "out": [
+    [
+     1,
+     16384,
+     128
+    ]
+   ],
+   "ms": 139.83
+  },
+  {
+   "op": "RESHAPE@4",
+   "tensor": "model/tf.reshape_10/Reshape",
+   "in": [
+    [
+     1,
+     128,
+     128,
+     128
+    ],
+    [
+     3
+    ]
+   ],
+   "out": [
+    [
+     1,
+     16384,
+     128
+    ]
+   ],
+   "ms": 137.896
+  },
+  {
+   "op": "SUB@4",
+   "tensor": "model/tf.math.subtract/Sub",
+   "in": [
+    [
+     1,
+     1024,
+     1024,
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   "out": [
+    [
+     1,
+     1024,
+     1024,
+     3
+    ]
+   ],
+   "ms": 15.215
+  },
+  {
+   "op": "BATCH_MATMUL@4",
+   "tensor": "model/tf.linalg.matmul_56/MatMul",
+   "in": [
+    [
+     100,
+     10,
+     49,
+     49
+    ],
+    [
+     100,
+     10,
+     49,
+     32
+    ]
+   ],
+   "out": [
+    [
+     100,
+     10,
+     49,
+     32
+    ]
+   ],
+   "ms": 6.975
+  },
+  {
+   "op": "BATCH_MATMUL@4",
+   "tensor": "model/tf.linalg.matmul_50/MatMul",
+   "in": [
+    [
+     100,
+     10,
+     49,
+     49
+    ],
+    [
+     100,
+     10,
+     49,
+     32
+    ]
+   ],
+   "out": [
+    [
+     100,
+     10,
+     49,
+     32
+    ]
+   ],
+   "ms": 6.962
+  },
+  {
+   "op": "BATCH_MATMUL@4",
+   "tensor": "model/tf.linalg.matmul_7/MatMul",
+   "in": [
+    [
+     361,
+     4,
+     49,
+     32
+    ],
+    [
+     361,
+     4,
+     32,
+     49
+    ]
+   ],
+   "out": [
+    [
+     361,
+     4,
+     49,
+     49
+    ]
+   ],
+   "ms": 4.604
+  },
+  {
+   "op": "ADD@3",
+   "tensor": "model/tf.math.add_28/Add",
+   "in": [
+    [
+     1,
+     16384,
+     128
+    ],
+    [
+     1,
+     16384,
+     128
+    ]
+   ],
+   "out": [
+    [
+     1,
+     16384,
+     128
+    ]
+   ],
+   "ms": 4.387
+  },
+  {
+   "op": "BATCH_MATMUL@4",
+   "tensor": "model/tf.linalg.matmul_1/MatMul",
+   "in": [
+    [
+     361,
+     4,
+     49,
+     32
+    ],
+    [
+     361,
+     4,
+     32,
+     49
+    ]
+   ],
+   "out": [
+    [
+     361,
+     4,
+     49,
+     49
+    ]
+   ],
+   "ms": 4.305
+  },
+  {
+   "op": "ADD@3",
+   "tensor": "model/tf.math.add_20/Add",
+   "in": [
+    [
+     1,
+     16384,
+     128
+    ],
+    [
+     1,
+     16384,
+     128
+    ]
+   ],
+   "out": [
+    [
+     1,
+     16384,
+     128
+    ]
+   ],
+   "ms": 3.81
+  },
+  {
+   "op": "SOFTMAX@4",
+   "tensor": "model/tf.nn.softmax_1/Softmax",
+   "in": [
+    [
+     361,
+     4,
+     49,
+     49
+    ]
+   ],
+   "out": [
+    [
+     361,
+     4,
+     49,
+     49
+    ]
+   ],
+   "ms": 3.512
+  },
+  {
+   "op": "SOFTMAX@4",
+   "tensor": "model/tf.nn.softmax/Softmax",
+   "in": [
+    [
+     361,
+     4,
+     49,
+     49
+    ]
+   ],
+   "out": [
+    [
+     361,
+     4,
+     49,
+     49
+    ]
+   ],
+   "ms": 3.475
+  },
+  {
+   "op": "BATCH_MATMUL@4",
+   "tensor": "model/tf.linalg.matmul_55/MatMul",
+   "in": [
+    [
+     100,
+     10,
+     49,
+     32
+    ],
+    [
+     100,
+     10,
+     32,
+     49
+    ]
+   ],
+   "out": [
+    [
+     100,
+     10,
+     49,
+     49
+    ]
+   ],
+   "ms": 3.208
+  },
+  {
+   "op": "BATCH_MATMUL@4",
+   "tensor": "model/tf.linalg.matmul_49/MatMul",
+   "in": [
+    [
+     100,
+     10,
+     49,
+     32
+    ],
+    [
+     100,
+     10,
+     32,
+     49
+    ]
+   ],
+   "out": [
+    [
+     100,
+     10,
+     49,
+     49
+    ]
+   ],
+   "ms": 3.185
+  },
+  {
+   "op": "BATCH_MATMUL@4",
+   "tensor": "model/tf.linalg.matmul_8/MatMul",
+   "in": [
+    [
+     361,
+     4,
+     49,
+     49
+    ],
+    [
+     361,
+     4,
+     49,
+     32
+    ]
+   ],
+   "out": [
+    [
+     361,
+     4,
+     49,
+     32
+    ]
+   ],
+   "ms": 2.757
+  },
+  {
+   "op": "SOFTMAX@4",
+   "tensor": "model/tf.nn.softmax_2/Softmax",
+   "in": [
+    [
+     25,
+     5,
+     196,
+     196
+    ]
+   ],
+   "out": [
+    [
+     25,
+     5,
+     196,
+     196
+    ]
+   ],
+   "ms": 2.549
+  }
+ ],
+ "pads": [
+  {
+   "tensor": "model/tf.compat.v1.pad/Pad",
+   "in": [
+    1,
+    1024,
+    1024,
+    3
+   ],
+   "out": [
+    1,
+    1025,
+    1025,
+    3
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_1/Pad",
+   "in": [
+    1,
+    512,
+    512,
+    32
+   ],
+   "out": [
+    1,
+    513,
+    513,
+    32
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_2/Pad",
+   "in": [
+    1,
+    256,
+    256,
+    128
+   ],
+   "out": [
+    1,
+    257,
+    257,
+    128
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_3/.image_encoder/1/0/Pad",
+   "in": [
+    1,
+    128,
+    128,
+    128
+   ],
+   "out": [
+    1,
+    133,
+    133,
+    128
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_4/.image_encoder/1/1/Pad",
+   "in": [
+    1,
+    128,
+    128,
+    128
+   ],
+   "out": [
+    1,
+    133,
+    133,
+    128
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_5/Pad",
+   "in": [
+    1,
+    128,
+    128,
+    160
+   ],
+   "out": [
+    1,
+    129,
+    129,
+    160
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_6/.image_encoder/2/0/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    160
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    160
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_7/.image_encoder/2/1/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    160
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    160
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_8/.image_encoder/2/2/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    160
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    160
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_9/.image_encoder/2/3/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    160
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    160
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_10/.image_encoder/2/4/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    160
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    160
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_11/.image_encoder/2/5/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    160
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    160
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_12/.image_encoder/3/0/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    320
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    320
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_13/.image_encoder/3/1/Pad",
+   "in": [
+    1,
+    64,
+    64,
+    320
+   ],
+   "out": [
+    1,
+    70,
+    70,
+    320
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "device": "Samsung Galaxy S25 (Family)",
+ "state": {
+  "stock": {
+   "ops_by_rank": {
+    "rank<=4": 958,
+    "Reshape@6": 40,
+    "Transpose@6": 20
+   },
+   "model_id": "mq8k229vp",
+   "options": {
+    "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
+    "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
+   },
+   "compile.float.TFLITE": "j5qj3434g",
+   "compile.float.QNN_DLC": "jglj3w385",
+   "profile.float.TFLITE": [
+    "jpvjv2vjp",
+    "jgjje3exg",
+    "jpejk6k15"
+   ],
+   "profile.float.QNN_DLC": [
+    "jgz1rzrkp",
+    "j5wjqy96g",
+    "jg96wo4lg"
+   ]
+  },
+  "rank4": {
+   "max_abs_diff_vs_stock": 0.0,
+   "ops_by_rank": {
+    "rank<=4": 1698
+   },
+   "model_id": "mnwe009pp",
+   "options": {
+    "TFLITE": "--target_runtime tflite --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings",
+    "QNN_DLC": "--target_runtime qnn_dlc  --output_names image_embeddings --force_channel_last_input image --force_channel_last_output image_embeddings"
+   },
+   "compile.float.TFLITE": "jp3yeoelg",
+   "compile.float.QNN_DLC": "jgoj3d3x5",
+   "profile.float.TFLITE": [
+    "jp1reo825",
+    "jgdjo6veg",
+    "j57qxodlp"
+   ],
+   "profile.float.QNN_DLC": [
+    "jp4zvewvg",
+    "jpxwy0115",
+    "j5mj39zw5"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jpvjv2vjp",
+   "status": "MEASURING_PERFORMANCE"
+  },
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "jgjje3exg",
+   "status": "SUCCESS",
+   "min_ms": 544.616,
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.394
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.382
+    ],
+    [
+     "BATCH_MATMUL",
+     0.066
+    ],
+    [
+     "ADD",
+     0.037
+    ],
+    [
+     "SOFTMAX",
+     0.036
+    ],
+    [
+     "MUL",
+     0.023
+    ]
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "jpejk6k15",
+   "status": "SUCCESS",
+   "min_ms": 541.605,
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.392
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.382
+    ],
+    [
+     "BATCH_MATMUL",
+     0.066
+    ],
+    [
+     "ADD",
+     0.038
+    ],
+    [
+     "SOFTMAX",
+     0.036
+    ],
+    [
+     "MUL",
+     0.024
+    ]
+   ]
+  },
+  {
+   "variant": "stock",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "jgz1rzrkp",
+   "status": "CREATED"
+  },
+  {
+   "variant": "stock",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "j5wjqy96g",
+   "status": "CREATED"
+  },
+  {
+   "variant": "stock",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "jg96wo4lg",
+   "status": "CREATED"
+  },
+  {
+   "variant": "rank4",
+   "runtime": "TFLITE",
+   "repeat": 0,
+   "job_id": "jp1reo825",
+   "status": "MEASURING_PERFORMANCE"
+  },
+  {
+   "variant": "rank4",
+   "runtime": "TFLITE",
+   "repeat": 1,
+   "job_id": "jgdjo6veg",
+   "status": "CREATED"
+  },
+  {
+   "variant": "rank4",
+   "runtime": "TFLITE",
+   "repeat": 2,
+   "job_id": "j57qxodlp",
+   "status": "CREATED"
+  },
+  {
+   "variant": "rank4",
+   "runtime": "QNN_DLC",
+   "repeat": 0,
+   "job_id": "jp4zvewvg",
+   "status": "CREATED"
+  },
+  {
+   "variant": "rank4",
+   "runtime": "QNN_DLC",
+   "repeat": 1,
+   "job_id": "jpxwy0115",
+   "status": "CREATED"
+  },
+  {
+   "variant": "rank4",
+   "runtime": "QNN_DLC",
+   "repeat": 2,
+   "job_id": "j5mj39zw5",
+   "status": "CREATED"
+  }
+ ]
+}

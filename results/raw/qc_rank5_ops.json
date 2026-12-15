@@ -742,7 +742,25 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jgkj36qop",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 2.433,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -750,7 +768,25 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "j5qj34rmg",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 2.413,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -832,7 +868,15 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "j56knoz7g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.193,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.448
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -840,7 +884,15 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jp3yeo1zg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.198,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.443
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -848,7 +900,15 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jgoj3dnd5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.231,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.444
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -934,7 +994,25 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jpvjv2rmp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.298,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -942,7 +1020,25 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jgjje328g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.212,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -950,7 +1046,25 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jpejk6w05",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.332,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "pad4c",

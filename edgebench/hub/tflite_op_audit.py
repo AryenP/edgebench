@@ -1,4 +1,5 @@
-"""Audit a compiled .tflite model: ops by type and tensor rank, and the cost of each PAD.
+"""Audit a compiled .tflite model: ops and profiled time by type and tensor rank, the slowest ops,
+and the cost of each PAD.
 
     python -m edgebench.hub.tflite_op_audit model.tflite [--profile profile.json] [--out audit.json]
 
@@ -36,6 +37,8 @@ def audit(model_path: Path, profile: dict[str, Any] | None = None) -> dict[str, 
         for d in (profile or {}).get("execution_detail", [])
     }
     ops_by_rank: dict[str, int] = {}
+    ms_by_rank: dict[str, float] = {}
+    timed = []
     pads = []
     for i in range(graph.OperatorsLength()):
         op = graph.Operators(i)
@@ -47,9 +50,14 @@ def audit(model_path: Path, profile: dict[str, Any] | None = None) -> dict[str, 
         outputs = [shape(op.Outputs(j)) for j in range(op.OutputsLength())]
         key = f"{name}@{max(len(s) for s in inputs + outputs)}"
         ops_by_rank[key] = ops_by_rank.get(key, 0) + 1
+        tensor = graph.Tensors(op.Outputs(0)).Name().decode()
+        ms = times.get(tensor)
+        if ms is not None:
+            ms_by_rank[key] = ms_by_rank.get(key, 0.0) + ms
+            timed.append(
+                {"op": key, "tensor": tensor, "in": inputs, "out": outputs, "ms": ms}
+            )
         if name == "PAD":
-            tensor = graph.Tensors(op.Outputs(0)).Name().decode()
-            ms = times.get(tensor)
             pads.append(
                 {
                     "tensor": tensor,
@@ -61,7 +69,14 @@ def audit(model_path: Path, profile: dict[str, Any] | None = None) -> dict[str, 
                     else None,
                 }
             )
-    return {"ops_by_type_and_rank": ops_by_rank, "pads": pads}
+    return {
+        "ops_by_type_and_rank": ops_by_rank,
+        "ms_by_type_and_rank": {
+            k: round(v, 3) for k, v in sorted(ms_by_rank.items(), key=lambda kv: -kv[1])
+        },
+        "slowest_ops": sorted(timed, key=lambda t: -t["ms"])[:15],
+        "pads": pads,
+    }
 
 
 if __name__ == "__main__":
@@ -74,6 +89,9 @@ if __name__ == "__main__":
         args.model, json.loads(args.profile.read_text()) if args.profile else None
     )
     print(json.dumps(result["ops_by_type_and_rank"]))
+    print(json.dumps(result["ms_by_type_and_rank"]))
+    for op in result["slowest_ops"]:
+        print(op)
     for pad in result["pads"]:
         print(pad)
     if args.out:
