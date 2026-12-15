@@ -1,0 +1,152 @@
+[
+ {
+  "clip": 0,
+  "cpu_top7": [
+   [
+    "surfing water",
+    0.84258
+   ],
+   [
+    "kitesurfing",
+    0.10292
+   ],
+   [
+    "windsurfing",
+    0.05028
+   ],
+   [
+    "jetskiing",
+    0.00267
+   ],
+   [
+    "water sliding",
+    0.00027
+   ],
+   [
+    "skiing (not slalom or crosscountry)",
+    0.00027
+   ],
+   [
+    "faceplanting",
+    0.00027
+   ]
+  ],
+  "stock_top5": [
+   "surfing water",
+   "kitesurfing",
+   "windsurfing",
+   "jetskiing",
+   "water sliding"
+  ],
+  "stock_top5_matches_cpu": true,
+  "conv2d_top5": [
+   "surfing water",
+   "kitesurfing",
+   "windsurfing",
+   "jetskiing",
+   "skiing (not slalom or crosscountry)"
+  ],
+  "conv2d_top5_matches_cpu": false,
+  "cpu_gap_rank5_rank6": 5e-06
+ },
+ {
+  "clip": 1,
+  "cpu_top7": [
+   [
+    "surfing water",
+    0.54492
+   ],
+   [
+    "kitesurfing",
+    0.33366
+   ],
+   [
+    "windsurfing",
+    0.09624
+   ],
+   [
+    "jetskiing",
+    0.00683
+   ],
+   [
+    "diving cliff",
+    0.00673
+   ],
+   [
+    "water sliding",
+    0.00372
+   ],
+   [
+    "swinging on something",
+    0.00207
+   ]
+  ],
+  "stock_top5": [
+   "surfing water",
+   "kitesurfing",
+   "windsurfing",
+   "jetskiing",
+   "diving cliff"
+  ],
+  "stock_top5_matches_cpu": true,
+  "conv2d_top5": [
+   "surfing water",
+   "kitesurfing",
+   "windsurfing",
+   "jetskiing",
+   "diving cliff"
+  ],
+  "conv2d_top5_matches_cpu": true,
+  "cpu_gap_rank5_rank6": 0.003009
+ },
+ {
+  "clip": 2,
+  "cpu_top7": [
+   [
+    "surfing water",
+    0.95193
+   ],
+   [
+    "kitesurfing",
+    0.04091
+   ],
+   [
+    "windsurfing",
+    0.00547
+   ],
+   [
+    "diving cliff",
+    0.00072
+   ],
+   [
+    "jetskiing",
+    0.00054
+   ],
+   [
+    "water sliding",
+    0.00016
+   ],
+   [
+    "faceplanting",
+    0.00015
+   ]
+  ],
+  "stock_top5": [
+   "surfing water",
+   "kitesurfing",
+   "windsurfing",
+   "diving cliff",
+   "jetskiing"
+  ],
+  "stock_top5_matches_cpu": true,
+  "conv2d_top5": [
+   "surfing water",
+   "kitesurfing",
+   "windsurfing",
+   "diving cliff",
+   "jetskiing"
+  ],
+  "conv2d_top5_matches_cpu": true,
+  "cpu_gap_rank5_rank6": 0.000375
+ }
+]

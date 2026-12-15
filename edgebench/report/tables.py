@@ -284,9 +284,13 @@ def table8():
     ondev = []
     for dev, res in ((_load_raw("qc_video_ondevice.json") or {}).get("results") or {}).items():
         if len(res) == len(QC_MODELS):
-            same = all(v["top1_same_device"] and v["top5_same_device"] for v in res.values())
+            top1 = all(v["top1_same_device"] for v in res.values())
+            flips = [(QC_MODELS[m], c) for m, v in res.items() for c in v.get("top5_mismatch_clips", [])]
             worst = max(v["max_abs_diff_device_stock_vs_rewritten"] for v in res.values())
-            ondev.append(f"{QC_DEVICES[dev]}: {'same' if same else 'DIFFERENT'} top-1 and top-5 on every clip, largest probability "
+            top5 = "same top-5" if not flips else "same top-5 except " + ", ".join(
+                f"rank 5 of one {name} clip, where the float32 reference has ranks 5 and 6 "
+                f"{c['reference_gap_rank5_rank6']:.0e} apart" for name, c in flips)
+            ondev.append(f"{QC_DEVICES[dev]}: {'same' if top1 else 'DIFFERENT'} top-1 on every clip, {top5}, largest probability "
                          f"difference {worst:.2g}")
     check = (" On-device outputs of stock vs rewritten (float TFLite, 3 clips of the bundled video; "
              "[`qc_video_ondevice.json`](results/raw/qc_video_ondevice.json)): " + "; ".join(ondev) + ".") if ondev else ""

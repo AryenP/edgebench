@@ -81,12 +81,20 @@ def submit() -> None:
 def compare(
     stock: np.ndarray, rewritten: np.ndarray, reference: np.ndarray
 ) -> dict[str, Any]:
+    # A top-5 mismatch is recorded with the float32 gap between ranks 5 and 6, to tell a
+    # near-tie flipped by fp16 rounding from a real disagreement.
+    top5_mismatch = [
+        {
+            "clip": i,
+            "reference_gap_rank5_rank6": float(r[r.argsort()[-5]] - r[r.argsort()[-6]]),
+        }
+        for i, (a, b, r) in enumerate(zip(stock, rewritten, reference, strict=True))
+        if set(a.argsort()[-5:]) != set(b.argsort()[-5:])
+    ]
     return {
         "top1_same_device": bool((stock.argmax(1) == rewritten.argmax(1)).all()),
-        "top5_same_device": all(
-            set(a.argsort()[-5:]) == set(b.argsort()[-5:])
-            for a, b in zip(stock, rewritten, strict=True)
-        ),
+        "top5_same_device": not top5_mismatch,
+        "top5_mismatch_clips": top5_mismatch,
         "max_abs_diff_device_stock_vs_rewritten": float(
             np.abs(stock - rewritten).max()
         ),

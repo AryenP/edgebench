@@ -1,6 +1,7 @@
 {
  "devices": {
-  "S25": "Samsung Galaxy S25 (Family)"
+  "S25": "Samsung Galaxy S25 (Family)",
+  "S24": "Samsung Galaxy S24 (Family)"
  },
  "clips": 3,
  "results": {
@@ -8,6 +9,7 @@
    "resnet_2plus1d": {
     "top1_same_device": true,
     "top5_same_device": true,
+    "top5_mismatch_clips": [],
     "max_abs_diff_device_stock_vs_rewritten": 0.00146484375,
     "max_abs_diff_vs_cpu_fp32": {
      "stock": 0.0016141533851623535,
@@ -25,6 +27,7 @@
    "resnet_mixed": {
     "top1_same_device": true,
     "top5_same_device": true,
+    "top5_mismatch_clips": [],
     "max_abs_diff_device_stock_vs_rewritten": 8.58306884765625e-06,
     "max_abs_diff_vs_cpu_fp32": {
      "stock": 0.0018209517002105713,
@@ -42,6 +45,7 @@
    "resnet_3d": {
     "top1_same_device": true,
     "top5_same_device": true,
+    "top5_mismatch_clips": [],
     "max_abs_diff_device_stock_vs_rewritten": 0.00048828125,
     "max_abs_diff_vs_cpu_fp32": {
      "stock": 0.0017585158348083496,
@@ -54,6 +58,67 @@
     "jobs": {
      "stock": "jglj3wvl5",
      "conv2d": "j56knoy7g"
+    }
+   }
+  },
+  "S24": {
+   "resnet_2plus1d": {
+    "top1_same_device": true,
+    "top5_same_device": true,
+    "top5_mismatch_clips": [],
+    "max_abs_diff_device_stock_vs_rewritten": 0.0009765625,
+    "max_abs_diff_vs_cpu_fp32": {
+     "stock": 0.0011258125305175781,
+     "conv2d": 0.0014125704765319824
+    },
+    "top1_same_as_cpu": {
+     "stock": true,
+     "conv2d": true
+    },
+    "jobs": {
+     "stock": "j5wjqy3jg",
+     "conv2d": "jg96woyvg"
+    }
+   },
+   "resnet_mixed": {
+    "top1_same_device": true,
+    "top5_same_device": true,
+    "top5_mismatch_clips": [],
+    "max_abs_diff_device_stock_vs_rewritten": 1.4901161193847656e-06,
+    "max_abs_diff_vs_cpu_fp32": {
+     "stock": 0.004791826009750366,
+     "conv2d": 0.004791826009750366
+    },
+    "top1_same_as_cpu": {
+     "stock": true,
+     "conv2d": true
+    },
+    "jobs": {
+     "stock": "jp1reowl5",
+     "conv2d": "jgdjo6qlg"
+    }
+   },
+   "resnet_3d": {
+    "top1_same_device": true,
+    "top5_same_device": false,
+    "top5_mismatch_clips": [
+     {
+      "clip": 0,
+      "reference_gap_rank5_rank6": 5.307112587615848e-06
+     }
+    ],
+    "max_abs_diff_device_stock_vs_rewritten": 0.0029296875,
+    "max_abs_diff_vs_cpu_fp32": {
+     "stock": 0.0027350187301635742,
+     "conv2d": 0.0014603137969970703
+    },
+    "top1_same_as_cpu": {
+     "stock": true,
+     "conv2d": true
+    },
+    "jobs": {
+     "stock": "j5wjqyq6g",
+     "conv2d": "jg96wowlg"
     }
    }
   }

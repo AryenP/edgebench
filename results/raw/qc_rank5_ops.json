@@ -466,7 +466,15 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jp4zvedlg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 3.107,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.271
+    ]
+   ]
   },
   {
    "cell": "pad4d",
@@ -474,7 +482,15 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jpxwy0695",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 3.034,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.248
+    ]
+   ]
   },
   {
    "cell": "pad4d",
@@ -482,7 +498,15 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "j5mj396q5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.933,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.248
+    ]
+   ]
   },
   {
    "cell": "pad4d",
@@ -517,7 +541,8 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jgnj31mmp",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4d",
@@ -525,7 +550,8 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jprzex2e5",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4d",
@@ -533,7 +559,8 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jp22lo9mp",
-   "status": "CREATED"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "add5d",
@@ -589,7 +616,15 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jpy968j45",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.402,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.824
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -597,7 +632,15 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jp0nlo2e5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.271,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.872
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -605,7 +648,15 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jp8lzjm8g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.34,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.828
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -691,7 +742,7 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jgkj36qop",
-   "status": "CREATED"
+   "status": "MEASURING_PERFORMANCE"
   },
   {
    "cell": "add5d",
@@ -699,7 +750,7 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "j5qj34rmg",
-   "status": "CREATED"
+   "status": "MEASURING_PERFORMANCE"
   },
   {
    "cell": "add5d",
@@ -707,7 +758,25 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jglj3w2l5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.376,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add4d",
