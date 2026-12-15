@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Lint, format-check and unit-test the hub utilities. RUFF_CONFIG may point at another ruff.toml.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PY=.venv-qaihm/bin/python
+FILES="edgebench/hub/conv3d_as_conv2d.py edgebench/hub/qc_video_matrix.py tests"
+CFG=${RUFF_CONFIG:+--config $RUFF_CONFIG}
+$PY -m ruff format $CFG ${CHECK_ONLY:+--check} $FILES
+$PY -m ruff check $CFG $FILES
+$PY -m pytest tests -q -W ignore::pytest.PytestRemovedIn10Warning
