@@ -281,9 +281,18 @@ def table8():
             a = _qc_cell(d["runs"], model=m, variant="stock", precision=prec, runtime=rt, device=dev)
             b = _qc_cell(d["runs"], model=m, variant="conv2d", precision=prec, runtime=rt, device=dev)
             out.append(f"| {label} | {prec} | {QC_RUNTIMES[rt]} | {QC_DEVICES[dev]} | {f_lat(a)} | {f_lat(b)} | {_change(a, b)} |")
+    ondev = []
+    for dev, res in ((_load_raw("qc_video_ondevice.json") or {}).get("results") or {}).items():
+        if len(res) == len(QC_MODELS):
+            same = all(v["top1_same_device"] and v["top5_same_device"] for v in res.values())
+            worst = max(v["max_abs_diff_device_stock_vs_rewritten"] for v in res.values())
+            ondev.append(f"{QC_DEVICES[dev]}: {'same' if same else 'DIFFERENT'} top-1 and top-5 on every clip, largest probability "
+                         f"difference {worst:.2g}")
+    check = (" On-device outputs of stock vs rewritten (float TFLite, 3 clips of the bundled video; "
+             "[`qc_video_ondevice.json`](results/raw/qc_video_ondevice.json)): " + "; ".join(ondev) + ".") if ondev else ""
     return "\n".join(out) + ("\n\nEach model exported with its own qai_hub_models 0.68.0 recipe; the rewritten variant wraps the network in "
-                             "`VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights. " + QC_FOOT +
-                             " [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)")
+                             "`VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights." + check + " "
+                             + QC_FOOT + " [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)")
 
 
 def table9():

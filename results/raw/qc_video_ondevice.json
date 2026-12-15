@@ -1,0 +1,61 @@
+{
+ "devices": {
+  "S25": "Samsung Galaxy S25 (Family)"
+ },
+ "clips": 3,
+ "results": {
+  "S25": {
+   "resnet_2plus1d": {
+    "top1_same_device": true,
+    "top5_same_device": true,
+    "max_abs_diff_device_stock_vs_rewritten": 0.00146484375,
+    "max_abs_diff_vs_cpu_fp32": {
+     "stock": 0.0016141533851623535,
+     "conv2d": 0.0011258721351623535
+    },
+    "top1_same_as_cpu": {
+     "stock": true,
+     "conv2d": true
+    },
+    "jobs": {
+     "stock": "jp0nloze5",
+     "conv2d": "jp8lzjq8g"
+    }
+   },
+   "resnet_mixed": {
+    "top1_same_device": true,
+    "top5_same_device": true,
+    "max_abs_diff_device_stock_vs_rewritten": 8.58306884765625e-06,
+    "max_abs_diff_vs_cpu_fp32": {
+     "stock": 0.0018209517002105713,
+     "conv2d": 0.0018209517002105713
+    },
+    "top1_same_as_cpu": {
+     "stock": true,
+     "conv2d": true
+    },
+    "jobs": {
+     "stock": "jgkj36eop",
+     "conv2d": "j5qj346mg"
+    }
+   },
+   "resnet_3d": {
+    "top1_same_device": true,
+    "top5_same_device": true,
+    "max_abs_diff_device_stock_vs_rewritten": 0.00048828125,
+    "max_abs_diff_vs_cpu_fp32": {
+     "stock": 0.0017585158348083496,
+     "conv2d": 0.0017585158348083496
+    },
+    "top1_same_as_cpu": {
+     "stock": true,
+     "conv2d": true
+    },
+    "jobs": {
+     "stock": "jglj3wvl5",
+     "conv2d": "j56knoy7g"
+    }
+   }
+  }
+ }
+}

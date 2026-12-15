@@ -223,7 +223,7 @@ linked under each table.
 | ResNet-3D | float | ONNX | Galaxy S25 | 7.66 (7.64–7.69) | 10.00 (9.95–10.13) | 30.6% slower |
 | ResNet-3D | w8a8 | ONNX | Galaxy S25 | 2.31 (2.30–2.31) | 3.22 (3.21–3.23) | 39.7% slower |
 
-Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten variant wraps the network in `VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)
+Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten variant wraps the network in `VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights. On-device outputs of stock vs rewritten (float TFLite, 3 clips of the bundled video; [`qc_video_ondevice.json`](results/raw/qc_video_ondevice.json)): Galaxy S25: same top-1 and top-5 on every clip, largest probability difference 0.0015. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)
 <!-- END:table8 -->
 
 The rewrite keeps activations as `(T, C, H, W)`, so a `Conv3d` becomes one `Conv2d` over
@@ -237,7 +237,7 @@ neighbouring frames stacked on channels. Equivalence: float64 unit tests against
 | Op | Layout | Device | TFLite op layer | TFLite whole model | TFLite op layer, `--compute_unit npu` | QNN DLC whole model |
 |---|---|---|---|---|---|---|
 | PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | 99.035 (96.539–100.552) NPU | 85.749 (84.546–86.863) | — | 91.293 (89.005–91.446) |
-| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | — | — | — | — |
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | 97.328 (96.329–98.046) NPU | 93.046 (91.768–93.824) | — | 93.475 (93.033–94.453) |
 | PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | 0.189 (0.187–0.189) GPU | 2.494 (2.490–2.547) | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
 | PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | — | — | — | — |
 | PAD | 4-D, D in C (1, 1024, 56, 56) | Galaxy S25 | — | — | — | — |

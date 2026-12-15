@@ -214,7 +214,15 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jgz1rzo6p",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 91.768,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     98.046
+    ]
+   ]
   },
   {
    "cell": "pad5d",
@@ -222,7 +230,15 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "j5wjqy2jg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 93.824,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     96.329
+    ]
+   ]
   },
   {
    "cell": "pad5d",
@@ -230,7 +246,15 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jg96wojvg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 93.046,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     97.328
+    ]
+   ]
   },
   {
    "cell": "pad5d",
@@ -316,7 +340,25 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jp1reoyl5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 94.453,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "pad5d",
@@ -324,7 +366,25 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jgdjo6elg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 93.033,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "pad5d",
@@ -332,7 +392,25 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "j57qxolrp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 93.475,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "pad4d",
@@ -439,7 +517,7 @@
    "device": "S24",
    "repeat": 0,
    "job_id": "jgnj31mmp",
-   "status": "CREATED"
+   "status": "MEASURING_PERFORMANCE"
   },
   {
    "cell": "pad4d",
@@ -447,7 +525,7 @@
    "device": "S24",
    "repeat": 1,
    "job_id": "jprzex2e5",
-   "status": "CREATED"
+   "status": "MEASURING_PERFORMANCE"
   },
   {
    "cell": "pad4d",
