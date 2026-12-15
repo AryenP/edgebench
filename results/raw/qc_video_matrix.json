@@ -4616,7 +4616,37 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "j56kn710g",
-   "status": "MEASURING_PERFORMANCE"
+   "status": "SUCCESS",
+   "min_ms": 4.876,
+   "layers": {
+    "NPU": 243
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Gather",
+     0.0
+    ],
+    [
+     "/model/Transpose",
+     0.0
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4626,7 +4656,37 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jp3ye9mlg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 4.86,
+   "layers": {
+    "NPU": 243
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Gather",
+     0.0
+    ],
+    [
+     "/model/Transpose",
+     0.0
+    ]
+   ]
   },
   {
    "model": "resnet_3d",
@@ -4636,7 +4696,37 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jgoj3rvx5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 4.874,
+   "layers": {
+    "NPU": 243
+   },
+   "time_share_by_type": [
+    [
+     "Input",
+     0.0
+    ],
+    [
+     "/Sub",
+     0.0
+    ],
+    [
+     "/Div",
+     0.0
+    ],
+    [
+     "node",
+     0.0
+    ],
+    [
+     "/model/Gather",
+     0.0
+    ],
+    [
+     "/model/Transpose",
+     0.0
+    ]
+   ]
   },
   {
    "model": "resnet_3d",

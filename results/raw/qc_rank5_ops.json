@@ -3,17 +3,23 @@
   "S25": "Samsung Galaxy S25 (Family)",
   "S24": "Samsung Galaxy S24 (Family)"
  },
- "shapes": {
-  "5": [
+ "layouts": {
+  "5d": [
    1,
    64,
    16,
    56,
    56
   ],
-  "4": [
+  "4d": [
    16,
    64,
+   56,
+   56
+  ],
+  "4c": [
+   1,
+   1024,
    56,
    56
   ]
@@ -71,6 +77,11 @@
     "jgnj31mmp",
     "jprzex2e5",
     "jp22lo9mp"
+   ],
+   "profile.tflite_npu.S25": [
+    "j5qj386eg",
+    "jglj3nv25",
+    "jp3yekjmg"
    ]
   },
   "add5d": {
@@ -125,6 +136,26 @@
     "jpvjv2rmp",
     "jgjje328g",
     "jpejk6w05"
+   ]
+  },
+  "pad4c": {
+   "model_id": "mqy377xxv",
+   "compile.tflite.S25": "jp1re0zn5",
+   "compile.qnn_dlc.S25": "jp4zvqr2g",
+   "profile.tflite.S25": [
+    "j5mj3rx75",
+    "jgnj32vjp",
+    "jprzek3k5"
+   ],
+   "profile.qnn_dlc.S25": [
+    "jpy96e305",
+    "jp0nlyz05",
+    "jp8lzoqqg"
+   ],
+   "profile.tflite_npu.S25": [
+    "jgoj3y215",
+    "jpvjv36zp",
+    "jgjjexv1g"
    ]
   }
  },
@@ -381,7 +412,8 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jp1ren1n5",
-   "status": "CREATED"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4d",
@@ -389,7 +421,8 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jgdjod46g",
-   "status": "CREATED"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4d",
@@ -397,7 +430,8 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jp4zvy42g",
-   "status": "CREATED"
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
   {
    "cell": "pad4d",
@@ -429,7 +463,15 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jpxwylr85",
-   "status": "PROVISIONING_DEVICE"
+   "status": "SUCCESS",
+   "min_ms": 2.143,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.998
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -437,7 +479,15 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "j5mj30k75",
-   "status": "PROVISIONING_DEVICE"
+   "status": "SUCCESS",
+   "min_ms": 2.151,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.005
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -445,7 +495,15 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jgnj3zqjp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.175,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.009
+    ]
+   ]
   },
   {
    "cell": "add5d",
@@ -579,7 +637,15 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jgkj32kvp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.182,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.441
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -587,7 +653,15 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "j5qj3ldeg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.094,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.441
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -595,7 +669,15 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jglj3yq25",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.089,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     1.448
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -627,7 +709,25 @@
    "device": "S25",
    "repeat": 0,
    "job_id": "jp3yezrmg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.097,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -635,7 +735,25 @@
    "device": "S25",
    "repeat": 1,
    "job_id": "jgoj3l915",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.093,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -643,7 +761,25 @@
    "device": "S25",
    "repeat": 2,
    "job_id": "jpvjvlnzp",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 2.11,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
   },
   {
    "cell": "add4d",
@@ -667,6 +803,102 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jpejk6w05",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j5mj3rx75",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jgnj32vjp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "tflite",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jprzek3k5",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jpy96e305",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jp0nlyz05",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "qnn_dlc",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp8lzoqqg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite_npu",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "j5qj386eg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite_npu",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jglj3nv25",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite_npu",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jp3yekjmg",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "tflite_npu",
+   "device": "S25",
+   "repeat": 0,
+   "job_id": "jgoj3y215",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "tflite_npu",
+   "device": "S25",
+   "repeat": 1,
+   "job_id": "jpvjv36zp",
+   "status": "CREATED"
+  },
+  {
+   "cell": "pad4c",
+   "runtime": "tflite_npu",
+   "device": "S25",
+   "repeat": 2,
+   "job_id": "jgjjexv1g",
    "status": "CREATED"
   }
  ]

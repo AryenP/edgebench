@@ -51,6 +51,11 @@
    "jgnj31mmp",
    "jprzex2e5",
    "jp22lo9mp"
+  ],
+  "profile.tflite_npu.S25": [
+   "j5qj386eg",
+   "jglj3nv25",
+   "jp3yekjmg"
   ]
  },
  "add5d": {
@@ -105,6 +110,26 @@
    "jpvjv2rmp",
    "jgjje328g",
    "jpejk6w05"
+  ]
+ },
+ "pad4c": {
+  "model_id": "mqy377xxv",
+  "compile.tflite.S25": "jp1re0zn5",
+  "compile.qnn_dlc.S25": "jp4zvqr2g",
+  "profile.tflite.S25": [
+   "j5mj3rx75",
+   "jgnj32vjp",
+   "jprzek3k5"
+  ],
+  "profile.qnn_dlc.S25": [
+   "jpy96e305",
+   "jp0nlyz05",
+   "jp8lzoqqg"
+  ],
+  "profile.tflite_npu.S25": [
+   "jgoj3y215",
+   "jpvjv36zp",
+   "jgjjexv1g"
   ]
  }
 }

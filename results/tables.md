@@ -144,14 +144,19 @@ Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten var
 
 ## Table 9: one rank-5 op vs the same data as rank 4, Snapdragon via AI Hub
 
-| Op | Rank | TFLite op layer, Galaxy S25 | TFLite op layer, Galaxy S24 | QNN DLC whole model, Galaxy S25 | QNN DLC whole model, Galaxy S24 |
-|---|---|---|---|---|---|
-| PAD | 5 | 99.035 (96.539–100.552) | — | 91.293 (89.005–91.446) | — |
-| PAD | 4 | 0.189 (0.187–0.189) | — | — | — |
-| ADD | 5 | — | — | 2.164 (2.142–2.170) | — |
-| ADD | 4 | — | — | — | — |
+| Op | Layout | Device | TFLite op layer | TFLite whole model | TFLite op layer, `--compute_unit npu` | QNN DLC whole model |
+|---|---|---|---|---|---|---|
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | 99.035 (96.539–100.552) NPU | 85.749 (84.546–86.863) | — | 91.293 (89.005–91.446) |
+| PAD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | — | — | — | — |
+| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | 0.189 (0.187–0.189) GPU | 2.494 (2.490–2.547) | — | failed: `QNN_COMMON_ERROR_MEM_ALLOC` |
+| PAD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | — | — | — | — |
+| PAD | 4-D, D in C (1, 1024, 56, 56) | Galaxy S25 | — | — | — | — |
+| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S25 | 2.005 (1.998–2.009) NPU | 2.151 (2.143–2.175) | — | 2.164 (2.142–2.170) |
+| ADD | 5-D (1, 64, 16, 56, 56) | Galaxy S24 | — | — | — | — |
+| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S25 | 1.441 (1.441–1.448) NPU | 2.094 (2.089–2.182) | — | 2.097 (2.093–2.110) |
+| ADD | 4-D, D in N (16, 64, 56, 56) | Galaxy S24 | — | — | — | — |
 
-Rank 5: (1, 64, 16, 56, 56); rank 4: (16, 64, 56, 56), the same bytes. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)
+Same number of elements in every layout. Channel-last input and output, so the compiled graph is the op alone ([`qc_rank5_ops.py`](edgebench/hub/qc_rank5_ops.py)). The op-layer columns give the compute unit the op ran on. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_rank5_ops.json`](results/raw/qc_rank5_ops.json)
 
 ## Table 10: qai_hub_models YOLOX, Focus stem as a conv, Snapdragon via AI Hub
 
