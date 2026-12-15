@@ -1,0 +1,673 @@
+{
+ "ops_by_type_and_rank": {
+  "TILE@4": 1,
+  "PAD@4": 8,
+  "CONV_2D@4": 66,
+  "MUL@4": 110,
+  "ADD@4": 78,
+  "MAX_POOL_2D@4": 1,
+  "CONCATENATION@4": 64,
+  "DEPTHWISE_CONV_2D@4": 13,
+  "RESHAPE@4": 13,
+  "FULLY_CONNECTED@3": 59,
+  "ADD@3": 50,
+  "RESHAPE@3": 67,
+  "TRANSPOSE@3": 35,
+  "BATCH_MATMUL@3": 8,
+  "SOFTMAX@3": 4,
+  "MEAN@3": 24,
+  "SQUARED_DIFFERENCE@3": 12,
+  "RSQRT@3": 12,
+  "MUL@3": 44,
+  "SUB@3": 14,
+  "GELU@3": 1,
+  "RESIZE_NEAREST_NEIGHBOR@4": 1,
+  "LOGISTIC@4": 24,
+  "STRIDED_SLICE@4": 22,
+  "CONCATENATION@3": 11,
+  "REDUCE_MAX@3": 2,
+  "TOPK_V2@2": 1,
+  "TILE@3": 2,
+  "GATHER_ND@4": 26,
+  "LOGISTIC@3": 6,
+  "MINIMUM@3": 7,
+  "MAXIMUM@3": 8,
+  "RESHAPE@5": 9,
+  "MUL@5": 12,
+  "SOFTMAX@4": 4,
+  "TRANSPOSE@4": 5,
+  "RELU@3": 1,
+  "DIV@3": 1,
+  "LOG@3": 1,
+  "STRIDED_SLICE@5": 6,
+  "ADD@5": 3,
+  "SUB@5": 3,
+  "TRANSPOSE@5": 3,
+  "SUB@4": 36,
+  "MINIMUM@4": 12,
+  "MAXIMUM@4": 12,
+  "CEIL@4": 12,
+  "FLOOR@4": 12,
+  "CAST@4": 24,
+  "STRIDED_SLICE@3": 22,
+  "SUM@4": 3,
+  "UNPACK@3": 4,
+  "MUL@2": 20,
+  "SOFTMAX@2": 3,
+  "FULLY_CONNECTED@2": 3,
+  "ADD@2": 24,
+  "SUB@2": 12,
+  "TOPK_V2@4": 1,
+  "MEAN@4": 1,
+  "ARG_MAX@3": 1
+ },
+ "ms_by_type_and_rank": {
+  "GATHER_ND@4": 21.198,
+  "ADD@4": 10.667,
+  "CONCATENATION@4": 9.504,
+  "CAST@4": 9.491,
+  "MUL@4": 9.221,
+  "STRIDED_SLICE@4": 9.171,
+  "FLOOR@4": 4.537,
+  "CEIL@4": 3.675,
+  "SUB@4": 3.5,
+  "MUL@5": 3.146,
+  "LOGISTIC@3": 1.841,
+  "BATCH_MATMUL@3": 1.516,
+  "MAX_POOL_2D@4": 1.316,
+  "TRANSPOSE@3": 1.227,
+  "MINIMUM@4": 1.164,
+  "MAXIMUM@4": 1.156,
+  "ADD@5": 1.105,
+  "SUM@4": 1.069,
+  "TOPK_V2@4": 1.052,
+  "SUB@5": 1.022,
+  "RESHAPE@5": 1.011,
+  "MUL@3": 0.709,
+  "SOFTMAX@3": 0.614,
+  "ADD@3": 0.538,
+  "TOPK_V2@2": 0.379,
+  "PAD@4": 0.36,
+  "SOFTMAX@4": 0.34,
+  "SUB@3": 0.284,
+  "TRANSPOSE@5": 0.281,
+  "SOFTMAX@2": 0.271,
+  "SQUARED_DIFFERENCE@3": 0.27,
+  "MINIMUM@3": 0.269,
+  "MAXIMUM@3": 0.268,
+  "RESHAPE@3": 0.204,
+  "MEAN@3": 0.119,
+  "RESHAPE@4": 0.114,
+  "REDUCE_MAX@3": 0.111,
+  "TRANSPOSE@4": 0.111,
+  "ADD@2": 0.109,
+  "TILE@3": 0.088,
+  "STRIDED_SLICE@5": 0.087,
+  "MEAN@4": 0.087,
+  "SUB@2": 0.062,
+  "LOG@3": 0.052,
+  "MUL@2": 0.036,
+  "DIV@3": 0.033,
+  "STRIDED_SLICE@3": 0.029,
+  "UNPACK@3": 0.026,
+  "CONCATENATION@3": 0.02,
+  "RESIZE_NEAREST_NEIGHBOR@4": 0.015,
+  "FULLY_CONNECTED@2": 0.013,
+  "ARG_MAX@3": 0.008,
+  "TILE@4": 0.006,
+  "RSQRT@3": 0.004,
+  "RELU@3": 0.004,
+  "FULLY_CONNECTED@3": 0.002,
+  "LOGISTIC@4": 0.0
+ },
+ "slowest_ops": [
+  {
+   "op": "STRIDED_SLICE@4",
+   "tensor": "model/tf.strided_slice_11/StridedSlice",
+   "in": [
+    [
+     8,
+     300,
+     6,
+     2
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     1
+    ]
+   ],
+   "ms": 2.62
+  },
+  {
+   "op": "STRIDED_SLICE@4",
+   "tensor": "model/tf.strided_slice_25/StridedSlice",
+   "in": [
+    [
+     8,
+     300,
+     6,
+     2
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     1
+    ]
+   ],
+   "ms": 2.597
+  },
+  {
+   "op": "STRIDED_SLICE@4",
+   "tensor": "model/tf.strided_slice_39/StridedSlice",
+   "in": [
+    [
+     8,
+     300,
+     6,
+     2
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ],
+    [
+     4
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     1
+    ]
+   ],
+   "ms": 2.591
+  },
+  {
+   "op": "MAX_POOL_2D@4",
+   "tensor": "model/tf.nn.max_pool2d/MaxPool2d",
+   "in": [
+    [
+     1,
+     320,
+     320,
+     16
+    ]
+   ],
+   "out": [
+    [
+     1,
+     320,
+     320,
+     16
+    ]
+   ],
+   "ms": 1.316
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_2/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     42,
+     42,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 1.063
+  },
+  {
+   "op": "TOPK_V2@4",
+   "tensor": "model/tf.math.top_k_1/TopKV2",
+   "in": [
+    [
+     1,
+     300,
+     4,
+     33
+    ],
+    []
+   ],
+   "out": [
+    [
+     1,
+     300,
+     4,
+     4
+    ],
+    [
+     1,
+     300,
+     4,
+     4
+    ]
+   ],
+   "ms": 1.052
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_1/GatherNd",
+   "in": [
+    [
+     2000,
+     1,
+     128
+    ],
+    [
+     300,
+     1,
+     128,
+     3
+    ]
+   ],
+   "out": [
+    [
+     300,
+     1,
+     128
+    ]
+   ],
+   "ms": 1.028
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_18/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     42,
+     42,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 0.964
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_10/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     42,
+     42,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 0.917
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_3/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     42,
+     42,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 0.831
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_11/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     42,
+     42,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 0.83
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_8/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     22,
+     22,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 0.827
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_16/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     22,
+     22,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 0.822
+  },
+  {
+   "op": "ADD@4",
+   "tensor": "model/tf.math.add_5/Add",
+   "in": [
+    [
+     1,
+     320,
+     320,
+     16
+    ],
+    [
+     1
+    ]
+   ],
+   "out": [
+    [
+     1,
+     320,
+     320,
+     16
+    ]
+   ],
+   "ms": 0.82
+  },
+  {
+   "op": "GATHER_ND@4",
+   "tensor": "model/tf.compat.v1.gather_nd_24/BatchGatherND/GatherNd",
+   "in": [
+    [
+     8,
+     22,
+     22,
+     16
+    ],
+    [
+     8,
+     300,
+     6,
+     3
+    ]
+   ],
+   "out": [
+    [
+     8,
+     300,
+     6,
+     16
+    ]
+   ],
+   "ms": 0.817
+  }
+ ],
+ "pads": [
+  {
+   "tensor": "model/tf.compat.v1.pad/Pad",
+   "in": [
+    1,
+    640,
+    640,
+    3
+   ],
+   "out": [
+    1,
+    641,
+    641,
+    3
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_1/Pad",
+   "in": [
+    1,
+    320,
+    320,
+    32
+   ],
+   "out": [
+    1,
+    321,
+    321,
+    32
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_2/Pad",
+   "in": [
+    1,
+    160,
+    160,
+    64
+   ],
+   "out": [
+    1,
+    161,
+    161,
+    64
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_3/Pad",
+   "in": [
+    1,
+    80,
+    80,
+    256
+   ],
+   "out": [
+    1,
+    81,
+    81,
+    256
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_4/Pad",
+   "in": [
+    1,
+    40,
+    40,
+    512
+   ],
+   "out": [
+    1,
+    41,
+    41,
+    512
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/tf.compat.v1.pad_5/Pad",
+   "in": [
+    1,
+    40,
+    40,
+    128
+   ],
+   "out": [
+    1,
+    41,
+    41,
+    128
+   ],
+   "profiled_ms": 0.0,
+   "ns_per_output_element": null
+  },
+  {
+   "tensor": "model/zero_padding2d/Pad",
+   "in": [
+    8,
+    40,
+    40,
+    16
+   ],
+   "out": [
+    8,
+    42,
+    42,
+    16
+   ],
+   "profiled_ms": 0.284,
+   "ns_per_output_element": 1.3
+  },
+  {
+   "tensor": "model/zero_padding2d_1/Pad",
+   "in": [
+    8,
+    20,
+    20,
+    16
+   ],
+   "out": [
+    8,
+    22,
+    22,
+    16
+   ],
+   "profiled_ms": 0.076,
+   "ns_per_output_element": 1.2
+  }
+ ],
+ "estimated_inference_ms": 21.495,
+ "jobs": {
+  "compile": "jg964mx8g",
+  "profile": "jp1r8jv75",
+  "options": "--target_runtime tflite --output_names boxes,scores,classes --force_channel_last_input image"
+ }
+}

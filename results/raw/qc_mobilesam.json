@@ -2764,7 +2764,37 @@
    "device": "S25-base",
    "repeat": 0,
    "job_id": "jgojvloq5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 544.749,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.395
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.381
+    ],
+    [
+     "BATCH_MATMUL",
+     0.066
+    ],
+    [
+     "ADD",
+     0.037
+    ],
+    [
+     "SOFTMAX",
+     0.036
+    ],
+    [
+     "MUL",
+     0.024
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -2772,7 +2802,37 @@
    "device": "S25-base",
    "repeat": 1,
    "job_id": "jpvjwl9kp",
-   "status": "PROVISIONING_DEVICE"
+   "status": "SUCCESS",
+   "min_ms": 546.443,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.394
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.383
+    ],
+    [
+     "BATCH_MATMUL",
+     0.066
+    ],
+    [
+     "ADD",
+     0.037
+    ],
+    [
+     "SOFTMAX",
+     0.036
+    ],
+    [
+     "MUL",
+     0.023
+    ]
+   ]
   },
   {
    "variant": "stock",
@@ -2780,7 +2840,37 @@
    "device": "S25-base",
    "repeat": 2,
    "job_id": "jgjjlrwvg",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 540.976,
+   "layers": {
+    "NPU": 598
+   },
+   "time_share_by_type": [
+    [
+     "RESHAPE",
+     0.395
+    ],
+    [
+     "FULLY_CONNECTED",
+     0.384
+    ],
+    [
+     "BATCH_MATMUL",
+     0.065
+    ],
+    [
+     "ADD",
+     0.037
+    ],
+    [
+     "SOFTMAX",
+     0.036
+    ],
+    [
+     "MUL",
+     0.023
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -2788,7 +2878,37 @@
    "device": "S25-base",
    "repeat": 0,
    "job_id": "jpejv7lo5",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 41.611,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.28
+    ],
+    [
+     "SOFTMAX",
+     0.166
+    ],
+    [
+     "ADD",
+     0.098
+    ],
+    [
+     "MUL",
+     0.096
+    ],
+    [
+     "SUB",
+     0.083
+    ],
+    [
+     "GELU",
+     0.07
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -2796,7 +2916,37 @@
    "device": "S25-base",
    "repeat": 1,
    "job_id": "jgz17l4op",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 41.187,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.28
+    ],
+    [
+     "SOFTMAX",
+     0.167
+    ],
+    [
+     "ADD",
+     0.098
+    ],
+    [
+     "MUL",
+     0.095
+    ],
+    [
+     "SUB",
+     0.083
+    ],
+    [
+     "GELU",
+     0.071
+    ]
+   ]
   },
   {
    "variant": "mlpmap",
@@ -2804,7 +2954,37 @@
    "device": "S25-base",
    "repeat": 2,
    "job_id": "j5wj9l13g",
-   "status": "CREATED"
+   "status": "SUCCESS",
+   "min_ms": 41.597,
+   "layers": {
+    "NPU": 564
+   },
+   "time_share_by_type": [
+    [
+     "BATCH_MATMUL",
+     0.279
+    ],
+    [
+     "SOFTMAX",
+     0.166
+    ],
+    [
+     "ADD",
+     0.098
+    ],
+    [
+     "MUL",
+     0.095
+    ],
+    [
+     "SUB",
+     0.083
+    ],
+    [
+     "GELU",
+     0.072
+    ]
+   ]
   }
  ],
  "outputs": {
