@@ -1,7 +1,8 @@
 {
  "devices": {
   "S25": "Samsung Galaxy S25 (Family)",
-  "S24": "Samsung Galaxy S24 (Family)"
+  "S24": "Samsung Galaxy S24 (Family)",
+  "S23": "Samsung Galaxy S23 (Family)"
  },
  "layouts": {
   "5d": [
@@ -55,6 +56,18 @@
     "jg964x2qg",
     "jp1r8v1k5",
     "jgdjvz4kg"
+   ],
+   "compile.tflite.S23": "jp8lw69xg",
+   "compile.qnn_dlc.S23": "jgkjron2p",
+   "profile.tflite.S23": [
+    "jgdj78leg",
+    "j57qvk3lp",
+    "jp4zjm0vg"
+   ],
+   "profile.qnn_dlc.S23": [
+    "jpxwe3215",
+    "j5mjvoyw5",
+    "jgnjro8rp"
    ]
   },
   "pad4d": {
@@ -87,6 +100,18 @@
     "j5qj386eg",
     "jglj3nv25",
     "jp3yekjmg"
+   ],
+   "compile.tflite.S23": "jgljeoz85",
+   "compile.qnn_dlc.S23": "j56kqrj0g",
+   "profile.tflite.S23": [
+    "jprz1oj95",
+    "jp2234n4p",
+    "jpy9vq075"
+   ],
+   "profile.qnn_dlc.S23": [
+    "jp0ned765",
+    "jp8lw6vxg",
+    "jgkjrom2p"
    ]
   },
   "add5d": {
@@ -114,6 +139,18 @@
     "jgkj36qop",
     "j5qj34rmg",
     "jglj3w2l5"
+   ],
+   "compile.tflite.S23": "jgojeo0x5",
+   "compile.qnn_dlc.S23": "jgjjkomxg",
+   "profile.tflite.S23": [
+    "jp3yqx2lg",
+    "jgojeoqx5",
+    "jpvjzexjp"
+   ],
+   "profile.qnn_dlc.S23": [
+    "jpej48315",
+    "jgz1v8kkp",
+    "j5wjm166g"
    ]
   },
   "add4d": {
@@ -141,6 +178,18 @@
     "jpvjv2rmp",
     "jgjje328g",
     "jpejk6w05"
+   ],
+   "compile.tflite.S23": "jpej48115",
+   "compile.qnn_dlc.S23": "jg969kelg",
+   "profile.tflite.S23": [
+    "jp1rqvz25",
+    "jgdj7z1eg",
+    "jp4zj9rvg"
+   ],
+   "profile.qnn_dlc.S23": [
+    "jpxwedo15",
+    "j5mjvdxw5",
+    "jgnjr7vrp"
    ]
   },
   "pad4c": {
@@ -258,6 +307,54 @@
      "PAD",
      "NPU",
      97.328
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jgdj78leg",
+   "status": "SUCCESS",
+   "min_ms": 131.978,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     129.189
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j57qvk3lp",
+   "status": "SUCCESS",
+   "min_ms": 132.355,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     129.035
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp4zjm0vg",
+   "status": "SUCCESS",
+   "min_ms": 131.809,
+   "layers": [
+    [
+     "PAD",
+     "NPU",
+     130.1
     ]
    ]
   },
@@ -418,6 +515,84 @@
    ]
   },
   {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jpxwe3215",
+   "status": "SUCCESS",
+   "min_ms": 131.412,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j5mjvoyw5",
+   "status": "SUCCESS",
+   "min_ms": 130.107,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "pad5d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgnjro8rp",
+   "status": "SUCCESS",
+   "min_ms": 132.532,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Pad",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
    "cell": "pad4d",
    "runtime": "tflite",
    "device": "S25",
@@ -515,6 +690,54 @@
   },
   {
    "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jprz1oj95",
+   "status": "SUCCESS",
+   "min_ms": 3.678,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.288
+    ]
+   ]
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jp2234n4p",
+   "status": "SUCCESS",
+   "min_ms": 3.48,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.281
+    ]
+   ]
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jpy9vq075",
+   "status": "SUCCESS",
+   "min_ms": 3.593,
+   "layers": [
+    [
+     "PAD",
+     "GPU",
+     0.286
+    ]
+   ]
+  },
+  {
+   "cell": "pad4d",
    "runtime": "qnn_dlc",
    "device": "S25",
    "repeat": 0,
@@ -564,6 +787,33 @@
    "device": "S24",
    "repeat": 2,
    "job_id": "jp22lo9mp",
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp0ned765",
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jp8lw6vxg",
+   "status": "FAILED",
+   "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
+  },
+  {
+   "cell": "pad4d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgkjrom2p",
    "status": "FAILED",
    "message": "Failed to profile the model: QNN_COMMON_ERROR_MEM_ALLOC: Memory allocation related error."
   },
@@ -660,6 +910,54 @@
      "ADD",
      "NPU",
      1.828
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp3yqx2lg",
+   "status": "SUCCESS",
+   "min_ms": 2.833,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.591
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgojeoqx5",
+   "status": "SUCCESS",
+   "min_ms": 2.851,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.586
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jpvjzexjp",
+   "status": "SUCCESS",
+   "min_ms": 3.046,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.587
     ]
    ]
   },
@@ -820,6 +1118,84 @@
    ]
   },
   {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jpej48315",
+   "status": "SUCCESS",
+   "min_ms": 2.945,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgz1v8kkp",
+   "status": "SUCCESS",
+   "min_ms": 2.996,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add5d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "j5wjm166g",
+   "status": "SUCCESS",
+   "min_ms": 3.028,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
    "cell": "add4d",
    "runtime": "tflite",
    "device": "S25",
@@ -912,6 +1288,54 @@
      "ADD",
      "NPU",
      1.444
+    ]
+   ]
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp1rqvz25",
+   "status": "SUCCESS",
+   "min_ms": 3.022,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.168
+    ]
+   ]
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgdj7z1eg",
+   "status": "SUCCESS",
+   "min_ms": 2.772,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.17
+    ]
+   ]
+  },
+  {
+   "cell": "add4d",
+   "runtime": "tflite",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp4zj9rvg",
+   "status": "SUCCESS",
+   "min_ms": 2.801,
+   "layers": [
+    [
+     "ADD",
+     "NPU",
+     2.167
     ]
    ]
   },
@@ -1053,6 +1477,84 @@
    "job_id": "jpejk6w05",
    "status": "SUCCESS",
    "min_ms": 2.332,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jpxwedo15",
+   "status": "SUCCESS",
+   "min_ms": 2.855,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j5mjvdxw5",
+   "status": "SUCCESS",
+   "min_ms": 2.6,
+   "layers": [
+    [
+     "Input",
+     "NPU",
+     0.0
+    ],
+    [
+     "/Add",
+     "NPU",
+     0.0
+    ],
+    [
+     "Output",
+     "NPU",
+     0.0
+    ]
+   ]
+  },
+  {
+   "cell": "add4d",
+   "runtime": "qnn_dlc",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgnjr7vrp",
+   "status": "SUCCESS",
+   "min_ms": 2.67,
    "layers": [
     [
      "Input",

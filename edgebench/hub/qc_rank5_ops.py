@@ -29,7 +29,11 @@ from torch import nn
 
 STATE = Path("results/raw/qc_rank5_ops_state.json")
 OUT = Path("results/raw/qc_rank5_ops.json")
-DEVICES = {"S25": "Samsung Galaxy S25 (Family)", "S24": "Samsung Galaxy S24 (Family)"}
+DEVICES = {
+    "S25": "Samsung Galaxy S25 (Family)",
+    "S24": "Samsung Galaxy S24 (Family)",
+    "S23": "Samsung Galaxy S23 (Family)",
+}
 N_PROFILE = 3
 # (N, C, D, H, W) of the input to the first strided (1, 3, 3) conv of r2plus1d_18 layer2.
 N, C, D, H, W = 1, 64, 16, 56, 56

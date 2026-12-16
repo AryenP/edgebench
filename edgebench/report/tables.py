@@ -667,8 +667,9 @@ def table9():
         "| Op | Layout | Device | Runtime | Op layer (ran on) | Whole model |",
         "|---|---|---|---|---|---|",
     ]
+    devices = [k for k in QC_DEVICES if k in d["devices"]]
     for cellname in ("pad5d", "pad4d", "pad4c", "add5d", "add4d"):
-        for dev in ("S25", "S24"):
+        for dev in devices:
             for kind, label in kinds.items():
                 rows = [
                     r
