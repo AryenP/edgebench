@@ -54,7 +54,7 @@ GPU rows: scope S1 (model compute, tensors on device), median of 3 fresh-process
    46 bias-dequantize nodes that TensorRT's parser rejects, which splits the model into 47
    subgraphs. With the optimizer off the whole model runs on TensorRT and scores 65.0.
 <!-- BEGIN:qcfinding -->
-7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** In qai_hub_models' ResNet-(2+1)D compiled for TFLite, 92 of 95 ops run on rank-5 tensors, and each rank-5 `PAD` costs 26–31 ns per output element ([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json)); the QNN DLC build of the same model folds that padding into its convolutions and has no `PAD` among its 88 layers. Running each `Conv3d` as one `Conv2d` over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite 12–22× faster in float on Galaxy S25 / S24 / S23, and 48–180× faster in w8a8 on Galaxy S25 (Table 8). QNN DLC gets slower with the rewritten graph, so it is a TFLite-only change. The same check on Qualcomm's YOLOX recipe found a smaller 1.4–9.7% gain from running the Focus stem as a conv (Table 10).
+7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** In qai_hub_models' ResNet-(2+1)D compiled for TFLite, 92 of 95 ops run on rank-5 tensors, and each rank-5 `PAD` costs 26–31 ns per output element ([audit](results/raw/qc_video_matrix_r2p1d_stock_tflite_s25_pads.json)); the QNN DLC build of the same model folds that padding into its convolutions and has no `PAD` among its 88 layers. Running each `Conv3d` as one `Conv2d` over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite 12–22× faster in float on Galaxy S25 / S24 / S23, and 48–180× faster in w8a8 on the same phones (Table 8). On Kinetics-400 (100 videos), the rewritten w8a8 models' top-1 and top-5 are within 1 and 2 points of the stock models'. QNN DLC gets slower with the rewritten graph, so it is a TFLite-only change. The same check on Qualcomm's YOLOX recipe found a smaller 1.4–9.7% gain from running the Focus stem as a conv (Table 10).
 8. **Qualcomm's Segment Anything encoder runs 10–13× faster on TFLite on Galaxy S23–S25 after an exact rewrite.** In qai_hub_models' MobileSAM encoder on TFLite (Galaxy S25), RESHAPE and FULLY_CONNECTED layers take 576 of 740 ms of layer time: two reshapes that flatten a depthwise conv output, and MLP Linear layers fed rank-3 input. Running each TinyViT block's MLP on the (B, H, W, C) map and flattening after it (same outputs) makes TFLite 13.2× faster on Galaxy S25, 10.8× on S24 and 9.8× on S23. On Galaxy S22, whose stock TFLite run is already 2.1× faster than the S25's, the gain is 9%. The same graph is faster on QNN DLC on all four devices: 14%, 3%, 12%, 32% less time (S25, S24, S23, S22; Table 11).
 <!-- END:qcfinding -->
 
@@ -203,6 +203,8 @@ linked under each table.
 | ResNet-(2+1)D | float | TFLite | Galaxy S24 | 235.28 (234.08–247.98) | 15.32 (15.27–15.59) | 15× faster |
 | ResNet-(2+1)D | float | TFLite | Galaxy S23 | 338.38 (335.67–339.86) | 20.79 (20.33–20.87) | 16× faster |
 | ResNet-(2+1)D | w8a8 | TFLite | Galaxy S25 | 496.83 (492.62–497.32) | 2.75 (2.75–2.76) | 180× faster |
+| ResNet-(2+1)D | w8a8 | TFLite | Galaxy S24 | 570.72 (570.20–582.29) | 3.33 (3.32–3.35) | 172× faster |
+| ResNet-(2+1)D | w8a8 | TFLite | Galaxy S23 | 777.15 (776.05–777.77) | 4.83 (4.82–4.84) | 161× faster |
 | ResNet-(2+1)D | float | QNN DLC | Galaxy S25 | 7.08 (7.08–7.09) | 11.82 (11.64–11.84) | 1.67× slower |
 | ResNet-(2+1)D | w8a8 | QNN DLC | Galaxy S25 | 2.20 (2.19–2.23) | 6.02 (6.01–6.05) | 2.74× slower |
 | ResNet-(2+1)D | float | ONNX | Galaxy S25 | 7.02 (7.01–7.03) | 11.58 (11.41–11.60) | 1.65× slower |
@@ -211,6 +213,8 @@ linked under each table.
 | ResNet-Mixed | float | TFLite | Galaxy S24 | 201.79 (200.04–203.91) | 9.82 (9.82–9.82) | 21× faster |
 | ResNet-Mixed | float | TFLite | Galaxy S23 | 247.05 (246.74–256.94) | 13.19 (13.15–13.26) | 19× faster |
 | ResNet-Mixed | w8a8 | TFLite | Galaxy S25 | 327.93 (327.87–328.65) | 2.19 (2.19–2.19) | 150× faster |
+| ResNet-Mixed | w8a8 | TFLite | Galaxy S24 | 418.58 (417.02–418.85) | 2.71 (2.71–2.71) | 154× faster |
+| ResNet-Mixed | w8a8 | TFLite | Galaxy S23 | 555.14 (554.91–556.04) | 3.96 (3.95–4.03) | 140× faster |
 | ResNet-Mixed | float | QNN DLC | Galaxy S25 | 7.47 (7.47–7.48) | 7.67 (7.66–7.68) | 2.6% slower |
 | ResNet-Mixed | w8a8 | QNN DLC | Galaxy S25 | 2.18 (2.18–2.19) | 3.51 (3.49–3.51) | 1.61× slower |
 | ResNet-Mixed | float | ONNX | Galaxy S25 | 7.68 (7.68–7.68) | 7.52 (7.52–7.53) | 2.1% faster |
@@ -219,12 +223,27 @@ linked under each table.
 | ResNet-3D | float | TFLite | Galaxy S24 | 170.82 (162.25–171.10) | 13.90 (13.60–14.05) | 12× faster |
 | ResNet-3D | float | TFLite | Galaxy S23 | 230.10 (227.53–231.73) | 19.34 (19.18–19.48) | 12× faster |
 | ResNet-3D | w8a8 | TFLite | Galaxy S25 | 134.83 (134.17–135.63) | 2.78 (2.77–2.79) | 48× faster |
+| ResNet-3D | w8a8 | TFLite | Galaxy S24 | 189.13 (188.89–191.18) | 3.34 (3.33–3.34) | 57× faster |
+| ResNet-3D | w8a8 | TFLite | Galaxy S23 | 238.62 (234.30–243.83) | 4.61 (4.61–4.63) | 52× faster |
 | ResNet-3D | float | QNN DLC | Galaxy S25 | 7.61 (7.61–7.61) | 10.48 (10.47–10.49) | 37.8% slower |
 | ResNet-3D | w8a8 | QNN DLC | Galaxy S25 | 2.34 (2.34–2.34) | 4.87 (4.86–4.88) | 2.08× slower |
 | ResNet-3D | float | ONNX | Galaxy S25 | 7.66 (7.64–7.69) | 10.00 (9.95–10.13) | 30.6% slower |
 | ResNet-3D | w8a8 | ONNX | Galaxy S25 | 2.31 (2.30–2.31) | 3.22 (3.21–3.23) | 39.7% slower |
 
 Each model exported with its own qai_hub_models 0.68.0 recipe; the rewritten variant wraps the network in `VideoResNetAs2d` ([`conv3d_as_conv2d.py`](edgebench/hub/conv3d_as_conv2d.py)), same weights. On-device outputs of stock vs rewritten (float TFLite, 3 clips of the bundled video; [`qc_video_ondevice.json`](results/raw/qc_video_ondevice.json)): Galaxy S25: same top-1 on every clip, same top-5, largest probability difference 0.0015; Galaxy S24: same top-1 on every clip, same top-5 except rank 5 of one ResNet-3D clip, where the float32 reference has ranks 5 and 6 5e-06 apart, largest probability difference 0.0029. AI Hub statistic: minimum over the on-device runs of one profile job; median of 3 jobs (min–max), ms. Job IDs are in the linked JSON. [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)
+
+Kinetics-400 accuracy, top-1 / top-5 % on 100 videos of validation part 0 (500 views), w8a8 TFLite on Galaxy S25, from qai_hub_models' own `qai-hub-models evaluate --hub-model-id` on the compiled models ([`qc_video_accuracy.json`](results/raw/qc_video_accuracy.json)):
+
+| Model | w8a8 calibration | fp32 PyTorch | Stock | Conv3d as Conv2d |
+|---|---|---|---|---|
+| ResNet-(2+1)D | Kinetics-400, 100 views | 66.0 / 83.0 | 65.0 / 84.0 | 65.0 / 82.0 |
+| ResNet-(2+1)D | bundled video, 8 clips | 66.0 / 83.0 | 51.0 / 83.0 | 51.0 / 83.0 |
+| ResNet-Mixed | Kinetics-400, 100 views | 59.0 / 84.0 | 58.0 / 85.0 | 59.0 / 84.0 |
+| ResNet-Mixed | bundled video, 8 clips | 59.0 / 84.0 | 56.0 / 87.0 | 56.0 / 86.0 |
+| ResNet-3D | Kinetics-400, 100 views | 61.0 / 86.0 | 60.0 / 85.0 | 59.0 / 84.0 |
+| ResNet-3D | bundled video, 8 clips | 61.0 / 86.0 | 59.0 / 86.0 | 60.0 / 86.0 |
+
+The 8-clip models are the w8a8 rows of the table above. The Kinetics-400 calibration uses one view from each of 100 videos that are not among the evaluated ones ([`qc_video_kinetics_quant.py`](edgebench/hub/qc_video_kinetics_quant.py), [`qc_video_kinetics_quant.json`](results/raw/qc_video_kinetics_quant.json)).
 <!-- END:table8 -->
 
 The rewrite keeps activations as `(T, C, H, W)`, so a `Conv3d` becomes one `Conv2d` over

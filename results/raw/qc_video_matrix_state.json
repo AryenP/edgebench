@@ -58,6 +58,18 @@
    "jgoj3l715",
    "jpvjvlyzp",
    "jgjjer61g"
+  ],
+  "compile.w8a8.TFLITE.S24": "jpej4oqo5",
+  "compile.w8a8.TFLITE.S23": "jgz1v26op",
+  "profile.w8a8.TFLITE.S24": [
+   "jp8lw2nkg",
+   "jgkjrv1wp",
+   "jglje4dj5"
+  ],
+  "profile.w8a8.TFLITE.S23": [
+   "j56kq2x6g",
+   "jp3yqnd3g",
+   "jgojezxq5"
   ]
  },
  "resnet_2plus1d.conv2d": {
@@ -121,6 +133,18 @@
    "jg96wz7mg",
    "j57qxe1np",
    "jpxwyl885"
+  ],
+  "compile.w8a8.TFLITE.S24": "jg9690rwg",
+  "compile.w8a8.TFLITE.S23": "jp1rq2985",
+  "profile.w8a8.TFLITE.S24": [
+   "jpvjzqjkp",
+   "jgjjkdjvg",
+   "jgz1v21op"
+  ],
+  "profile.w8a8.TFLITE.S23": [
+   "j5wjmwj3g",
+   "jg96906wg",
+   "jp1rq2r85"
   ]
  },
  "resnet_mixed.stock": {
@@ -182,6 +206,18 @@
    "jp8lzenqg",
    "jgkj321vp",
    "j5qj3lneg"
+  ],
+  "compile.w8a8.TFLITE.S24": "jp4zjn78g",
+  "compile.w8a8.TFLITE.S23": "jpxwe9q35",
+  "profile.w8a8.TFLITE.S24": [
+   "jgdj7njrg",
+   "j57qv2qvp",
+   "jp4zjnz8g"
+  ],
+  "profile.w8a8.TFLITE.S23": [
+   "jpxwe9w35",
+   "j5mjvejd5",
+   "jgnjr0jkp"
   ]
  },
  "resnet_mixed.conv2d": {
@@ -245,6 +281,18 @@
    "jgoj3lx15",
    "jpvjvl8zp",
    "jgjjer91g"
+  ],
+  "compile.w8a8.TFLITE.S24": "j5mjve7d5",
+  "compile.w8a8.TFLITE.S23": "jgnjr04kp",
+  "profile.w8a8.TFLITE.S24": [
+   "jprz16z05",
+   "jp223x2rp",
+   "jpy9vz985"
+  ],
+  "profile.w8a8.TFLITE.S23": [
+   "jp0ne4n95",
+   "jp8lw2lkg",
+   "jgkjrvjwp"
   ]
  },
  "resnet_3d.stock": {
@@ -306,6 +354,18 @@
    "jg96wzrmg",
    "jp1ren9n5",
    "jgdjodk6g"
+  ],
+  "compile.w8a8.TFLITE.S24": "jprz16r05",
+  "compile.w8a8.TFLITE.S23": "jp223x1rp",
+  "profile.w8a8.TFLITE.S24": [
+   "j5qj90jng",
+   "jglje4jj5",
+   "j56kq2k6g"
+  ],
+  "profile.w8a8.TFLITE.S23": [
+   "jp3yqny3g",
+   "jgojezjq5",
+   "jpvjzq3kp"
   ]
  },
  "resnet_3d.conv2d": {
@@ -369,6 +429,18 @@
    "j5mj30775",
    "jgnj3z4jp",
    "jprzelrk5"
+  ],
+  "compile.w8a8.TFLITE.S24": "jpy9vzl85",
+  "compile.w8a8.TFLITE.S23": "jp0ne4w95",
+  "profile.w8a8.TFLITE.S24": [
+   "jgjjkdxvg",
+   "jpej4o9o5",
+   "jgz1v2eop"
+  ],
+  "profile.w8a8.TFLITE.S23": [
+   "j5wjmwo3g",
+   "jg9690vwg",
+   "jp1rq2085"
   ]
  }
 }

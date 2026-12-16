@@ -5,7 +5,7 @@ only difference between the two variants is that `model.model` is wrapped in `Vi
 
     models      resnet_2plus1d, resnet_mixed, resnet_3d   (torchvision Kinetics-400 weights)
     float       TFLite on Galaxy S25 / S24 / S23, QNN DLC and ONNX on S25
-    w8a8        TFLite, QNN DLC and ONNX on S25
+    w8a8        TFLite on Galaxy S25 / S24 / S23, QNN DLC and ONNX on S25
     repeats     3 profile jobs per cell
 
 w8a8 calibration uses eight clips cut from the one video bundled with the models. That is
@@ -51,6 +51,8 @@ CELLS = (
     ("float", "QNN_DLC", "S25"),
     ("float", "ONNX", "S25"),
     ("w8a8", "TFLITE", "S25"),
+    ("w8a8", "TFLITE", "S24"),
+    ("w8a8", "TFLITE", "S23"),
     ("w8a8", "QNN_DLC", "S25"),
     ("w8a8", "ONNX", "S25"),
 )

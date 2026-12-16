@@ -1,0 +1,207 @@
+{
+ "evaluator": "qai-hub-models evaluate --runtime tflite --precision w8a8 --hub-model-id <compiled model>",
+ "dataset": "Kinetics-400, part 0 of the validation split (qai_hub_models Kinetics400Dataset)",
+ "views_per_video": 5,
+ "seed": 0,
+ "device": "Samsung Galaxy S25 (Family)",
+ "models": {
+  "resnet_2plus1d": {
+   "bundled": {
+    "stock": {
+     "jobs": [
+      "jpvjzrlmp",
+      "jpej4w705"
+     ],
+     "torch_fp32": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 66.0,
+      "top5": 83.0
+     },
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 51.0,
+      "top5": 83.0
+     }
+    },
+    "conv2d": {
+     "jobs": [
+      "jgz1vj0kp",
+      "j5wjm306g"
+     ],
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 51.0,
+      "top5": 83.0
+     }
+    }
+   },
+   "kinetics": {
+    "stock": {
+     "jobs": [
+      "jgojenxx5",
+      "jgz1vj6kp"
+     ],
+     "torch_fp32": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 66.0,
+      "top5": 83.0
+     },
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 65.0,
+      "top5": 84.0
+     }
+    },
+    "conv2d": {
+     "jobs": [
+      "jg9693j8g",
+      "jpxwe7nl5"
+     ],
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 65.0,
+      "top5": 82.0
+     }
+    }
+   }
+  },
+  "resnet_mixed": {
+   "bundled": {
+    "stock": {
+     "jobs": [
+      "jgojeko45",
+      "jp1rqy7k5"
+     ],
+     "torch_fp32": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 59.0,
+      "top5": 84.0
+     },
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 56.0,
+      "top5": 87.0
+     }
+    },
+    "conv2d": {
+     "jobs": [
+      "jp8lwmrxg",
+      "jgkjrq02p"
+     ],
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 56.0,
+      "top5": 86.0
+     }
+    }
+   },
+   "kinetics": {
+    "stock": {
+     "jobs": [
+      "j56kq3wvg",
+      "jg9693zqg"
+     ],
+     "torch_fp32": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 59.0,
+      "top5": 84.0
+     },
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 58.0,
+      "top5": 85.0
+     }
+    },
+    "conv2d": {
+     "jobs": [
+      "jp4zjjl8g",
+      "jpxweek35"
+     ],
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 59.0,
+      "top5": 84.0
+     }
+    }
+   }
+  },
+  "resnet_3d": {
+   "bundled": {
+    "stock": {
+     "jobs": [
+      "jpej4wq15",
+      "jpxwe6w35"
+     ],
+     "torch_fp32": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 61.0,
+      "top5": 86.0
+     },
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 59.0,
+      "top5": 86.0
+     }
+    },
+    "conv2d": {
+     "jobs": [
+      "jgjjk001g",
+      "jpej4rr85"
+     ],
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 60.0,
+      "top5": 86.0
+     }
+    }
+   },
+   "kinetics": {
+    "stock": {
+     "jobs": [
+      "jprz11e75",
+      "jgljee0m5"
+     ],
+     "torch_fp32": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 61.0,
+      "top5": 86.0
+     },
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 60.0,
+      "top5": 85.0
+     }
+    },
+    "conv2d": {
+     "jobs": [
+      "jp223346p",
+      "jp8lww4qg"
+     ],
+     "device": {
+      "samples": 500,
+      "videos": 100,
+      "top1": 59.0,
+      "top5": 84.0
+     }
+    }
+   }
+  }
+ }
+}

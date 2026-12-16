@@ -492,11 +492,79 @@ QC_VIDEO_CELLS = [
     ("float", "TFLITE", "S24"),
     ("float", "TFLITE", "S23"),
     ("w8a8", "TFLITE", "S25"),
+    ("w8a8", "TFLITE", "S24"),
+    ("w8a8", "TFLITE", "S23"),
     ("float", "QNN_DLC", "S25"),
     ("w8a8", "QNN_DLC", "S25"),
     ("float", "ONNX", "S25"),
     ("w8a8", "ONNX", "S25"),
 ]
+
+
+def _video_accuracy():
+    """Kinetics-400 top-1 / top-5 of the compiled w8a8 TFLite video classifiers, stock vs rewritten."""
+    acc = _load_raw("qc_video_accuracy.json")
+    if not acc:
+        return ""
+    kq = _load_raw("qc_video_kinetics_quant.json") or {}
+    n_calib = len(kq.get("calibration_videos") or [])
+    calibrations = {
+        "kinetics": f"Kinetics-400, {n_calib} views",
+        "bundled": "bundled video, 8 clips",
+    }
+    rows, counts = [], set()
+    for m, label in QC_MODELS.items():
+        for c, c_label in calibrations.items():
+            v = acc["models"].get(m, {}).get(c, {})
+            if {"stock", "conv2d"} <= v.keys() and "torch_fp32" in v["stock"]:
+                cells = (
+                    v["stock"]["torch_fp32"],
+                    v["stock"]["device"],
+                    v["conv2d"]["device"],
+                )
+                counts |= {(r["samples"], r["videos"]) for r in cells}
+                rows.append(
+                    f"| {label} | {c_label} | "
+                    + " | ".join(f"{r['top1']:.1f} / {r['top5']:.1f}" for r in cells)
+                    + " |"
+                )
+    if not rows:
+        return ""
+    if len(counts) != 1:
+        raise ValueError(f"accuracy runs differ in sample count: {counts}")
+    views, videos = counts.pop()
+    return (
+        f"\n\nKinetics-400 accuracy, top-1 / top-5 % on {videos} videos of validation part 0 ({views} views), "
+        "w8a8 TFLite on Galaxy S25, from qai_hub_models' own `qai-hub-models evaluate --hub-model-id` on the "
+        "compiled models ([`qc_video_accuracy.json`](results/raw/qc_video_accuracy.json)):\n\n"
+        "| Model | w8a8 calibration | fp32 PyTorch | Stock | Conv3d as Conv2d |\n"
+        "|---|---|---|---|---|\n"
+        + "\n".join(rows)
+        + "\n\nThe 8-clip models are the w8a8 rows of the table above. The Kinetics-400 calibration uses one "
+        f"view from each of {n_calib} videos that are not among the evaluated ones "
+        "([`qc_video_kinetics_quant.py`](edgebench/hub/qc_video_kinetics_quant.py), "
+        "[`qc_video_kinetics_quant.json`](results/raw/qc_video_kinetics_quant.json))."
+    )
+
+
+def _accuracy_sentence():
+    """How far the rewritten w8a8 models' Kinetics-400 accuracy is from stock, in one sentence."""
+    models = (_load_raw("qc_video_accuracy.json") or {}).get("models") or {}
+    pairs = [
+        (v["stock"]["device"], v["conv2d"]["device"])
+        for m in QC_MODELS
+        for v in (models.get(m) or {}).values()
+        if {"stock", "conv2d"} <= v.keys()
+    ]
+    if not pairs:
+        return ""
+    d1 = max(abs(a["top1"] - b["top1"]) for a, b in pairs)
+    d5 = max(abs(a["top5"] - b["top5"]) for a, b in pairs)
+    videos = "/".join(str(n) for n in sorted({r["videos"] for p in pairs for r in p}))
+    return (
+        f" On Kinetics-400 ({videos} videos), the rewritten w8a8 models' top-1 and top-5 are within "
+        f"{d1:.0f} and {d5:.0f} points of the stock models'."
+    )
 
 
 def table8():
@@ -574,6 +642,7 @@ def table8():
         + " "
         + QC_FOOT
         + " [`qc_video_matrix.json`](results/raw/qc_video_matrix.json)"
+        + _video_accuracy()
     )
 
 
@@ -783,7 +852,7 @@ def qc_finding():
 
     fl, q8 = (
         speedups("float", "TFLITE", ["S25", "S24", "S23"]),
-        speedups("w8a8", "TFLITE", ["S25"]),
+        speedups("w8a8", "TFLITE", ["S25", "S24", "S23"]),
     )
     if not fl:
         return ""
@@ -791,7 +860,7 @@ def qc_finding():
     rank5 = sum(v for k, v in ops.items() if k.endswith("@5"))
     ns = [x["ns_per_output_element"] for x in audit["pads"]]
     w8 = (
-        f", and {min(q8):.0f}–{max(q8):.0f}× faster in w8a8 on Galaxy S25" if q8 else ""
+        f", and {min(q8):.0f}–{max(q8):.0f}× faster in w8a8 on the same phones" if q8 else ""
     )
     text = (
         "7. **Qualcomm's video classifiers run an order of magnitude faster on TFLite after an exact rewrite.** "
@@ -809,7 +878,7 @@ def qc_finding():
         )
         + ". Running each `Conv3d` as one `Conv2d` "
         "over neighbouring frames stacked on channels (same weights, same outputs) makes TFLite "
-        f"{min(fl):.0f}–{max(fl):.0f}× faster in float on Galaxy S25 / S24 / S23{w8} (Table 8). QNN DLC gets slower "
+        f"{min(fl):.0f}–{max(fl):.0f}× faster in float on Galaxy S25 / S24 / S23{w8} (Table 8).{_accuracy_sentence()} QNN DLC gets slower "
         "with the rewritten graph, so it is a TFLite-only change."
     )
     if focus:

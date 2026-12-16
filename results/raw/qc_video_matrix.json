@@ -802,6 +802,246 @@
    "model": "resnet_2plus1d",
    "variant": "stock",
    "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jp8lw2nkg",
+   "status": "SUCCESS",
+   "min_ms": 570.715,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.731
+    ],
+    [
+     "PAD",
+     0.199
+    ],
+    [
+     "ADD",
+     0.026
+    ],
+    [
+     "DEQUANTIZE",
+     0.025
+    ],
+    [
+     "QUANTIZE",
+     0.018
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jgkjrv1wp",
+   "status": "SUCCESS",
+   "min_ms": 582.29,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.723
+    ],
+    [
+     "PAD",
+     0.207
+    ],
+    [
+     "ADD",
+     0.026
+    ],
+    [
+     "DEQUANTIZE",
+     0.025
+    ],
+    [
+     "QUANTIZE",
+     0.017
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jglje4dj5",
+   "status": "SUCCESS",
+   "min_ms": 570.197,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.731
+    ],
+    [
+     "PAD",
+     0.199
+    ],
+    [
+     "ADD",
+     0.026
+    ],
+    [
+     "DEQUANTIZE",
+     0.025
+    ],
+    [
+     "QUANTIZE",
+     0.018
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "j56kq2x6g",
+   "status": "SUCCESS",
+   "min_ms": 777.155,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.718
+    ],
+    [
+     "PAD",
+     0.207
+    ],
+    [
+     "ADD",
+     0.028
+    ],
+    [
+     "DEQUANTIZE",
+     0.027
+    ],
+    [
+     "QUANTIZE",
+     0.018
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jp3yqnd3g",
+   "status": "SUCCESS",
+   "min_ms": 776.046,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.718
+    ],
+    [
+     "PAD",
+     0.207
+    ],
+    [
+     "ADD",
+     0.028
+    ],
+    [
+     "DEQUANTIZE",
+     0.027
+    ],
+    [
+     "QUANTIZE",
+     0.018
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgojezxq5",
+   "status": "SUCCESS",
+   "min_ms": 777.77,
+   "layers": {
+    "NPU": 197
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.718
+    ],
+    [
+     "PAD",
+     0.206
+    ],
+    [
+     "ADD",
+     0.028
+    ],
+    [
+     "DEQUANTIZE",
+     0.027
+    ],
+    [
+     "QUANTIZE",
+     0.018
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "stock",
+   "precision": "w8a8",
    "runtime": "QNN_DLC",
    "device": "S25",
    "repeat": 0,
@@ -1762,6 +2002,246 @@
    "model": "resnet_2plus1d",
    "variant": "conv2d",
    "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jpvjzqjkp",
+   "status": "SUCCESS",
+   "min_ms": 3.325,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.297
+    ],
+    [
+     "CONV_2D",
+     0.268
+    ],
+    [
+     "QUANTIZE",
+     0.249
+    ],
+    [
+     "SUB",
+     0.066
+    ],
+    [
+     "ADD",
+     0.048
+    ],
+    [
+     "STRIDED_SLICE",
+     0.039
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jgjjkdjvg",
+   "status": "SUCCESS",
+   "min_ms": 3.355,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.298
+    ],
+    [
+     "CONV_2D",
+     0.267
+    ],
+    [
+     "QUANTIZE",
+     0.249
+    ],
+    [
+     "SUB",
+     0.066
+    ],
+    [
+     "ADD",
+     0.048
+    ],
+    [
+     "STRIDED_SLICE",
+     0.039
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jgz1v21op",
+   "status": "SUCCESS",
+   "min_ms": 3.316,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.297
+    ],
+    [
+     "CONV_2D",
+     0.268
+    ],
+    [
+     "QUANTIZE",
+     0.249
+    ],
+    [
+     "SUB",
+     0.066
+    ],
+    [
+     "ADD",
+     0.048
+    ],
+    [
+     "STRIDED_SLICE",
+     0.039
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "j5wjmwj3g",
+   "status": "SUCCESS",
+   "min_ms": 4.833,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.32
+    ],
+    [
+     "QUANTIZE",
+     0.257
+    ],
+    [
+     "CONV_2D",
+     0.252
+    ],
+    [
+     "SUB",
+     0.06
+    ],
+    [
+     "ADD",
+     0.044
+    ],
+    [
+     "STRIDED_SLICE",
+     0.035
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jg96906wg",
+   "status": "SUCCESS",
+   "min_ms": 4.817,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.32
+    ],
+    [
+     "QUANTIZE",
+     0.256
+    ],
+    [
+     "CONV_2D",
+     0.253
+    ],
+    [
+     "SUB",
+     0.06
+    ],
+    [
+     "ADD",
+     0.045
+    ],
+    [
+     "STRIDED_SLICE",
+     0.034
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp1rq2r85",
+   "status": "SUCCESS",
+   "min_ms": 4.839,
+   "layers": {
+    "NPU": 192
+   },
+   "time_share_by_type": [
+    [
+     "CONCATENATION",
+     0.321
+    ],
+    [
+     "QUANTIZE",
+     0.256
+    ],
+    [
+     "CONV_2D",
+     0.251
+    ],
+    [
+     "SUB",
+     0.06
+    ],
+    [
+     "ADD",
+     0.045
+    ],
+    [
+     "STRIDED_SLICE",
+     0.034
+    ]
+   ]
+  },
+  {
+   "model": "resnet_2plus1d",
+   "variant": "conv2d",
+   "precision": "w8a8",
    "runtime": "QNN_DLC",
    "device": "S25",
    "repeat": 0,
@@ -2711,6 +3191,246 @@
     [
      "QUANTIZE",
      0.009
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgdj7njrg",
+   "status": "SUCCESS",
+   "min_ms": 417.023,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.767
+    ],
+    [
+     "PAD",
+     0.185
+    ],
+    [
+     "DEQUANTIZE",
+     0.018
+    ],
+    [
+     "ADD",
+     0.017
+    ],
+    [
+     "QUANTIZE",
+     0.012
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "j57qv2qvp",
+   "status": "SUCCESS",
+   "min_ms": 418.583,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.767
+    ],
+    [
+     "PAD",
+     0.184
+    ],
+    [
+     "DEQUANTIZE",
+     0.018
+    ],
+    [
+     "ADD",
+     0.017
+    ],
+    [
+     "QUANTIZE",
+     0.012
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jp4zjnz8g",
+   "status": "SUCCESS",
+   "min_ms": 418.854,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.766
+    ],
+    [
+     "PAD",
+     0.185
+    ],
+    [
+     "DEQUANTIZE",
+     0.018
+    ],
+    [
+     "ADD",
+     0.017
+    ],
+    [
+     "QUANTIZE",
+     0.012
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jpxwe9w35",
+   "status": "SUCCESS",
+   "min_ms": 555.136,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.764
+    ],
+    [
+     "PAD",
+     0.183
+    ],
+    [
+     "DEQUANTIZE",
+     0.02
+    ],
+    [
+     "ADD",
+     0.019
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "j5mjvejd5",
+   "status": "SUCCESS",
+   "min_ms": 554.909,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.763
+    ],
+    [
+     "PAD",
+     0.183
+    ],
+    [
+     "DEQUANTIZE",
+     0.02
+    ],
+    [
+     "ADD",
+     0.019
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ],
+    [
+     "SUB",
+     0.002
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgnjr0jkp",
+   "status": "SUCCESS",
+   "min_ms": 556.039,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "CONV_3D",
+     0.763
+    ],
+    [
+     "PAD",
+     0.183
+    ],
+    [
+     "DEQUANTIZE",
+     0.02
+    ],
+    [
+     "ADD",
+     0.019
+    ],
+    [
+     "QUANTIZE",
+     0.013
     ],
     [
      "SUB",
@@ -3682,6 +4402,246 @@
    "model": "resnet_mixed",
    "variant": "conv2d",
    "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jprz16z05",
+   "status": "SUCCESS",
+   "min_ms": 2.714,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.59
+    ],
+    [
+     "SUB",
+     0.214
+    ],
+    [
+     "ADD",
+     0.07
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "RESHAPE",
+     0.033
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jp223x2rp",
+   "status": "SUCCESS",
+   "min_ms": 2.715,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.589
+    ],
+    [
+     "SUB",
+     0.214
+    ],
+    [
+     "ADD",
+     0.07
+    ],
+    [
+     "TRANSPOSE",
+     0.065
+    ],
+    [
+     "RESHAPE",
+     0.033
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jpy9vz985",
+   "status": "SUCCESS",
+   "min_ms": 2.711,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.589
+    ],
+    [
+     "SUB",
+     0.214
+    ],
+    [
+     "ADD",
+     0.07
+    ],
+    [
+     "TRANSPOSE",
+     0.065
+    ],
+    [
+     "RESHAPE",
+     0.033
+    ],
+    [
+     "QUANTIZE",
+     0.013
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp0ne4n95",
+   "status": "SUCCESS",
+   "min_ms": 3.954,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.577
+    ],
+    [
+     "SUB",
+     0.21
+    ],
+    [
+     "ADD",
+     0.083
+    ],
+    [
+     "TRANSPOSE",
+     0.072
+    ],
+    [
+     "RESHAPE",
+     0.03
+    ],
+    [
+     "QUANTIZE",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jp8lw2lkg",
+   "status": "SUCCESS",
+   "min_ms": 3.965,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.579
+    ],
+    [
+     "SUB",
+     0.209
+    ],
+    [
+     "ADD",
+     0.083
+    ],
+    [
+     "TRANSPOSE",
+     0.072
+    ],
+    [
+     "RESHAPE",
+     0.029
+    ],
+    [
+     "QUANTIZE",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jgkjrvjwp",
+   "status": "SUCCESS",
+   "min_ms": 4.027,
+   "layers": {
+    "NPU": 73
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.577
+    ],
+    [
+     "SUB",
+     0.211
+    ],
+    [
+     "ADD",
+     0.083
+    ],
+    [
+     "TRANSPOSE",
+     0.072
+    ],
+    [
+     "RESHAPE",
+     0.029
+    ],
+    [
+     "QUANTIZE",
+     0.014
+    ]
+   ]
+  },
+  {
+   "model": "resnet_mixed",
+   "variant": "conv2d",
+   "precision": "w8a8",
    "runtime": "QNN_DLC",
    "device": "S25",
    "repeat": 0,
@@ -4631,6 +5591,246 @@
     [
      "QUANTIZE",
      0.027
+    ],
+    [
+     "SUB",
+     0.008
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "j5qj90jng",
+   "status": "SUCCESS",
+   "min_ms": 189.134,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.541
+    ],
+    [
+     "CONV_3D",
+     0.341
+    ],
+    [
+     "DEQUANTIZE",
+     0.041
+    ],
+    [
+     "ADD",
+     0.04
+    ],
+    [
+     "QUANTIZE",
+     0.03
+    ],
+    [
+     "SUB",
+     0.007
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jglje4jj5",
+   "status": "SUCCESS",
+   "min_ms": 188.888,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.541
+    ],
+    [
+     "CONV_3D",
+     0.341
+    ],
+    [
+     "DEQUANTIZE",
+     0.041
+    ],
+    [
+     "ADD",
+     0.04
+    ],
+    [
+     "QUANTIZE",
+     0.03
+    ],
+    [
+     "SUB",
+     0.007
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "j56kq2k6g",
+   "status": "SUCCESS",
+   "min_ms": 191.182,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.54
+    ],
+    [
+     "CONV_3D",
+     0.341
+    ],
+    [
+     "DEQUANTIZE",
+     0.041
+    ],
+    [
+     "ADD",
+     0.04
+    ],
+    [
+     "QUANTIZE",
+     0.03
+    ],
+    [
+     "SUB",
+     0.007
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "jp3yqny3g",
+   "status": "SUCCESS",
+   "min_ms": 234.304,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.508
+    ],
+    [
+     "CONV_3D",
+     0.357
+    ],
+    [
+     "DEQUANTIZE",
+     0.047
+    ],
+    [
+     "ADD",
+     0.047
+    ],
+    [
+     "QUANTIZE",
+     0.033
+    ],
+    [
+     "SUB",
+     0.008
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jgojezjq5",
+   "status": "SUCCESS",
+   "min_ms": 243.831,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.511
+    ],
+    [
+     "CONV_3D",
+     0.355
+    ],
+    [
+     "DEQUANTIZE",
+     0.047
+    ],
+    [
+     "ADD",
+     0.047
+    ],
+    [
+     "QUANTIZE",
+     0.032
+    ],
+    [
+     "SUB",
+     0.008
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "stock",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jpvjzq3kp",
+   "status": "SUCCESS",
+   "min_ms": 238.615,
+   "layers": {
+    "NPU": 109
+   },
+   "time_share_by_type": [
+    [
+     "PAD",
+     0.508
+    ],
+    [
+     "CONV_3D",
+     0.356
+    ],
+    [
+     "DEQUANTIZE",
+     0.047
+    ],
+    [
+     "ADD",
+     0.047
+    ],
+    [
+     "QUANTIZE",
+     0.033
     ],
     [
      "SUB",
@@ -5595,6 +6795,246 @@
     [
      "STRIDED_SLICE",
      0.017
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 0,
+   "job_id": "jgjjkdxvg",
+   "status": "SUCCESS",
+   "min_ms": 3.326,
+   "layers": {
+    "NPU": 172
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.548
+    ],
+    [
+     "SUB",
+     0.197
+    ],
+    [
+     "QUANTIZE",
+     0.09
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "ADD",
+     0.055
+    ],
+    [
+     "STRIDED_SLICE",
+     0.021
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 1,
+   "job_id": "jpej4o9o5",
+   "status": "SUCCESS",
+   "min_ms": 3.34,
+   "layers": {
+    "NPU": 172
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.549
+    ],
+    [
+     "SUB",
+     0.197
+    ],
+    [
+     "QUANTIZE",
+     0.09
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "ADD",
+     0.054
+    ],
+    [
+     "STRIDED_SLICE",
+     0.021
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S24",
+   "repeat": 2,
+   "job_id": "jgz1v2eop",
+   "status": "SUCCESS",
+   "min_ms": 3.343,
+   "layers": {
+    "NPU": 172
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.548
+    ],
+    [
+     "SUB",
+     0.197
+    ],
+    [
+     "QUANTIZE",
+     0.09
+    ],
+    [
+     "TRANSPOSE",
+     0.064
+    ],
+    [
+     "ADD",
+     0.054
+    ],
+    [
+     "STRIDED_SLICE",
+     0.021
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 0,
+   "job_id": "j5wjmwo3g",
+   "status": "SUCCESS",
+   "min_ms": 4.631,
+   "layers": {
+    "NPU": 172
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.543
+    ],
+    [
+     "SUB",
+     0.2
+    ],
+    [
+     "QUANTIZE",
+     0.095
+    ],
+    [
+     "TRANSPOSE",
+     0.062
+    ],
+    [
+     "ADD",
+     0.056
+    ],
+    [
+     "STRIDED_SLICE",
+     0.021
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 1,
+   "job_id": "jg9690vwg",
+   "status": "SUCCESS",
+   "min_ms": 4.614,
+   "layers": {
+    "NPU": 172
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.544
+    ],
+    [
+     "SUB",
+     0.199
+    ],
+    [
+     "QUANTIZE",
+     0.095
+    ],
+    [
+     "TRANSPOSE",
+     0.062
+    ],
+    [
+     "ADD",
+     0.056
+    ],
+    [
+     "STRIDED_SLICE",
+     0.021
+    ]
+   ]
+  },
+  {
+   "model": "resnet_3d",
+   "variant": "conv2d",
+   "precision": "w8a8",
+   "runtime": "TFLITE",
+   "device": "S23",
+   "repeat": 2,
+   "job_id": "jp1rq2085",
+   "status": "SUCCESS",
+   "min_ms": 4.613,
+   "layers": {
+    "NPU": 172
+   },
+   "time_share_by_type": [
+    [
+     "CONV_2D",
+     0.544
+    ],
+    [
+     "SUB",
+     0.199
+    ],
+    [
+     "QUANTIZE",
+     0.095
+    ],
+    [
+     "TRANSPOSE",
+     0.062
+    ],
+    [
+     "ADD",
+     0.056
+    ],
+    [
+     "STRIDED_SLICE",
+     0.021
     ]
    ]
   },
